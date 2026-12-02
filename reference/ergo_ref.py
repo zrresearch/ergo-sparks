@@ -13,11 +13,20 @@ OUT.pt holds the token ids, the hidden state after the embedding and after every
 prompt), the router's top-k ids per MoE layer, and the logits of the last position of the final norm + LM head
 applied to the last layer run (for a cut-down model these only serve as a comparison point).
 """
-import argparse, json, math, os, time
+import argparse, gc, json, math, os, resource, time
 
 import torch
 import torch.nn.functional as F
 from safetensors import safe_open
+
+
+STATS = None  # name -> max |value| seen, when --stats is given (FP16 headroom for the ExLlamaV3 port)
+
+
+def st(name, t):
+    if STATS is not None and t.numel():
+        STATS[name] = max(STATS.get(name, 0.0), t.detach().abs().max().float().item())
+    return t
 
 
 class Ckpt:
@@ -35,6 +44,13 @@ class Ckpt:
 
     def get(self, name, dev="cuda"):
         return self.f(name).get_tensor(name).to(dev)
+
+    def close_layer(self, i):
+        """drop the open handles of files that hold only layer-i tensors (one layer per shard in Ergo's checkpoints)"""
+        fns = {fn for k, fn in self.map.items() if k.startswith(f"layers.{i}.")}
+        for fn in fns:
+            if all(k.startswith(f"layers.{i}.") for k, f in self.map.items() if f == fn):
+                self.files.pop(fn, None)
 
     def has(self, name):
         return name in self.map
@@ -83,7 +99,7 @@ def attention(ck, L, h, cfg, pos, sliding):
     T = h.shape[0]
     nh, nkv, hd = cfg["num_attention_heads"], cfg["num_key_value_heads"], cfg["hidden_size"] // cfg["num_attention_heads"]
     eps = cfg["rms_norm_eps"]
-    qkv = F.linear(h, ck.get(f"{L}.attention.wqkv.weight")).view(T, nh + 2 * nkv, hd)
+    qkv = st(f"{L}.attn.qkv", F.linear(h, ck.get(f"{L}.attention.wqkv.weight"))).view(T, nh + 2 * nkv, hd)
     q, k, v = qkv.split((nh, nkv, nkv), dim=1)
     q = rms(q, ck.get(f"{L}.attention.q_norm.weight"), eps).to(h.dtype)
     k = rms(k, ck.get(f"{L}.attention.k_norm.weight"), eps).to(h.dtype)
@@ -108,7 +124,7 @@ def attention(ck, L, h, cfg, pos, sliding):
     a = torch.matmul(q, k.transpose(1, 2)) * (hd ** -0.5) + mask
     a = torch.softmax(a, dim=-1, dtype=torch.float32).to(h.dtype)
     o = torch.matmul(a, v).transpose(0, 1).reshape(T, nh * hd)
-    return F.linear(o, ck.get(f"{L}.attention.wo.weight"))
+    return st(f"{L}.attn.out", F.linear(o, ck.get(f"{L}.attention.wo.weight")))
 
 
 def moe(ck, L, h, cfg, rec):
@@ -128,20 +144,22 @@ def moe(ck, L, h, cfg, rec):
         up, down = ck.expert(P, e)
         m = idx == e
         tok = m.any(-1).nonzero().squeeze(-1)
-        y = F.linear(relu2(F.linear(h[tok], up)), down)  # [n, H] bf16
+        u = st(f"{L}.exp.up", F.linear(h[tok], up))
+        y = st(f"{L}.exp.down", F.linear(st(f"{L}.exp.relu2", relu2(u)), down))  # [n, H] bf16
         y = (F.rms_norm(y.float(), (y.shape[-1],), eps=eps) * norm_w[e]).to(h.dtype)
         slot = m[tok].float().argmax(-1)
         per[tok, slot] = y
-    routed = (per * wts.unsqueeze(-1)).sum(1).to(h.dtype)
+    routed = st(f"{L}.moe.routed", (per * wts.unsqueeze(-1)).sum(1).to(h.dtype))
     su = ck.get(f"{P}.shared_up_proj").T  # stored (in, out)
     sd = ck.get(f"{P}.shared_down_proj").T
-    sh = F.linear(relu2(F.linear(h, su)), sd)
+    sh = st(f"{L}.shared.down", F.linear(st(f"{L}.shared.relu2", relu2(st(f"{L}.shared.up", F.linear(h, su)))), sd))
     sh = rms(sh, ck.get(f"{P}.shared_expert_output_norm.scale"), eps).to(h.dtype)
     return routed + sh
 
 
 def dense(ck, L, h):
-    return F.linear(relu2(F.linear(h, ck.get(f"{L}.feed_forward.up.weight"))), ck.get(f"{L}.feed_forward.down.weight"))
+    u = st(f"{L}.dense.up", F.linear(h, ck.get(f"{L}.feed_forward.up.weight")))
+    return st(f"{L}.dense.down", F.linear(st(f"{L}.dense.relu2", relu2(u)), ck.get(f"{L}.feed_forward.down.weight")))
 
 
 def gate(x, resid, w):
@@ -161,7 +179,7 @@ def layer(ck, i, x, cfg, pos, rec):
     h = rms(x, ck.get(f"{L}.ffn_norm.weight"), eps).to(torch.bfloat16)
     h = dense(ck, L, h) if ck.has(f"{L}.feed_forward.up.weight") else moe(ck, L, h, cfg, rec)
     h = rms(h, ck.get(f"{L}.post_ffn_norm.weight"), eps)
-    return gate(h, x, ck.get(f"{L}.post_ffn_residual.scale"))
+    return st(f"{L}.resid", gate(h, x, ck.get(f"{L}.post_ffn_residual.scale")))
 
 
 def encode(model, prompts):
@@ -182,7 +200,11 @@ def main():
     ap.add_argument("--layers", type=int, default=8)
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--stats", help="write max |activation| per layer and stage to this JSON")
     a = ap.parse_args()
+    global STATS
+    if a.stats:
+        STATS = {}
     ck = Ckpt(a.model)
     cfg = ck.cfg
     seqs = encode(a.model, json.load(open(a.prompts)))
@@ -197,13 +219,22 @@ def main():
             pos = torch.arange(x.shape[0], device="cuda")
             xs[j] = layer(ck, i, x, cfg, pos, routes[j])
             hidden[j].append(xs[j].cpu())
-        print(f"layer {i}: {time.time() - t:.1f}s  |x| {[round(x.norm().item() / math.sqrt(x.numel()), 4) for x in xs]}", flush=True)
+        ck.close_layer(i)
+        gc.collect()
+        alloc, resv = torch.cuda.memory_allocated() / 2**30, torch.cuda.memory_reserved() / 2**30
+        torch.cuda.empty_cache()
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
+        print(f"layer {i}: {time.time() - t:.1f}s  |x| {[round(x.norm().item() / math.sqrt(x.numel()), 4) for x in xs]}  "
+              f"cuda alloc {alloc:.1f} GiB, reserved {resv:.1f} GiB, peak rss {rss:.1f} GiB", flush=True)
     nw = ck.get("norm.weight")
     head = ck.get("output.weight")
     last = [mm32(rms(x[-1:], nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
     torch.save({"ids": seqs, "hidden": [torch.stack(h) for h in hidden], "routes": routes, "last_logits": last,
                 "layers": a.layers, "model": os.path.abspath(a.model)}, a.out)
     print(f"saved {a.out}")
+    if a.stats:
+        json.dump(STATS, open(a.stats, "w"), indent=1)
+        print(f"stats {a.stats}")
 
 
 if __name__ == "__main__":
