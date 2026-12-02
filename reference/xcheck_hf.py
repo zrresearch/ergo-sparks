@@ -9,7 +9,7 @@ so only one layer is resident (a MoE layer is ~34 GB in BF16) and the global NoP
 
   PYTHONPATH=<transformers @626e62ef> xcheck_hf.py --model DIR --ref REF.pt
 """
-import argparse, json, re
+import argparse, gc, json, re
 
 import torch
 from ergo_ref import Ckpt, dequant_mx
@@ -77,6 +77,7 @@ def build_layer(ck, base, i):
     assert not missing, missing
     model.load_state_dict(sd, strict=False, assign=True)
     model.model.rotary_emb = ErgoRotaryEmbedding(config, device="cuda")
+    model.model.norm = torch.nn.Identity()  # the model's final norm is not part of the layer; output is taken by hook
     return model.model.eval(), lt, mt
 
 
@@ -85,12 +86,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--ref", required=True)
+    ap.add_argument("--start", type=int, default=0)
     a = ap.parse_args()
     ck = Ckpt(a.model)
     base = {k: v for k, v in ck.cfg.items() if k != "quantization_config"}
     ref = torch.load(a.ref)
     worst = 0.0
-    for i in range(ref["layers"]):
+    for i in range(a.start, ref["layers"]):
         m, lt, mt = build_layer(ck, base, i)
         out = []
         h = m.layers[0].register_forward_hook(lambda mod, inp, o: out.append(o[0] if isinstance(o, tuple) else o))
@@ -105,7 +107,8 @@ def main():
             print(f"layer {i} ({lt}, {mt}) prompt {j} T={x.shape[0]}: rel L2 {rel:.2e}, min token cos {cos:.6f}, "
                   f"max abs {(o - r).abs().max().item():.3e}", flush=True)
         h.remove()
-        del m
+        del m, out, o, r, x
+        gc.collect()  # the module graph has reference cycles; without this each layer's 34 GB lingers (OOM at layer 5)
         torch.cuda.empty_cache()
     print(f"WORST rel diff {worst:.2e}")
 
