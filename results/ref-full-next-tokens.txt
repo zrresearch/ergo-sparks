@@ -1,0 +1,4 @@
+'The capital of France is' -> [(' Paris', 0.588), (' Hanoi', 0.038), (' ', 0.029), (':', 0.026), ('Paris', 0.018)]
+'0 pm. How long is the trip?\nAnswer:' -> [('\n', 0.57), (' The', 0.147), (' ', 0.127), (' To', 0.021), (' From', 0.011)]
+'], [8, 10]]))\n# Output:' -> [(' [[', 0.989), ('\n', 0.008), (' [', 0.001), (' [(', 0.001), (' merged', 0.0)]
+" In summary, the main reason Richardson's forecast failed was" -> [(' that', 0.451), (' the', 0.092), (':', 0.057), (' because', 0.047), (' not', 0.03)]
