@@ -1,0 +1,12 @@
+ -- Quantized: tok_embeddings                                                 bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [8.25 s]  rss: 21.09 GB
+ -- Quantized: layers.0.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000406  o.  g_sc: 0.741699
+ -- Quantized: layers.0.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000369  o.  g_sc: 0.750721
+ -- Quantized: layers.0.attention.v_proj                                      bpw:  2.50  proxy_err: 0.000729  o.  g_sc: 0.754445
+ -- Quantized: layers.0.attention.wo                                          bpw:  2.50  proxy_err: 0.000337  o.  g_sc: 0.738877
+ -- Quantized: layers.0.feed_forward.up                                       bpw:  2.50  proxy_err: 0.000151  o.  g_sc: 0.757648
+ -- Quantized: layers.0.feed_forward.down                                     bpw:  2.50  proxy_err: 0.000114  o.  g_sc: 0.759472
+ -- Quantized: layers.0                                                       bpw:  2.50  rfn: 0.018475  cos: 0.000180  sqnr: 36.583201  [457.72 s]  rss: 18.44 GB
+ -- Quantized: output                                                         bpw:  6.00  proxy_err: 0.000027  o.  g_sc: 0.531120
+ -- Quantized: output                                                         bpw:  6.00  rfn: 0.005115  cos: 0.000020  sqnr: 47.814767  [333.30 s]  rss: 19.34 GB
+ -- All done
+TF32CHK DONE
