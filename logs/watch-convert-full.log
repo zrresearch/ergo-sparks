@@ -1,0 +1,8 @@
+12-02 20:29  -- Quantized: layers.0 bpw: 2.50 rfn: 0.018475 cos: 0.000180 sqnr: 36.583201 [445.99 s] rss: 18.49 GB | Estimated remaining time: warming up (1/3 timed blocks) | disk 1272G
+12-02 21:59  -- Quantized: layers.1 bpw: 2.51 rfn: 0.020492 cos: 0.000292 sqnr: 34.603569 [6648.82 s] rss: 18.90 GB | Estimated remaining time: warming up (2/3 timed blocks) | disk 1252G
+12-02 23:49  -- Quantized: layers.2 bpw: 2.51 rfn: 0.035331 cos: 0.000914 sqnr: 28.617536 [6656.45 s] rss: 18.94 GB | Estimated remaining time: 80 hours, 12 minutes (avg over last 3 blocks) | disk 1247G
+12-03 01:39  -- Quantized: layers.3 bpw: 2.51 rfn: 0.022532 cos: 0.000409 sqnr: 33.188421 [6693.54 s] rss: 19.03 GB | Estimated remaining time: 88 hours, 1 minute (avg over last 4 blocks) | disk 1241G
+12-03 03:30  -- Quantized: layers.4 bpw: 2.51 rfn: 0.018902 cos: 0.000694 sqnr: 30.327660 [6657.68 s] rss: 19.08 GB | Estimated remaining time: 91 hours, 50 minutes (avg over last 5 blocks) | disk 1236G
+ALERT no Quantized lines in 20 min (stall?)
+ALERT 1 error/nan lines in log
+12-03 04:22  -- Quantized: layers.4 bpw: 2.51 rfn: 0.018902 cos: 0.000694 sqnr: 30.327660 [6657.68 s] rss: 19.08 GB | Estimated remaining time: 91 hours, 50 minutes (avg over last 5 blocks) | disk 1221G

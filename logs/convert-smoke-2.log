@@ -1,0 +1,1564 @@
+ !! [31;1mIMPORTANT: The environment variable TORCH_ALLOW_TF32_CUBLAS_OVERRIDE is set![0m
+ !! [31;1mThis causes Torch to run in reduced precision mode, which is likely to cause this script to fail or result in broken models.[0m
+ -- Resuming existing job
+    Input directory: /models/ergo-mxfp8-l0-1-cfg2
+    Output directory: /ergo/out/l0-1-2.5bpw
+    Working directory: /ergo/work/l0-1
+    Calibration size: 250 rows, 2048 columns
+    Target bitrate: 2.5 (decoder), 6 (head)
+    Output scales: auto
+    Codebook: mul1
+ -- Swapping to system memory disabled (integrated GPU)
+ -- Loaded model config
+    Architecture: ErgoForCausalLM
+ -- Created model instance:
+     - ErgoModel
+         - Embedding
+         - TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - MLP
+                 - [2x] Linear
+             - RMSNorm
+         - TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - BlockSparseMLP
+                 - [513x] Linear
+                 - MLP
+                     - [2x] Linear
+                 - RMSNorm
+             - RMSNorm
+         - RMSNorm
+         - Linear
+ -- Loaded tokenizer
+    Vocab size: 262144
+ -- RoPE settings
+    head_dim: 128
+    rope_scaling: None
+    rope_theta: 1000000.0
+    rotary_dim: None
+    partial_rotary_factor: 1.0
+    max_position_embeddings: 1048576
+    original_max_position_embeddings: None
+    rope_style: GPTJ
+    llama_4_scaling_beta: 0.0
+ -- Deciding quantization strategy
+ -- Quantization strategy, summary:
+     - 2.5 bpw:
+        layers.*.attention.k_proj                          2 tensors
+        layers.*.attention.q_proj                          2 tensors
+        layers.*.attention.v_proj                          2 tensors
+        layers.*.attention.wo                              2 tensors
+        layers.*.feed_forward.down                         1 tensor
+        layers.*.feed_forward.experts.*.down_proj        256 tensors
+        layers.*.feed_forward.experts.*.up_proj          256 tensors
+        layers.*.feed_forward.shared_down_proj             1 tensor
+        layers.*.feed_forward.shared_up_proj               1 tensor
+        layers.*.feed_forward.up                           1 tensor
+     - 6 bpw:
+        output                                             1 tensor
+ -- Final bitrate (excluding head): 2.50
+ -- Resuming at: layers.1
+ -- Loading unquantized module: layers.1
+ -- Captured: layers.1
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000104  o.  g_sc: 0.738653
+ -- Quantized: layers.1.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000118  o.  g_sc: 0.727995
+ -- Quantized: layers.1.attention.v_proj                                      bpw:  2.50  proxy_err: 0.000388  o.  g_sc: 0.751057
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.0.up_proj                        bpw:  2.50  proxy_err: 0.000264  o.  g_sc: 0.733322
+ -- Quantized: layers.1.feed_forward.experts.1.up_proj                        bpw:  2.50  proxy_err: 0.000340  o.  g_sc: 0.748476
+ -- Quantized: layers.1.feed_forward.experts.2.up_proj                        bpw:  2.50  proxy_err: 0.000264  o.  g_sc: 0.727645
+ -- Quantized: layers.1.feed_forward.experts.3.up_proj                        bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.737087
+ -- Quantized: layers.1.feed_forward.experts.4.up_proj                        bpw:  2.50  proxy_err: 0.000389  o.  g_sc: 0.744575
+ -- Quantized: layers.1.feed_forward.experts.5.up_proj                        bpw:  2.50  proxy_err: 0.000233  o.  g_sc: 0.734418
+ -- Quantized: layers.1.feed_forward.experts.6.up_proj                        bpw:  2.50  proxy_err: 0.000316  o.  g_sc: 0.734880
+ -- Quantized: layers.1.feed_forward.experts.7.up_proj                        bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.730926
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.8.up_proj                        bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.736572
+ -- Quantized: layers.1.feed_forward.experts.9.up_proj                        bpw:  2.50  proxy_err: 0.000271  o.  g_sc: 0.736374
+ -- Quantized: layers.1.feed_forward.experts.10.up_proj                       bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.732935
+ -- Quantized: layers.1.feed_forward.experts.11.up_proj                       bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.732011
+ -- Quantized: layers.1.feed_forward.experts.12.up_proj                       bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.732629
+ -- Quantized: layers.1.feed_forward.experts.13.up_proj                       bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.732835
+ -- Quantized: layers.1.feed_forward.experts.14.up_proj                       bpw:  2.50  proxy_err: 0.000236  o.  g_sc: 0.732224
+ -- Quantized: layers.1.feed_forward.experts.15.up_proj                       bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.737919
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.16.up_proj                       bpw:  2.50  proxy_err: 0.000226  o.  g_sc: 0.732401
+ -- Quantized: layers.1.feed_forward.experts.17.up_proj                       bpw:  2.50  proxy_err: 0.000226  o.  g_sc: 0.733327
+ -- Quantized: layers.1.feed_forward.experts.18.up_proj                       bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.745640
+ -- Quantized: layers.1.feed_forward.experts.19.up_proj                       bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.730539
+ -- Quantized: layers.1.feed_forward.experts.20.up_proj                       bpw:  2.50  proxy_err: 0.000277  o.  g_sc: 0.732364
+ -- Quantized: layers.1.feed_forward.experts.21.up_proj                       bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.729748
+ -- Quantized: layers.1.feed_forward.experts.22.up_proj                       bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.737343
+ -- Quantized: layers.1.feed_forward.experts.23.up_proj                       bpw:  2.50  proxy_err: 0.000261  o.  g_sc: 0.727713
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.24.up_proj                       bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.744717
+ -- Quantized: layers.1.feed_forward.experts.25.up_proj                       bpw:  2.50  proxy_err: 0.000245  o.  g_sc: 0.741515
+ -- Quantized: layers.1.feed_forward.experts.26.up_proj                       bpw:  2.50  proxy_err: 0.000414  o.  g_sc: 0.746347
+ -- Quantized: layers.1.feed_forward.experts.27.up_proj                       bpw:  2.50  proxy_err: 0.000409  o.  g_sc: 0.752561
+ -- Quantized: layers.1.feed_forward.experts.28.up_proj                       bpw:  2.50  proxy_err: 0.000331  o.  g_sc: 0.740485
+ -- Quantized: layers.1.feed_forward.experts.29.up_proj                       bpw:  2.50  proxy_err: 0.000276  o.  g_sc: 0.739721
+ -- Quantized: layers.1.feed_forward.experts.30.up_proj                       bpw:  2.50  proxy_err: 0.000380  o.  g_sc: 0.752458
+ -- Quantized: layers.1.feed_forward.experts.31.up_proj                       bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.735634
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.32.up_proj                       bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.735677
+ -- Quantized: layers.1.feed_forward.experts.33.up_proj                       bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.731191
+ -- Quantized: layers.1.feed_forward.experts.34.up_proj                       bpw:  2.50  proxy_err: 0.000242  o.  g_sc: 0.735961
+ -- Quantized: layers.1.feed_forward.experts.35.up_proj                       bpw:  2.50  proxy_err: 0.000276  o.  g_sc: 0.725503
+ -- Quantized: layers.1.feed_forward.experts.36.up_proj                       bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.728612
+ -- Quantized: layers.1.feed_forward.experts.37.up_proj                       bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.730799
+ -- Quantized: layers.1.feed_forward.experts.38.up_proj                       bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.727845
+ -- Quantized: layers.1.feed_forward.experts.39.up_proj                       bpw:  2.50  proxy_err: 0.000247  o.  g_sc: 0.728543
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.40.up_proj                       bpw:  2.50  proxy_err: 0.000256  o.  g_sc: 0.739218
+ -- Quantized: layers.1.feed_forward.experts.41.up_proj                       bpw:  2.50  proxy_err: 0.000303  o.  g_sc: 0.730214
+ -- Quantized: layers.1.feed_forward.experts.42.up_proj                       bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.738231
+ -- Quantized: layers.1.feed_forward.experts.43.up_proj                       bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.729254
+ -- Quantized: layers.1.feed_forward.experts.44.up_proj                       bpw:  2.50  proxy_err: 0.000231  o.  g_sc: 0.729436
+ -- Quantized: layers.1.feed_forward.experts.45.up_proj                       bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.735889
+ -- Quantized: layers.1.feed_forward.experts.46.up_proj                       bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.729807
+ -- Quantized: layers.1.feed_forward.experts.47.up_proj                       bpw:  2.50  proxy_err: 0.000273  o.  g_sc: 0.742125
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.48.up_proj                       bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.741435
+ -- Quantized: layers.1.feed_forward.experts.49.up_proj                       bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.738157
+ -- Quantized: layers.1.feed_forward.experts.50.up_proj                       bpw:  2.50  proxy_err: 0.000216  o.  g_sc: 0.732793
+ -- Quantized: layers.1.feed_forward.experts.51.up_proj                       bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.727395
+ -- Quantized: layers.1.feed_forward.experts.52.up_proj                       bpw:  2.50  proxy_err: 0.000283  o.  g_sc: 0.735718
+ -- Quantized: layers.1.feed_forward.experts.53.up_proj                       bpw:  2.50  proxy_err: 0.000236  o.  g_sc: 0.732008
+ -- Quantized: layers.1.feed_forward.experts.54.up_proj                       bpw:  2.50  proxy_err: 0.000241  o.  g_sc: 0.734062
+ -- Quantized: layers.1.feed_forward.experts.55.up_proj                       bpw:  2.50  proxy_err: 0.000285  o.  g_sc: 0.723178
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.56.up_proj                       bpw:  2.50  proxy_err: 0.000296  o.  g_sc: 0.729527
+ -- Quantized: layers.1.feed_forward.experts.57.up_proj                       bpw:  2.50  proxy_err: 0.000234  o.  g_sc: 0.740483
+ -- Quantized: layers.1.feed_forward.experts.58.up_proj                       bpw:  2.50  proxy_err: 0.000244  o.  g_sc: 0.731971
+ -- Quantized: layers.1.feed_forward.experts.59.up_proj                       bpw:  2.50  proxy_err: 0.000288  o.  g_sc: 0.744239
+ -- Quantized: layers.1.feed_forward.experts.60.up_proj                       bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.744523
+ -- Quantized: layers.1.feed_forward.experts.61.up_proj                       bpw:  2.50  proxy_err: 0.000277  o.  g_sc: 0.735137
+ -- Quantized: layers.1.feed_forward.experts.62.up_proj                       bpw:  2.50  proxy_err: 0.000271  o.  g_sc: 0.736555
+ -- Quantized: layers.1.feed_forward.experts.63.up_proj                       bpw:  2.50  proxy_err: 0.000374  o.  g_sc: 0.736734
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.64.up_proj                       bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.735744
+ -- Quantized: layers.1.feed_forward.experts.65.up_proj                       bpw:  2.50  proxy_err: 0.000340  o.  g_sc: 0.742098
+ -- Quantized: layers.1.feed_forward.experts.66.up_proj                       bpw:  2.50  proxy_err: 0.000256  o.  g_sc: 0.732446
+ -- Quantized: layers.1.feed_forward.experts.67.up_proj                       bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.738307
+ -- Quantized: layers.1.feed_forward.experts.68.up_proj                       bpw:  2.50  proxy_err: 0.000295  o.  g_sc: 0.730737
+ -- Quantized: layers.1.feed_forward.experts.69.up_proj                       bpw:  2.50  proxy_err: 0.000243  o.  g_sc: 0.730754
+ -- Quantized: layers.1.feed_forward.experts.70.up_proj                       bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.742844
+ -- Quantized: layers.1.feed_forward.experts.71.up_proj                       bpw:  2.50  proxy_err: 0.000263  o.  g_sc: 0.735812
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.72.up_proj                       bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.742593
+ -- Quantized: layers.1.feed_forward.experts.73.up_proj                       bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.737255
+ -- Quantized: layers.1.feed_forward.experts.74.up_proj                       bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.731775
+ -- Quantized: layers.1.feed_forward.experts.75.up_proj                       bpw:  2.50  proxy_err: 0.000292  o.  g_sc: 0.725002
+ -- Quantized: layers.1.feed_forward.experts.76.up_proj                       bpw:  2.50  proxy_err: 0.000298  o.  g_sc: 0.725943
+ -- Quantized: layers.1.feed_forward.experts.77.up_proj                       bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.735577
+ -- Quantized: layers.1.feed_forward.experts.78.up_proj                       bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.731217
+ -- Quantized: layers.1.feed_forward.experts.79.up_proj                       bpw:  2.50  proxy_err: 0.000304  o.  g_sc: 0.729987
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.80.up_proj                       bpw:  2.50  proxy_err: 0.000348  o.  g_sc: 0.746717
+ -- Quantized: layers.1.feed_forward.experts.81.up_proj                       bpw:  2.50  proxy_err: 0.000238  o.  g_sc: 0.727336
+ -- Quantized: layers.1.feed_forward.experts.82.up_proj                       bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.729603
+ -- Quantized: layers.1.feed_forward.experts.83.up_proj                       bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.734687
+ -- Quantized: layers.1.feed_forward.experts.84.up_proj                       bpw:  2.50  proxy_err: 0.000318  o.  g_sc: 0.737516
+ -- Quantized: layers.1.feed_forward.experts.85.up_proj                       bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.735045
+ -- Quantized: layers.1.feed_forward.experts.86.up_proj                       bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.737054
+ -- Quantized: layers.1.feed_forward.experts.87.up_proj                       bpw:  2.50  proxy_err: 0.000252  o.  g_sc: 0.738669
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.88.up_proj                       bpw:  2.50  proxy_err: 0.000296  o.  g_sc: 0.738032
+ -- Quantized: layers.1.feed_forward.experts.89.up_proj                       bpw:  2.50  proxy_err: 0.000278  o.  g_sc: 0.736012
+ -- Quantized: layers.1.feed_forward.experts.90.up_proj                       bpw:  2.50  proxy_err: 0.000313  o.  g_sc: 0.728093
+ -- Quantized: layers.1.feed_forward.experts.91.up_proj                       bpw:  2.50  proxy_err: 0.000274  o.  g_sc: 0.734834
+ -- Quantized: layers.1.feed_forward.experts.92.up_proj                       bpw:  2.50  proxy_err: 0.000265  o.  g_sc: 0.737293
+ -- Quantized: layers.1.feed_forward.experts.93.up_proj                       bpw:  2.50  proxy_err: 0.000362  o.  g_sc: 0.730328
+ -- Quantized: layers.1.feed_forward.experts.94.up_proj                       bpw:  2.50  proxy_err: 0.000359  o.  g_sc: 0.743148
+ -- Quantized: layers.1.feed_forward.experts.95.up_proj                       bpw:  2.50  proxy_err: 0.000236  o.  g_sc: 0.738563
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.96.up_proj                       bpw:  2.50  proxy_err: 0.000166  o.  g_sc: 0.727924
+ -- Quantized: layers.1.feed_forward.experts.97.up_proj                       bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.736766
+ -- Quantized: layers.1.feed_forward.experts.98.up_proj                       bpw:  2.50  proxy_err: 0.000252  o.  g_sc: 0.740890
+ -- Quantized: layers.1.feed_forward.experts.99.up_proj                       bpw:  2.50  proxy_err: 0.000332  o.  g_sc: 0.746958
+ -- Quantized: layers.1.feed_forward.experts.100.up_proj                      bpw:  2.50  proxy_err: 0.000341  o.  g_sc: 0.741802
+ -- Quantized: layers.1.feed_forward.experts.101.up_proj                      bpw:  2.50  proxy_err: 0.000246  o.  g_sc: 0.724468
+ -- Quantized: layers.1.feed_forward.experts.102.up_proj                      bpw:  2.50  proxy_err: 0.000302  o.  g_sc: 0.742130
+ -- Quantized: layers.1.feed_forward.experts.103.up_proj                      bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.745724
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.104.up_proj                      bpw:  2.50  proxy_err: 0.000247  o.  g_sc: 0.736351
+ -- Quantized: layers.1.feed_forward.experts.105.up_proj                      bpw:  2.50  proxy_err: 0.000270  o.  g_sc: 0.726246
+ -- Quantized: layers.1.feed_forward.experts.106.up_proj                      bpw:  2.50  proxy_err: 0.000295  o.  g_sc: 0.724814
+ -- Quantized: layers.1.feed_forward.experts.107.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.734046
+ -- Quantized: layers.1.feed_forward.experts.108.up_proj                      bpw:  2.50  proxy_err: 0.000287  o.  g_sc: 0.723971
+ -- Quantized: layers.1.feed_forward.experts.109.up_proj                      bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.742772
+ -- Quantized: layers.1.feed_forward.experts.110.up_proj                      bpw:  2.50  proxy_err: 0.000263  o.  g_sc: 0.731490
+ -- Quantized: layers.1.feed_forward.experts.111.up_proj                      bpw:  2.50  proxy_err: 0.000232  o.  g_sc: 0.737020
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.112.up_proj                      bpw:  2.50  proxy_err: 0.000243  o.  g_sc: 0.735825
+ -- Quantized: layers.1.feed_forward.experts.113.up_proj                      bpw:  2.50  proxy_err: 0.000313  o.  g_sc: 0.743807
+ -- Quantized: layers.1.feed_forward.experts.114.up_proj                      bpw:  2.50  proxy_err: 0.000268  o.  g_sc: 0.728478
+ -- Quantized: layers.1.feed_forward.experts.115.up_proj                      bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.731414
+ -- Quantized: layers.1.feed_forward.experts.116.up_proj                      bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.737317
+ -- Quantized: layers.1.feed_forward.experts.117.up_proj                      bpw:  2.50  proxy_err: 0.000378  o.  g_sc: 0.751604
+ -- Quantized: layers.1.feed_forward.experts.118.up_proj                      bpw:  2.50  proxy_err: 0.000241  o.  g_sc: 0.740288
+ -- Quantized: layers.1.feed_forward.experts.119.up_proj                      bpw:  2.50  proxy_err: 0.000228  o.  g_sc: 0.738866
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.120.up_proj                      bpw:  2.50  proxy_err: 0.000292  o.  g_sc: 0.729522
+ -- Quantized: layers.1.feed_forward.experts.121.up_proj                      bpw:  2.50  proxy_err: 0.000302  o.  g_sc: 0.743029
+ -- Quantized: layers.1.feed_forward.experts.122.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.738236
+ -- Quantized: layers.1.feed_forward.experts.123.up_proj                      bpw:  2.50  proxy_err: 0.000260  o.  g_sc: 0.731551
+ -- Quantized: layers.1.feed_forward.experts.124.up_proj                      bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.731970
+ -- Quantized: layers.1.feed_forward.experts.125.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.739400
+ -- Quantized: layers.1.feed_forward.experts.126.up_proj                      bpw:  2.50  proxy_err: 0.000327  o.  g_sc: 0.751315
+ -- Quantized: layers.1.feed_forward.experts.127.up_proj                      bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.736694
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.128.up_proj                      bpw:  2.50  proxy_err: 0.000243  o.  g_sc: 0.731642
+ -- Quantized: layers.1.feed_forward.experts.129.up_proj                      bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.732191
+ -- Quantized: layers.1.feed_forward.experts.130.up_proj                      bpw:  2.50  proxy_err: 0.000242  o.  g_sc: 0.731082
+ -- Quantized: layers.1.feed_forward.experts.131.up_proj                      bpw:  2.50  proxy_err: 0.000270  o.  g_sc: 0.738633
+ -- Quantized: layers.1.feed_forward.experts.132.up_proj                      bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.743970
+ -- Quantized: layers.1.feed_forward.experts.133.up_proj                      bpw:  2.50  proxy_err: 0.000263  o.  g_sc: 0.742723
+ -- Quantized: layers.1.feed_forward.experts.134.up_proj                      bpw:  2.50  proxy_err: 0.000256  o.  g_sc: 0.737750
+ -- Quantized: layers.1.feed_forward.experts.135.up_proj                      bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.732237
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.136.up_proj                      bpw:  2.50  proxy_err: 0.000353  o.  g_sc: 0.746420
+ -- Quantized: layers.1.feed_forward.experts.137.up_proj                      bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.745214
+ -- Quantized: layers.1.feed_forward.experts.138.up_proj                      bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.742745
+ -- Quantized: layers.1.feed_forward.experts.139.up_proj                      bpw:  2.50  proxy_err: 0.000245  o.  g_sc: 0.736685
+ -- Quantized: layers.1.feed_forward.experts.140.up_proj                      bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.744325
+ -- Quantized: layers.1.feed_forward.experts.141.up_proj                      bpw:  2.50  proxy_err: 0.000258  o.  g_sc: 0.724661
+ -- Quantized: layers.1.feed_forward.experts.142.up_proj                      bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.735957
+ -- Quantized: layers.1.feed_forward.experts.143.up_proj                      bpw:  2.50  proxy_err: 0.000229  o.  g_sc: 0.736863
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.144.up_proj                      bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.736073
+ -- Quantized: layers.1.feed_forward.experts.145.up_proj                      bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.741669
+ -- Quantized: layers.1.feed_forward.experts.146.up_proj                      bpw:  2.50  proxy_err: 0.000246  o.  g_sc: 0.733568
+ -- Quantized: layers.1.feed_forward.experts.147.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.734332
+ -- Quantized: layers.1.feed_forward.experts.148.up_proj                      bpw:  2.50  proxy_err: 0.000297  o.  g_sc: 0.724444
+ -- Quantized: layers.1.feed_forward.experts.149.up_proj                      bpw:  2.50  proxy_err: 0.000318  o.  g_sc: 0.722516
+ -- Quantized: layers.1.feed_forward.experts.150.up_proj                      bpw:  2.50  proxy_err: 0.000232  o.  g_sc: 0.742307
+ -- Quantized: layers.1.feed_forward.experts.151.up_proj                      bpw:  2.50  proxy_err: 0.000326  o.  g_sc: 0.741710
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.152.up_proj                      bpw:  2.50  proxy_err: 0.000239  o.  g_sc: 0.733436
+ -- Quantized: layers.1.feed_forward.experts.153.up_proj                      bpw:  2.50  proxy_err: 0.000269  o.  g_sc: 0.742796
+ -- Quantized: layers.1.feed_forward.experts.154.up_proj                      bpw:  2.50  proxy_err: 0.000306  o.  g_sc: 0.728911
+ -- Quantized: layers.1.feed_forward.experts.155.up_proj                      bpw:  2.50  proxy_err: 0.000326  o.  g_sc: 0.746394
+ -- Quantized: layers.1.feed_forward.experts.156.up_proj                      bpw:  2.50  proxy_err: 0.000226  o.  g_sc: 0.722516
+ -- Quantized: layers.1.feed_forward.experts.157.up_proj                      bpw:  2.50  proxy_err: 0.000263  o.  g_sc: 0.730556
+ -- Quantized: layers.1.feed_forward.experts.158.up_proj                      bpw:  2.50  proxy_err: 0.000281  o.  g_sc: 0.732525
+ -- Quantized: layers.1.feed_forward.experts.159.up_proj                      bpw:  2.50  proxy_err: 0.000333  o.  g_sc: 0.728285
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.160.up_proj                      bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.733761
+ -- Quantized: layers.1.feed_forward.experts.161.up_proj                      bpw:  2.50  proxy_err: 0.000280  o.  g_sc: 0.742591
+ -- Quantized: layers.1.feed_forward.experts.162.up_proj                      bpw:  2.50  proxy_err: 0.000241  o.  g_sc: 0.733459
+ -- Quantized: layers.1.feed_forward.experts.163.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.720956
+ -- Quantized: layers.1.feed_forward.experts.164.up_proj                      bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.728565
+ -- Quantized: layers.1.feed_forward.experts.165.up_proj                      bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.739411
+ -- Quantized: layers.1.feed_forward.experts.166.up_proj                      bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.730285
+ -- Quantized: layers.1.feed_forward.experts.167.up_proj                      bpw:  2.50  proxy_err: 0.000245  o.  g_sc: 0.733525
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.168.up_proj                      bpw:  2.50  proxy_err: 0.000270  o.  g_sc: 0.730995
+ -- Quantized: layers.1.feed_forward.experts.169.up_proj                      bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.736291
+ -- Quantized: layers.1.feed_forward.experts.170.up_proj                      bpw:  2.50  proxy_err: 0.000235  o.  g_sc: 0.741043
+ -- Quantized: layers.1.feed_forward.experts.171.up_proj                      bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.721499
+ -- Quantized: layers.1.feed_forward.experts.172.up_proj                      bpw:  2.50  proxy_err: 0.000327  o.  g_sc: 0.740093
+ -- Quantized: layers.1.feed_forward.experts.173.up_proj                      bpw:  2.50  proxy_err: 0.000306  o.  g_sc: 0.727234
+ -- Quantized: layers.1.feed_forward.experts.174.up_proj                      bpw:  2.50  proxy_err: 0.000319  o.  g_sc: 0.755334
+ -- Quantized: layers.1.feed_forward.experts.175.up_proj                      bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.729111
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.176.up_proj                      bpw:  2.50  proxy_err: 0.000416  o.  g_sc: 0.736684
+ -- Quantized: layers.1.feed_forward.experts.177.up_proj                      bpw:  2.50  proxy_err: 0.000269  o.  g_sc: 0.730045
+ -- Quantized: layers.1.feed_forward.experts.178.up_proj                      bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.726905
+ -- Quantized: layers.1.feed_forward.experts.179.up_proj                      bpw:  2.50  proxy_err: 0.000298  o.  g_sc: 0.745757
+ -- Quantized: layers.1.feed_forward.experts.180.up_proj                      bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.734452
+ -- Quantized: layers.1.feed_forward.experts.181.up_proj                      bpw:  2.50  proxy_err: 0.000410  o.  g_sc: 0.748255
+ -- Quantized: layers.1.feed_forward.experts.182.up_proj                      bpw:  2.50  proxy_err: 0.000278  o.  g_sc: 0.729724
+ -- Quantized: layers.1.feed_forward.experts.183.up_proj                      bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.738193
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.184.up_proj                      bpw:  2.50  proxy_err: 0.000278  o.  g_sc: 0.741822
+ -- Quantized: layers.1.feed_forward.experts.185.up_proj                      bpw:  2.50  proxy_err: 0.000321  o.  g_sc: 0.730105
+ -- Quantized: layers.1.feed_forward.experts.186.up_proj                      bpw:  2.50  proxy_err: 0.000397  o.  g_sc: 0.743358
+ -- Quantized: layers.1.feed_forward.experts.187.up_proj                      bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.737704
+ -- Quantized: layers.1.feed_forward.experts.188.up_proj                      bpw:  2.50  proxy_err: 0.000245  o.  g_sc: 0.737199
+ -- Quantized: layers.1.feed_forward.experts.189.up_proj                      bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.731413
+ -- Quantized: layers.1.feed_forward.experts.190.up_proj                      bpw:  2.50  proxy_err: 0.000273  o.  g_sc: 0.731133
+ -- Quantized: layers.1.feed_forward.experts.191.up_proj                      bpw:  2.50  proxy_err: 0.000250  o.  g_sc: 0.728848
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.192.up_proj                      bpw:  2.50  proxy_err: 0.000285  o.  g_sc: 0.732992
+ -- Quantized: layers.1.feed_forward.experts.193.up_proj                      bpw:  2.50  proxy_err: 0.000260  o.  g_sc: 0.744801
+ -- Quantized: layers.1.feed_forward.experts.194.up_proj                      bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.730565
+ -- Quantized: layers.1.feed_forward.experts.195.up_proj                      bpw:  2.50  proxy_err: 0.000257  o.  g_sc: 0.736270
+ -- Quantized: layers.1.feed_forward.experts.196.up_proj                      bpw:  2.50  proxy_err: 0.000258  o.  g_sc: 0.726861
+ -- Quantized: layers.1.feed_forward.experts.197.up_proj                      bpw:  2.50  proxy_err: 0.000272  o.  g_sc: 0.734604
+ -- Quantized: layers.1.feed_forward.experts.198.up_proj                      bpw:  2.50  proxy_err: 0.000223  o.  g_sc: 0.735306
+ -- Quantized: layers.1.feed_forward.experts.199.up_proj                      bpw:  2.50  proxy_err: 0.000238  o.  g_sc: 0.739519
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.200.up_proj                      bpw:  2.50  proxy_err: 0.000261  o.  g_sc: 0.734399
+ -- Quantized: layers.1.feed_forward.experts.201.up_proj                      bpw:  2.50  proxy_err: 0.000244  o.  g_sc: 0.730589
+ -- Quantized: layers.1.feed_forward.experts.202.up_proj                      bpw:  2.50  proxy_err: 0.000366  o.  g_sc: 0.752059
+ -- Quantized: layers.1.feed_forward.experts.203.up_proj                      bpw:  2.50  proxy_err: 0.000229  o.  g_sc: 0.738784
+ -- Quantized: layers.1.feed_forward.experts.204.up_proj                      bpw:  2.50  proxy_err: 0.000264  o.  g_sc: 0.739422
+ -- Quantized: layers.1.feed_forward.experts.205.up_proj                      bpw:  2.50  proxy_err: 0.000377  o.  g_sc: 0.725087
+ -- Quantized: layers.1.feed_forward.experts.206.up_proj                      bpw:  2.50  proxy_err: 0.000343  o.  g_sc: 0.746894
+ -- Quantized: layers.1.feed_forward.experts.207.up_proj                      bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.729729
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.208.up_proj                      bpw:  2.50  proxy_err: 0.000287  o.  g_sc: 0.729549
+ -- Quantized: layers.1.feed_forward.experts.209.up_proj                      bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.725021
+ -- Quantized: layers.1.feed_forward.experts.210.up_proj                      bpw:  2.50  proxy_err: 0.000331  o.  g_sc: 0.731920
+ -- Quantized: layers.1.feed_forward.experts.211.up_proj                      bpw:  2.50  proxy_err: 0.000346  o.  g_sc: 0.746964
+ -- Quantized: layers.1.feed_forward.experts.212.up_proj                      bpw:  2.50  proxy_err: 0.000232  o.  g_sc: 0.733674
+ -- Quantized: layers.1.feed_forward.experts.213.up_proj                      bpw:  2.50  proxy_err: 0.000295  o.  g_sc: 0.727042
+ -- Quantized: layers.1.feed_forward.experts.214.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.725155
+ -- Quantized: layers.1.feed_forward.experts.215.up_proj                      bpw:  2.50  proxy_err: 0.000252  o.  g_sc: 0.735984
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.216.up_proj                      bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.729765
+ -- Quantized: layers.1.feed_forward.experts.217.up_proj                      bpw:  2.50  proxy_err: 0.000232  o.  g_sc: 0.732582
+ -- Quantized: layers.1.feed_forward.experts.218.up_proj                      bpw:  2.50  proxy_err: 0.000250  o.  g_sc: 0.737657
+ -- Quantized: layers.1.feed_forward.experts.219.up_proj                      bpw:  2.50  proxy_err: 0.000260  o.  g_sc: 0.732840
+ -- Quantized: layers.1.feed_forward.experts.220.up_proj                      bpw:  2.50  proxy_err: 0.000351  o.  g_sc: 0.741587
+ -- Quantized: layers.1.feed_forward.experts.221.up_proj                      bpw:  2.50  proxy_err: 0.000250  o.  g_sc: 0.741626
+ -- Quantized: layers.1.feed_forward.experts.222.up_proj                      bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.742908
+ -- Quantized: layers.1.feed_forward.experts.223.up_proj                      bpw:  2.50  proxy_err: 0.000345  o.  g_sc: 0.732076
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.224.up_proj                      bpw:  2.50  proxy_err: 0.000375  o.  g_sc: 0.747112
+ -- Quantized: layers.1.feed_forward.experts.225.up_proj                      bpw:  2.50  proxy_err: 0.000266  o.  g_sc: 0.737771
+ -- Quantized: layers.1.feed_forward.experts.226.up_proj                      bpw:  2.50  proxy_err: 0.000316  o.  g_sc: 0.730306
+ -- Quantized: layers.1.feed_forward.experts.227.up_proj                      bpw:  2.50  proxy_err: 0.000266  o.  g_sc: 0.732067
+ -- Quantized: layers.1.feed_forward.experts.228.up_proj                      bpw:  2.50  proxy_err: 0.000311  o.  g_sc: 0.726720
+ -- Quantized: layers.1.feed_forward.experts.229.up_proj                      bpw:  2.50  proxy_err: 0.000267  o.  g_sc: 0.734449
+ -- Quantized: layers.1.feed_forward.experts.230.up_proj                      bpw:  2.50  proxy_err: 0.000465  o.  g_sc: 0.746493
+ -- Quantized: layers.1.feed_forward.experts.231.up_proj                      bpw:  2.50  proxy_err: 0.000303  o.  g_sc: 0.729247
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.232.up_proj                      bpw:  2.50  proxy_err: 0.000250  o.  g_sc: 0.737243
+ -- Quantized: layers.1.feed_forward.experts.233.up_proj                      bpw:  2.50  proxy_err: 0.000208  o.  g_sc: 0.728108
+ -- Quantized: layers.1.feed_forward.experts.234.up_proj                      bpw:  2.50  proxy_err: 0.000246  o.  g_sc: 0.736559
+ -- Quantized: layers.1.feed_forward.experts.235.up_proj                      bpw:  2.50  proxy_err: 0.000273  o.  g_sc: 0.737847
+ -- Quantized: layers.1.feed_forward.experts.236.up_proj                      bpw:  2.50  proxy_err: 0.000264  o.  g_sc: 0.734709
+ -- Quantized: layers.1.feed_forward.experts.237.up_proj                      bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.738170
+ -- Quantized: layers.1.feed_forward.experts.238.up_proj                      bpw:  2.50  proxy_err: 0.000245  o.  g_sc: 0.729500
+ -- Quantized: layers.1.feed_forward.experts.239.up_proj                      bpw:  2.50  proxy_err: 0.000241  o.  g_sc: 0.736860
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.240.up_proj                      bpw:  2.50  proxy_err: 0.000253  o.  g_sc: 0.733968
+ -- Quantized: layers.1.feed_forward.experts.241.up_proj                      bpw:  2.50  proxy_err: 0.000227  o.  g_sc: 0.728910
+ -- Quantized: layers.1.feed_forward.experts.242.up_proj                      bpw:  2.50  proxy_err: 0.000280  o.  g_sc: 0.727004
+ -- Quantized: layers.1.feed_forward.experts.243.up_proj                      bpw:  2.50  proxy_err: 0.000271  o.  g_sc: 0.736463
+ -- Quantized: layers.1.feed_forward.experts.244.up_proj                      bpw:  2.50  proxy_err: 0.000234  o.  g_sc: 0.734734
+ -- Quantized: layers.1.feed_forward.experts.245.up_proj                      bpw:  2.50  proxy_err: 0.000255  o.  g_sc: 0.722628
+ -- Quantized: layers.1.feed_forward.experts.246.up_proj                      bpw:  2.50  proxy_err: 0.000399  o.  g_sc: 0.750872
+ -- Quantized: layers.1.feed_forward.experts.247.up_proj                      bpw:  2.50  proxy_err: 0.000404  o.  g_sc: 0.744993
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.248.up_proj                      bpw:  2.50  proxy_err: 0.000258  o.  g_sc: 0.741602
+ -- Quantized: layers.1.feed_forward.experts.249.up_proj                      bpw:  2.50  proxy_err: 0.000292  o.  g_sc: 0.728438
+ -- Quantized: layers.1.feed_forward.experts.250.up_proj                      bpw:  2.50  proxy_err: 0.000503  o.  g_sc: 0.745317
+ -- Quantized: layers.1.feed_forward.experts.251.up_proj                      bpw:  2.50  proxy_err: 0.000235  o.  g_sc: 0.736606
+ -- Quantized: layers.1.feed_forward.experts.252.up_proj                      bpw:  2.50  proxy_err: 0.000242  o.  g_sc: 0.731503
+ -- Quantized: layers.1.feed_forward.experts.253.up_proj                      bpw:  2.50  proxy_err: 0.000330  o.  g_sc: 0.727662
+ -- Quantized: layers.1.feed_forward.experts.254.up_proj                      bpw:  2.50  proxy_err: 0.000251  o.  g_sc: 0.731380
+ -- Quantized: layers.1.feed_forward.experts.255.up_proj                      bpw:  2.50  proxy_err: 0.000248  o.  g_sc: 0.723242
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.000274  o.  g_sc: 0.751560
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.attention.wo                                          bpw:  2.50  proxy_err: 0.000317  o.  g_sc: 0.726670
+ -- Quantized: layers.1.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001462  o.  g_sc: 0.758627
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ -- Quantized: layers.1.feed_forward.experts.0.down_proj                      bpw:  2.50  proxy_err: 0.000094  o.  g_sc: 0.758467
+ -- Quantized: layers.1.feed_forward.experts.1.down_proj                      bpw:  2.50  proxy_err: 0.000361  o.  g_sc: 0.760405
+ -- Quantized: layers.1.feed_forward.experts.2.down_proj                      bpw:  2.50  proxy_err: 0.000108  o.  g_sc: 0.756679
+ -- Quantized: layers.1.feed_forward.experts.3.down_proj                      bpw:  2.50  proxy_err: 0.000224  o.  g_sc: 0.761229
+ -- Quantized: layers.1.feed_forward.experts.4.down_proj                      bpw:  2.50  proxy_err: 0.000078  o.  g_sc: 0.760422
+ -- Quantized: layers.1.feed_forward.experts.5.down_proj                      bpw:  2.50  proxy_err: 0.000122  o.  g_sc: 0.757863
+ -- Quantized: layers.1.feed_forward.experts.6.down_proj                      bpw:  2.50  proxy_err: 0.000536  o.  g_sc: 0.758906
+ -- Quantized: layers.1.feed_forward.experts.7.down_proj                      bpw:  2.50  proxy_err: 0.000096  o.  g_sc: 0.758838
+ -- Quantized: layers.1.feed_forward.experts.8.down_proj                      bpw:  2.50  proxy_err: 0.000126  o.  g_sc: 0.757673
+ -- Quantized: layers.1.feed_forward.experts.9.down_proj                      bpw:  2.50  proxy_err: 0.000133  o.  g_sc: 0.759105
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.10.down_proj                     bpw:  2.50  proxy_err: 0.000109  o.  g_sc: 0.761535
+ -- Quantized: layers.1.feed_forward.experts.11.down_proj                     bpw:  2.50  proxy_err: 0.000262  o.  g_sc: 0.759575
+ -- Quantized: layers.1.feed_forward.experts.12.down_proj                     bpw:  2.50  proxy_err: 0.000352  o.  g_sc: 0.759529
+ -- Quantized: layers.1.feed_forward.experts.13.down_proj                     bpw:  2.50  proxy_err: 0.000147  o.  g_sc: 0.758278
+ -- Quantized: layers.1.feed_forward.experts.14.down_proj                     bpw:  2.50  proxy_err: 0.000041  o.  g_sc: 0.760250
+ -- Quantized: layers.1.feed_forward.experts.15.down_proj                     bpw:  2.50  proxy_err: 0.000117  o.  g_sc: 0.758470
+ -- Quantized: layers.1.feed_forward.experts.16.down_proj                     bpw:  2.50  proxy_err: 0.000131  o.  g_sc: 0.760885
+ -- Quantized: layers.1.feed_forward.experts.17.down_proj                     bpw:  2.50  proxy_err: 0.001155  o.  g_sc: 0.758369
+ -- Quantized: layers.1.feed_forward.experts.18.down_proj                     bpw:  2.50  proxy_err: 0.000366  o.  g_sc: 0.758454
+ -- Quantized: layers.1.feed_forward.experts.19.down_proj                     bpw:  2.50  proxy_err: 0.000103  o.  g_sc: 0.755230
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ -- Quantized: layers.1.feed_forward.experts.20.down_proj                     bpw:  2.50  proxy_err: 0.000102  o.  g_sc: 0.758529
+ -- Quantized: layers.1.feed_forward.experts.21.down_proj                     bpw:  2.50  proxy_err: 0.000084  o.  g_sc: 0.758433
+ -- Quantized: layers.1.feed_forward.experts.22.down_proj                     bpw:  2.50  proxy_err: 0.000389  o.  g_sc: 0.762215
+ -- Quantized: layers.1.feed_forward.experts.23.down_proj                     bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.758216
+ -- Quantized: layers.1.feed_forward.experts.24.down_proj                     bpw:  2.50  proxy_err: 0.000285  o.  g_sc: 0.758558
+ -- Quantized: layers.1.feed_forward.experts.25.down_proj                     bpw:  2.50  proxy_err: 0.000821  o.  g_sc: 0.758276
+ -- Quantized: layers.1.feed_forward.experts.26.down_proj                     bpw:  2.50  proxy_err: 0.000096  o.  g_sc: 0.759261
+ -- Quantized: layers.1.feed_forward.experts.27.down_proj                     bpw:  2.50  proxy_err: 0.000100  o.  g_sc: 0.759210
+ -- Quantized: layers.1.feed_forward.experts.28.down_proj                     bpw:  2.50  proxy_err: 0.000204  o.  g_sc: 0.758716
+ -- Quantized: layers.1.feed_forward.experts.29.down_proj                     bpw:  2.50  proxy_err: 0.000119  o.  g_sc: 0.759207
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 7/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ -- Quantized: layers.1.feed_forward.experts.30.down_proj                     bpw:  2.50  proxy_err: 0.000188  o.  g_sc: 0.761063
+ -- Quantized: layers.1.feed_forward.experts.31.down_proj                     bpw:  2.50  proxy_err: 0.000159  o.  g_sc: 0.760888
+ -- Quantized: layers.1.feed_forward.experts.32.down_proj                     bpw:  2.50  proxy_err: 0.000181  o.  g_sc: 0.758847
+ -- Quantized: layers.1.feed_forward.experts.33.down_proj                     bpw:  2.50  proxy_err: 0.000195  o.  g_sc: 0.757390
+ -- Quantized: layers.1.feed_forward.experts.34.down_proj                     bpw:  2.50  proxy_err: 0.000162  o.  g_sc: 0.759079
+ -- Quantized: layers.1.feed_forward.experts.35.down_proj                     bpw:  2.50  proxy_err: 0.000111  o.  g_sc: 0.758143
+ -- Quantized: layers.1.feed_forward.experts.36.down_proj                     bpw:  2.50  proxy_err: 0.000070  o.  g_sc: 0.759493
+ -- Quantized: layers.1.feed_forward.experts.37.down_proj                     bpw:  2.50  proxy_err: 0.000206  o.  g_sc: 0.758543
+ -- Quantized: layers.1.feed_forward.experts.38.down_proj                     bpw:  2.50  proxy_err: 0.000171  o.  g_sc: 0.759461
+ -- Quantized: layers.1.feed_forward.experts.39.down_proj                     bpw:  2.50  proxy_err: 0.000145  o.  g_sc: 0.759811
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.40.down_proj                     bpw:  2.50  proxy_err: 0.000482  o.  g_sc: 0.759534
+ -- Quantized: layers.1.feed_forward.experts.41.down_proj                     bpw:  2.50  proxy_err: 0.000668  o.  g_sc: 0.759538
+ -- Quantized: layers.1.feed_forward.experts.42.down_proj                     bpw:  2.50  proxy_err: 0.000147  o.  g_sc: 0.759736
+ -- Quantized: layers.1.feed_forward.experts.43.down_proj                     bpw:  2.50  proxy_err: 0.000286  o.  g_sc: 0.758283
+ -- Quantized: layers.1.feed_forward.experts.44.down_proj                     bpw:  2.50  proxy_err: 0.000219  o.  g_sc: 0.759588
+ -- Quantized: layers.1.feed_forward.experts.45.down_proj                     bpw:  2.50  proxy_err: 0.000460  o.  g_sc: 0.760590
+ -- Quantized: layers.1.feed_forward.experts.46.down_proj                     bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.755749
+ -- Quantized: layers.1.feed_forward.experts.47.down_proj                     bpw:  2.50  proxy_err: 0.000261  o.  g_sc: 0.760858
+ -- Quantized: layers.1.feed_forward.experts.48.down_proj                     bpw:  2.50  proxy_err: 0.000113  o.  g_sc: 0.758414
+ -- Quantized: layers.1.feed_forward.experts.49.down_proj                     bpw:  2.50  proxy_err: 0.000082  o.  g_sc: 0.761546
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.50.down_proj                     bpw:  2.50  proxy_err: 0.000243  o.  g_sc: 0.760013
+ -- Quantized: layers.1.feed_forward.experts.51.down_proj                     bpw:  2.50  proxy_err: 0.000157  o.  g_sc: 0.759736
+ -- Quantized: layers.1.feed_forward.experts.52.down_proj                     bpw:  2.50  proxy_err: 0.000172  o.  g_sc: 0.758825
+ -- Quantized: layers.1.feed_forward.experts.53.down_proj                     bpw:  2.50  proxy_err: 0.000207  o.  g_sc: 0.757734
+ -- Quantized: layers.1.feed_forward.experts.54.down_proj                     bpw:  2.50  proxy_err: 0.000227  o.  g_sc: 0.760602
+ -- Quantized: layers.1.feed_forward.experts.55.down_proj                     bpw:  2.50  proxy_err: 0.000032  o.  g_sc: 0.759488
+ -- Quantized: layers.1.feed_forward.experts.56.down_proj                     bpw:  2.50  proxy_err: 0.000773  o.  g_sc: 0.758900
+ -- Quantized: layers.1.feed_forward.experts.57.down_proj                     bpw:  2.50  proxy_err: 0.001603  o.  g_sc: 0.760139
+ -- Quantized: layers.1.feed_forward.experts.58.down_proj                     bpw:  2.50  proxy_err: 0.000197  o.  g_sc: 0.758420
+ -- Quantized: layers.1.feed_forward.experts.59.down_proj                     bpw:  2.50  proxy_err: 0.000259  o.  g_sc: 0.758582
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ -- Quantized: layers.1.feed_forward.experts.60.down_proj                     bpw:  2.50  proxy_err: 0.000136  o.  g_sc: 0.759658
+ -- Quantized: layers.1.feed_forward.experts.61.down_proj                     bpw:  2.50  proxy_err: 0.000080  o.  g_sc: 0.758847
+ -- Quantized: layers.1.feed_forward.experts.62.down_proj                     bpw:  2.50  proxy_err: 0.000585  o.  g_sc: 0.760510
+ -- Quantized: layers.1.feed_forward.experts.63.down_proj                     bpw:  2.50  proxy_err: 0.000228  o.  g_sc: 0.759519
+ -- Quantized: layers.1.feed_forward.experts.64.down_proj                     bpw:  2.50  proxy_err: 0.000298  o.  g_sc: 0.759850
+ -- Quantized: layers.1.feed_forward.experts.65.down_proj                     bpw:  2.50  proxy_err: 0.000085  o.  g_sc: 0.757889
+ -- Quantized: layers.1.feed_forward.experts.66.down_proj                     bpw:  2.50  proxy_err: 0.000105  o.  g_sc: 0.757176
+ -- Quantized: layers.1.feed_forward.experts.67.down_proj                     bpw:  2.50  proxy_err: 0.000456  o.  g_sc: 0.759856
+ -- Quantized: layers.1.feed_forward.experts.68.down_proj                     bpw:  2.50  proxy_err: 0.000087  o.  g_sc: 0.759008
+ -- Quantized: layers.1.feed_forward.experts.69.down_proj                     bpw:  2.50  proxy_err: 0.000314  o.  g_sc: 0.760108
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.70.down_proj                     bpw:  2.50  proxy_err: 0.000198  o.  g_sc: 0.760755
+ -- Quantized: layers.1.feed_forward.experts.71.down_proj                     bpw:  2.50  proxy_err: 0.000091  o.  g_sc: 0.760862
+ -- Quantized: layers.1.feed_forward.experts.72.down_proj                     bpw:  2.50  proxy_err: 0.000446  o.  g_sc: 0.760582
+ -- Quantized: layers.1.feed_forward.experts.73.down_proj                     bpw:  2.50  proxy_err: 0.000242  o.  g_sc: 0.762700
+ -- Quantized: layers.1.feed_forward.experts.74.down_proj                     bpw:  2.50  proxy_err: 0.000137  o.  g_sc: 0.760229
+ -- Quantized: layers.1.feed_forward.experts.75.down_proj                     bpw:  2.50  proxy_err: 0.000138  o.  g_sc: 0.758531
+ -- Quantized: layers.1.feed_forward.experts.76.down_proj                     bpw:  2.50  proxy_err: 0.000143  o.  g_sc: 0.756772
+ -- Quantized: layers.1.feed_forward.experts.77.down_proj                     bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.756810
+ -- Quantized: layers.1.feed_forward.experts.78.down_proj                     bpw:  2.50  proxy_err: 0.000446  o.  g_sc: 0.758788
+ -- Quantized: layers.1.feed_forward.experts.79.down_proj                     bpw:  2.50  proxy_err: 0.000326  o.  g_sc: 0.757446
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.80.down_proj                     bpw:  2.50  proxy_err: 0.000268  o.  g_sc: 0.760089
+ -- Quantized: layers.1.feed_forward.experts.81.down_proj                     bpw:  2.50  proxy_err: 0.000159  o.  g_sc: 0.758205
+ -- Quantized: layers.1.feed_forward.experts.82.down_proj                     bpw:  2.50  proxy_err: 0.000068  o.  g_sc: 0.759593
+ -- Quantized: layers.1.feed_forward.experts.83.down_proj                     bpw:  2.50  proxy_err: 0.000210  o.  g_sc: 0.757231
+ -- Quantized: layers.1.feed_forward.experts.84.down_proj                     bpw:  2.50  proxy_err: 0.000046  o.  g_sc: 0.759892
+ -- Quantized: layers.1.feed_forward.experts.85.down_proj                     bpw:  2.50  proxy_err: 0.000176  o.  g_sc: 0.757689
+ -- Quantized: layers.1.feed_forward.experts.86.down_proj                     bpw:  2.50  proxy_err: 0.000196  o.  g_sc: 0.759929
+ -- Quantized: layers.1.feed_forward.experts.87.down_proj                     bpw:  2.50  proxy_err: 0.000278  o.  g_sc: 0.759248
+ -- Quantized: layers.1.feed_forward.experts.88.down_proj                     bpw:  2.50  proxy_err: 0.000431  o.  g_sc: 0.758217
+ -- Quantized: layers.1.feed_forward.experts.89.down_proj                     bpw:  2.50  proxy_err: 0.000115  o.  g_sc: 0.760150
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.90.down_proj                     bpw:  2.50  proxy_err: 0.000060  o.  g_sc: 0.759700
+ -- Quantized: layers.1.feed_forward.experts.91.down_proj                     bpw:  2.50  proxy_err: 0.000180  o.  g_sc: 0.758835
+ -- Quantized: layers.1.feed_forward.experts.92.down_proj                     bpw:  2.50  proxy_err: 0.000105  o.  g_sc: 0.761422
+ -- Quantized: layers.1.feed_forward.experts.93.down_proj                     bpw:  2.50  proxy_err: 0.000092  o.  g_sc: 0.761182
+ -- Quantized: layers.1.feed_forward.experts.94.down_proj                     bpw:  2.50  proxy_err: 0.000138  o.  g_sc: 0.757687
+ -- Quantized: layers.1.feed_forward.experts.95.down_proj                     bpw:  2.50  proxy_err: 0.000549  o.  g_sc: 0.760666
+ -- Quantized: layers.1.feed_forward.experts.96.down_proj                     bpw:  2.50  proxy_err: 0.000046  o.  g_sc: 0.754483
+ -- Quantized: layers.1.feed_forward.experts.97.down_proj                     bpw:  2.50  proxy_err: 0.000102  o.  g_sc: 0.760606
+ -- Quantized: layers.1.feed_forward.experts.98.down_proj                     bpw:  2.50  proxy_err: 0.000176  o.  g_sc: 0.758776
+ -- Quantized: layers.1.feed_forward.experts.99.down_proj                     bpw:  2.50  proxy_err: 0.000275  o.  g_sc: 0.757933
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ -- Quantized: layers.1.feed_forward.experts.100.down_proj                    bpw:  2.50  proxy_err: 0.000762  o.  g_sc: 0.759598
+ -- Quantized: layers.1.feed_forward.experts.101.down_proj                    bpw:  2.50  proxy_err: 0.000180  o.  g_sc: 0.759884
+ -- Quantized: layers.1.feed_forward.experts.102.down_proj                    bpw:  2.50  proxy_err: 0.000079  o.  g_sc: 0.759390
+ -- Quantized: layers.1.feed_forward.experts.103.down_proj                    bpw:  2.50  proxy_err: 0.000182  o.  g_sc: 0.758435
+ -- Quantized: layers.1.feed_forward.experts.104.down_proj                    bpw:  2.50  proxy_err: 0.000073  o.  g_sc: 0.759659
+ -- Quantized: layers.1.feed_forward.experts.105.down_proj                    bpw:  2.50  proxy_err: 0.000133  o.  g_sc: 0.759991
+ -- Quantized: layers.1.feed_forward.experts.106.down_proj                    bpw:  2.50  proxy_err: 0.000187  o.  g_sc: 0.759291
+ -- Quantized: layers.1.feed_forward.experts.107.down_proj                    bpw:  2.50  proxy_err: 0.000161  o.  g_sc: 0.758990
+ -- Quantized: layers.1.feed_forward.experts.108.down_proj                    bpw:  2.50  proxy_err: 0.000055  o.  g_sc: 0.755460
+ -- Quantized: layers.1.feed_forward.experts.109.down_proj                    bpw:  2.50  proxy_err: 0.000288  o.  g_sc: 0.759861
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ -- Quantized: layers.1.feed_forward.experts.110.down_proj                    bpw:  2.50  proxy_err: 0.000417  o.  g_sc: 0.758334
+ -- Quantized: layers.1.feed_forward.experts.111.down_proj                    bpw:  2.50  proxy_err: 0.000533  o.  g_sc: 0.758744
+ -- Quantized: layers.1.feed_forward.experts.112.down_proj                    bpw:  2.50  proxy_err: 0.000147  o.  g_sc: 0.759839
+ -- Quantized: layers.1.feed_forward.experts.113.down_proj                    bpw:  2.50  proxy_err: 0.000332  o.  g_sc: 0.760482
+ -- Quantized: layers.1.feed_forward.experts.114.down_proj                    bpw:  2.50  proxy_err: 0.000062  o.  g_sc: 0.758587
+ -- Quantized: layers.1.feed_forward.experts.115.down_proj                    bpw:  2.50  proxy_err: 0.000068  o.  g_sc: 0.757497
+ -- Quantized: layers.1.feed_forward.experts.116.down_proj                    bpw:  2.50  proxy_err: 0.000087  o.  g_sc: 0.760523
+ -- Quantized: layers.1.feed_forward.experts.117.down_proj                    bpw:  2.50  proxy_err: 0.000122  o.  g_sc: 0.760278
+ -- Quantized: layers.1.feed_forward.experts.118.down_proj                    bpw:  2.50  proxy_err: 0.000444  o.  g_sc: 0.759954
+ -- Quantized: layers.1.feed_forward.experts.119.down_proj                    bpw:  2.50  proxy_err: 0.000217  o.  g_sc: 0.758377
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.120.down_proj                    bpw:  2.50  proxy_err: 0.000063  o.  g_sc: 0.760661
+ -- Quantized: layers.1.feed_forward.experts.121.down_proj                    bpw:  2.50  proxy_err: 0.000169  o.  g_sc: 0.759110
+ -- Quantized: layers.1.feed_forward.experts.122.down_proj                    bpw:  2.50  proxy_err: 0.000267  o.  g_sc: 0.759950
+ -- Quantized: layers.1.feed_forward.experts.123.down_proj                    bpw:  2.50  proxy_err: 0.000105  o.  g_sc: 0.759559
+ -- Quantized: layers.1.feed_forward.experts.124.down_proj                    bpw:  2.50  proxy_err: 0.000164  o.  g_sc: 0.758111
+ -- Quantized: layers.1.feed_forward.experts.125.down_proj                    bpw:  2.50  proxy_err: 0.000268  o.  g_sc: 0.757119
+ -- Quantized: layers.1.feed_forward.experts.126.down_proj                    bpw:  2.50  proxy_err: 0.000188  o.  g_sc: 0.758495
+ -- Quantized: layers.1.feed_forward.experts.127.down_proj                    bpw:  2.50  proxy_err: 0.000163  o.  g_sc: 0.761589
+ -- Quantized: layers.1.feed_forward.experts.128.down_proj                    bpw:  2.50  proxy_err: 0.000278  o.  g_sc: 0.756296
+ -- Quantized: layers.1.feed_forward.experts.129.down_proj                    bpw:  2.50  proxy_err: 0.000152  o.  g_sc: 0.759809
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 7/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 5/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 6/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.130.down_proj                    bpw:  2.50  proxy_err: 0.000280  o.  g_sc: 0.760329
+ -- Quantized: layers.1.feed_forward.experts.131.down_proj                    bpw:  2.50  proxy_err: 0.000390  o.  g_sc: 0.756862
+ -- Quantized: layers.1.feed_forward.experts.132.down_proj                    bpw:  2.50  proxy_err: 0.000624  o.  g_sc: 0.760840
+ -- Quantized: layers.1.feed_forward.experts.133.down_proj                    bpw:  2.50  proxy_err: 0.000143  o.  g_sc: 0.759013
+ -- Quantized: layers.1.feed_forward.experts.134.down_proj                    bpw:  2.50  proxy_err: 0.000099  o.  g_sc: 0.759914
+ -- Quantized: layers.1.feed_forward.experts.135.down_proj                    bpw:  2.50  proxy_err: 0.000228  o.  g_sc: 0.759651
+ -- Quantized: layers.1.feed_forward.experts.136.down_proj                    bpw:  2.50  proxy_err: 0.000111  o.  g_sc: 0.760650
+ -- Quantized: layers.1.feed_forward.experts.137.down_proj                    bpw:  2.50  proxy_err: 0.000188  o.  g_sc: 0.760919
+ -- Quantized: layers.1.feed_forward.experts.138.down_proj                    bpw:  2.50  proxy_err: 0.000346  o.  g_sc: 0.761359
+ -- Quantized: layers.1.feed_forward.experts.139.down_proj                    bpw:  2.50  proxy_err: 0.000073  o.  g_sc: 0.760598
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.140.down_proj                    bpw:  2.50  proxy_err: 0.000232  o.  g_sc: 0.757570
+ -- Quantized: layers.1.feed_forward.experts.141.down_proj                    bpw:  2.50  proxy_err: 0.000097  o.  g_sc: 0.757458
+ -- Quantized: layers.1.feed_forward.experts.142.down_proj                    bpw:  2.50  proxy_err: 0.000265  o.  g_sc: 0.758197
+ -- Quantized: layers.1.feed_forward.experts.143.down_proj                    bpw:  2.50  proxy_err: 0.000211  o.  g_sc: 0.758063
+ -- Quantized: layers.1.feed_forward.experts.144.down_proj                    bpw:  2.50  proxy_err: 0.000319  o.  g_sc: 0.760727
+ -- Quantized: layers.1.feed_forward.experts.145.down_proj                    bpw:  2.50  proxy_err: 0.000263  o.  g_sc: 0.756967
+ -- Quantized: layers.1.feed_forward.experts.146.down_proj                    bpw:  2.50  proxy_err: 0.000249  o.  g_sc: 0.759316
+ -- Quantized: layers.1.feed_forward.experts.147.down_proj                    bpw:  2.50  proxy_err: 0.000180  o.  g_sc: 0.757508
+ -- Quantized: layers.1.feed_forward.experts.148.down_proj                    bpw:  2.50  proxy_err: 0.000076  o.  g_sc: 0.756690
+ -- Quantized: layers.1.feed_forward.experts.149.down_proj                    bpw:  2.50  proxy_err: 0.000058  o.  g_sc: 0.757322
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.150.down_proj                    bpw:  2.50  proxy_err: 0.000416  o.  g_sc: 0.756872
+ -- Quantized: layers.1.feed_forward.experts.151.down_proj                    bpw:  2.50  proxy_err: 0.000099  o.  g_sc: 0.759640
+ -- Quantized: layers.1.feed_forward.experts.152.down_proj                    bpw:  2.50  proxy_err: 0.000143  o.  g_sc: 0.758462
+ -- Quantized: layers.1.feed_forward.experts.153.down_proj                    bpw:  2.50  proxy_err: 0.000333  o.  g_sc: 0.761437
+ -- Quantized: layers.1.feed_forward.experts.154.down_proj                    bpw:  2.50  proxy_err: 0.000051  o.  g_sc: 0.758934
+ -- Quantized: layers.1.feed_forward.experts.155.down_proj                    bpw:  2.50  proxy_err: 0.000149  o.  g_sc: 0.759476
+ -- Quantized: layers.1.feed_forward.experts.156.down_proj                    bpw:  2.50  proxy_err: 0.000037  o.  g_sc: 0.759447
+ -- Quantized: layers.1.feed_forward.experts.157.down_proj                    bpw:  2.50  proxy_err: 0.000144  o.  g_sc: 0.758384
+ -- Quantized: layers.1.feed_forward.experts.158.down_proj                    bpw:  2.50  proxy_err: 0.000235  o.  g_sc: 0.759552
+ -- Quantized: layers.1.feed_forward.experts.159.down_proj                    bpw:  2.50  proxy_err: 0.000050  o.  g_sc: 0.757844
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.160.down_proj                    bpw:  2.50  proxy_err: 0.000481  o.  g_sc: 0.761543
+ -- Quantized: layers.1.feed_forward.experts.161.down_proj                    bpw:  2.50  proxy_err: 0.000133  o.  g_sc: 0.760934
+ -- Quantized: layers.1.feed_forward.experts.162.down_proj                    bpw:  2.50  proxy_err: 0.000369  o.  g_sc: 0.759713
+ -- Quantized: layers.1.feed_forward.experts.163.down_proj                    bpw:  2.50  proxy_err: 0.000167  o.  g_sc: 0.760476
+ -- Quantized: layers.1.feed_forward.experts.164.down_proj                    bpw:  2.50  proxy_err: 0.000081  o.  g_sc: 0.762223
+ -- Quantized: layers.1.feed_forward.experts.165.down_proj                    bpw:  2.50  proxy_err: 0.000094  o.  g_sc: 0.758258
+ -- Quantized: layers.1.feed_forward.experts.166.down_proj                    bpw:  2.50  proxy_err: 0.000144  o.  g_sc: 0.757442
+ -- Quantized: layers.1.feed_forward.experts.167.down_proj                    bpw:  2.50  proxy_err: 0.000370  o.  g_sc: 0.758604
+ -- Quantized: layers.1.feed_forward.experts.168.down_proj                    bpw:  2.50  proxy_err: 0.000079  o.  g_sc: 0.759063
+ -- Quantized: layers.1.feed_forward.experts.169.down_proj                    bpw:  2.50  proxy_err: 0.000129  o.  g_sc: 0.759643
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ -- Quantized: layers.1.feed_forward.experts.170.down_proj                    bpw:  2.50  proxy_err: 0.000333  o.  g_sc: 0.757889
+ -- Quantized: layers.1.feed_forward.experts.171.down_proj                    bpw:  2.50  proxy_err: 0.000195  o.  g_sc: 0.757539
+ -- Quantized: layers.1.feed_forward.experts.172.down_proj                    bpw:  2.50  proxy_err: 0.000324  o.  g_sc: 0.759631
+ -- Quantized: layers.1.feed_forward.experts.173.down_proj                    bpw:  2.50  proxy_err: 0.000115  o.  g_sc: 0.758668
+ -- Quantized: layers.1.feed_forward.experts.174.down_proj                    bpw:  2.50  proxy_err: 0.000146  o.  g_sc: 0.759408
+ -- Quantized: layers.1.feed_forward.experts.175.down_proj                    bpw:  2.50  proxy_err: 0.000226  o.  g_sc: 0.758873
+ -- Quantized: layers.1.feed_forward.experts.176.down_proj                    bpw:  2.50  proxy_err: 0.000022  o.  g_sc: 0.761500
+ -- Quantized: layers.1.feed_forward.experts.177.down_proj                    bpw:  2.50  proxy_err: 0.000146  o.  g_sc: 0.758053
+ -- Quantized: layers.1.feed_forward.experts.178.down_proj                    bpw:  2.50  proxy_err: 0.000114  o.  g_sc: 0.757953
+ -- Quantized: layers.1.feed_forward.experts.179.down_proj                    bpw:  2.50  proxy_err: 0.000302  o.  g_sc: 0.761606
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.180.down_proj                    bpw:  2.50  proxy_err: 0.000142  o.  g_sc: 0.760424
+ -- Quantized: layers.1.feed_forward.experts.181.down_proj                    bpw:  2.50  proxy_err: 0.000090  o.  g_sc: 0.760945
+ -- Quantized: layers.1.feed_forward.experts.182.down_proj                    bpw:  2.50  proxy_err: 0.000099  o.  g_sc: 0.759916
+ -- Quantized: layers.1.feed_forward.experts.183.down_proj                    bpw:  2.50  proxy_err: 0.000093  o.  g_sc: 0.757299
+ -- Quantized: layers.1.feed_forward.experts.184.down_proj                    bpw:  2.50  proxy_err: 0.000298  o.  g_sc: 0.759659
+ -- Quantized: layers.1.feed_forward.experts.185.down_proj                    bpw:  2.50  proxy_err: 0.000061  o.  g_sc: 0.760981
+ -- Quantized: layers.1.feed_forward.experts.186.down_proj                    bpw:  2.50  proxy_err: 0.000128  o.  g_sc: 0.761497
+ -- Quantized: layers.1.feed_forward.experts.187.down_proj                    bpw:  2.50  proxy_err: 0.000372  o.  g_sc: 0.759579
+ -- Quantized: layers.1.feed_forward.experts.188.down_proj                    bpw:  2.50  proxy_err: 0.000191  o.  g_sc: 0.759279
+ -- Quantized: layers.1.feed_forward.experts.189.down_proj                    bpw:  2.50  proxy_err: 0.000230  o.  g_sc: 0.758677
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.190.down_proj                    bpw:  2.50  proxy_err: 0.000221  o.  g_sc: 0.758138
+ -- Quantized: layers.1.feed_forward.experts.191.down_proj                    bpw:  2.50  proxy_err: 0.000419  o.  g_sc: 0.759352
+ -- Quantized: layers.1.feed_forward.experts.192.down_proj                    bpw:  2.50  proxy_err: 0.000119  o.  g_sc: 0.758803
+ -- Quantized: layers.1.feed_forward.experts.193.down_proj                    bpw:  2.50  proxy_err: 0.000395  o.  g_sc: 0.759735
+ -- Quantized: layers.1.feed_forward.experts.194.down_proj                    bpw:  2.50  proxy_err: 0.000092  o.  g_sc: 0.760291
+ -- Quantized: layers.1.feed_forward.experts.195.down_proj                    bpw:  2.50  proxy_err: 0.000123  o.  g_sc: 0.762490
+ -- Quantized: layers.1.feed_forward.experts.196.down_proj                    bpw:  2.50  proxy_err: 0.000149  o.  g_sc: 0.757868
+ -- Quantized: layers.1.feed_forward.experts.197.down_proj                    bpw:  2.50  proxy_err: 0.000068  o.  g_sc: 0.759701
+ -- Quantized: layers.1.feed_forward.experts.198.down_proj                    bpw:  2.50  proxy_err: 0.000156  o.  g_sc: 0.757930
+ -- Quantized: layers.1.feed_forward.experts.199.down_proj                    bpw:  2.50  proxy_err: 0.000221  o.  g_sc: 0.760479
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.200.down_proj                    bpw:  2.50  proxy_err: 0.000159  o.  g_sc: 0.759211
+ -- Quantized: layers.1.feed_forward.experts.201.down_proj                    bpw:  2.50  proxy_err: 0.000159  o.  g_sc: 0.758533
+ -- Quantized: layers.1.feed_forward.experts.202.down_proj                    bpw:  2.50  proxy_err: 0.000308  o.  g_sc: 0.759884
+ -- Quantized: layers.1.feed_forward.experts.203.down_proj                    bpw:  2.50  proxy_err: 0.000273  o.  g_sc: 0.759817
+ -- Quantized: layers.1.feed_forward.experts.204.down_proj                    bpw:  2.50  proxy_err: 0.000169  o.  g_sc: 0.761778
+ -- Quantized: layers.1.feed_forward.experts.205.down_proj                    bpw:  2.50  proxy_err: 0.000072  o.  g_sc: 0.759871
+ -- Quantized: layers.1.feed_forward.experts.206.down_proj                    bpw:  2.50  proxy_err: 0.000220  o.  g_sc: 0.760177
+ -- Quantized: layers.1.feed_forward.experts.207.down_proj                    bpw:  2.50  proxy_err: 0.000062  o.  g_sc: 0.757988
+ -- Quantized: layers.1.feed_forward.experts.208.down_proj                    bpw:  2.50  proxy_err: 0.000073  o.  g_sc: 0.760717
+ -- Quantized: layers.1.feed_forward.experts.209.down_proj                    bpw:  2.50  proxy_err: 0.000050  o.  g_sc: 0.759006
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ -- Quantized: layers.1.feed_forward.experts.210.down_proj                    bpw:  2.50  proxy_err: 0.000290  o.  g_sc: 0.759467
+ -- Quantized: layers.1.feed_forward.experts.211.down_proj                    bpw:  2.50  proxy_err: 0.000086  o.  g_sc: 0.760670
+ -- Quantized: layers.1.feed_forward.experts.212.down_proj                    bpw:  2.50  proxy_err: 0.000667  o.  g_sc: 0.758979
+ -- Quantized: layers.1.feed_forward.experts.213.down_proj                    bpw:  2.50  proxy_err: 0.000105  o.  g_sc: 0.759540
+ -- Quantized: layers.1.feed_forward.experts.214.down_proj                    bpw:  2.50  proxy_err: 0.000045  o.  g_sc: 0.759203
+ -- Quantized: layers.1.feed_forward.experts.215.down_proj                    bpw:  2.50  proxy_err: 0.000240  o.  g_sc: 0.757567
+ -- Quantized: layers.1.feed_forward.experts.216.down_proj                    bpw:  2.50  proxy_err: 0.000084  o.  g_sc: 0.758702
+ -- Quantized: layers.1.feed_forward.experts.217.down_proj                    bpw:  2.50  proxy_err: 0.000297  o.  g_sc: 0.759821
+ -- Quantized: layers.1.feed_forward.experts.218.down_proj                    bpw:  2.50  proxy_err: 0.000296  o.  g_sc: 0.760643
+ -- Quantized: layers.1.feed_forward.experts.219.down_proj                    bpw:  2.50  proxy_err: 0.000080  o.  g_sc: 0.759563
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ -- Quantized: layers.1.feed_forward.experts.220.down_proj                    bpw:  2.50  proxy_err: 0.000080  o.  g_sc: 0.760279
+ -- Quantized: layers.1.feed_forward.experts.221.down_proj                    bpw:  2.50  proxy_err: 0.000170  o.  g_sc: 0.760681
+ -- Quantized: layers.1.feed_forward.experts.222.down_proj                    bpw:  2.50  proxy_err: 0.000362  o.  g_sc: 0.758894
+ -- Quantized: layers.1.feed_forward.experts.223.down_proj                    bpw:  2.50  proxy_err: 0.000076  o.  g_sc: 0.758087
+ -- Quantized: layers.1.feed_forward.experts.224.down_proj                    bpw:  2.50  proxy_err: 0.000057  o.  g_sc: 0.757849
+ -- Quantized: layers.1.feed_forward.experts.225.down_proj                    bpw:  2.50  proxy_err: 0.000329  o.  g_sc: 0.760202
+ -- Quantized: layers.1.feed_forward.experts.226.down_proj                    bpw:  2.50  proxy_err: 0.000096  o.  g_sc: 0.757526
+ -- Quantized: layers.1.feed_forward.experts.227.down_proj                    bpw:  2.50  proxy_err: 0.000076  o.  g_sc: 0.756479
+ -- Quantized: layers.1.feed_forward.experts.228.down_proj                    bpw:  2.50  proxy_err: 0.000107  o.  g_sc: 0.757370
+ -- Quantized: layers.1.feed_forward.experts.229.down_proj                    bpw:  2.50  proxy_err: 0.000252  o.  g_sc: 0.759601
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.230.down_proj                    bpw:  2.50  proxy_err: 0.000274  o.  g_sc: 0.760711
+ -- Quantized: layers.1.feed_forward.experts.231.down_proj                    bpw:  2.50  proxy_err: 0.000121  o.  g_sc: 0.758228
+ -- Quantized: layers.1.feed_forward.experts.232.down_proj                    bpw:  2.50  proxy_err: 0.000092  o.  g_sc: 0.759610
+ -- Quantized: layers.1.feed_forward.experts.233.down_proj                    bpw:  2.50  proxy_err: 0.000082  o.  g_sc: 0.761333
+ -- Quantized: layers.1.feed_forward.experts.234.down_proj                    bpw:  2.50  proxy_err: 0.000254  o.  g_sc: 0.761553
+ -- Quantized: layers.1.feed_forward.experts.235.down_proj                    bpw:  2.50  proxy_err: 0.000125  o.  g_sc: 0.760869
+ -- Quantized: layers.1.feed_forward.experts.236.down_proj                    bpw:  2.50  proxy_err: 0.000150  o.  g_sc: 0.758304
+ -- Quantized: layers.1.feed_forward.experts.237.down_proj                    bpw:  2.50  proxy_err: 0.001636  o.  g_sc: 0.757709
+ -- Quantized: layers.1.feed_forward.experts.238.down_proj                    bpw:  2.50  proxy_err: 0.000098  o.  g_sc: 0.757338
+ -- Quantized: layers.1.feed_forward.experts.239.down_proj                    bpw:  2.50  proxy_err: 0.000097  o.  g_sc: 0.760023
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ -- Quantized: layers.1.feed_forward.experts.240.down_proj                    bpw:  2.50  proxy_err: 0.000602  o.  g_sc: 0.759993
+ -- Quantized: layers.1.feed_forward.experts.241.down_proj                    bpw:  2.50  proxy_err: 0.000106  o.  g_sc: 0.758864
+ -- Quantized: layers.1.feed_forward.experts.242.down_proj                    bpw:  2.50  proxy_err: 0.000086  o.  g_sc: 0.759376
+ -- Quantized: layers.1.feed_forward.experts.243.down_proj                    bpw:  2.50  proxy_err: 0.000083  o.  g_sc: 0.757391
+ -- Quantized: layers.1.feed_forward.experts.244.down_proj                    bpw:  2.50  proxy_err: 0.000239  o.  g_sc: 0.758773
+ -- Quantized: layers.1.feed_forward.experts.245.down_proj                    bpw:  2.50  proxy_err: 0.000061  o.  g_sc: 0.759104
+ -- Quantized: layers.1.feed_forward.experts.246.down_proj                    bpw:  2.50  proxy_err: 0.000269  o.  g_sc: 0.758359
+ -- Quantized: layers.1.feed_forward.experts.247.down_proj                    bpw:  2.50  proxy_err: 0.000458  o.  g_sc: 0.759388
+ -- Quantized: layers.1.feed_forward.experts.248.down_proj                    bpw:  2.50  proxy_err: 0.000188  o.  g_sc: 0.758900
+ -- Quantized: layers.1.feed_forward.experts.249.down_proj                    bpw:  2.50  proxy_err: 0.000046  o.  g_sc: 0.758517
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ -- Quantized: layers.1.feed_forward.experts.250.down_proj                    bpw:  2.50  proxy_err: 0.000416  o.  g_sc: 0.759360
+ -- Quantized: layers.1.feed_forward.experts.251.down_proj                    bpw:  2.50  proxy_err: 0.000426  o.  g_sc: 0.759238
+ -- Quantized: layers.1.feed_forward.experts.252.down_proj                    bpw:  2.50  proxy_err: 0.000337  o.  g_sc: 0.758589
+ -- Quantized: layers.1.feed_forward.experts.253.down_proj                    bpw:  2.50  proxy_err: 0.000060  o.  g_sc: 0.759241
+ -- Quantized: layers.1.feed_forward.experts.254.down_proj                    bpw:  2.50  proxy_err: 0.000089  o.  g_sc: 0.758327
+ -- Quantized: layers.1.feed_forward.experts.255.down_proj                    bpw:  2.50  proxy_err: 0.000085  o.  g_sc: 0.760605
+ -- Quantized: layers.1                                                       bpw:  2.51  rfn: 0.023540  cos: 0.000391  sqnr: 33.513033  [6314.48 s]  rss: 18.75 GB
+ -- Estimated remaining time: warming up (1/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: norm
+ -- Quantized: norm                                                           bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [65.45 s]  rss: 10.77 GB
+ -- Estimated remaining time: warming up (2/3 timed blocks)
+ -- Loading unquantized module: output
+ -- Captured: output
+ -- Hessians: block
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 1/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 2/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 3/10
+ !! Cholesky decomp. failed, increasing diagonal damping, attempt 4/10
+ -- Quantized: output                                                         bpw:  6.00  proxy_err: 0.000053  o.  g_sc: 0.497756
+ -- Quantized: output                                                         bpw:  6.00  rfn: 0.007153  cos: 0.000031  sqnr: 43.896762  [328.10 s]  rss: 20.72 GB
+ -- Estimated remaining time: < 1 minute (avg over last 3 blocks)
+ -- Saving checkpoint
+ -- Creating directory /ergo/out/l0-1-2.5bpw
+ -- Writing model-00001-of-00002.safetensors
+ -- Writing model-00002-of-00002.safetensors
+ -- Copying non-tensor files from /models/ergo-mxfp8-l0-1-cfg2
+     - README.md
+     - tokenizer_config.json
+     - LICENSE.md
+     - chat_template.jinja
+     - generation_config.json
+     - tokenizer.model
+     - tokenizer.json
+ -- Writing model.safetensors.index.json
+ -- Writing config.json
+ -- Creating quantization_config.json
+ -- Finished compiling model to /ergo/out/l0-1-2.5bpw
+ -- All done
+total 11371280
+drwxr-xr-x 2 user user       4096 Dec  2 12:23 .
+drwxrwxr-x 3 user user       4096 Dec  2 12:23 ..
+-rw-rw-r-- 1 user user       5978 Dec  2 12:23 chat_template.jinja
+-rw-r--r-- 1 user user       1580 Dec  2 12:23 config.json
+-rw-rw-r-- 1 user user        152 Dec  2 12:23 generation_config.json
+-rw-rw-r-- 1 user user       6416 Dec  2 12:23 LICENSE.md
+-rw-r--r-- 1 user user 4510326635 Dec  2 12:23 model-00001-of-00002.safetensors
+-rw-r--r-- 1 user user 7094742552 Dec  2 12:23 model-00002-of-00002.safetensors
+-rw-r--r-- 1 user user     200100 Dec  2 12:23 model.safetensors.index.json
+-rw-r--r-- 1 user user     656681 Dec  2 12:23 quantization_config.json
+-rw-rw-r-- 1 user user      17199 Dec  2 12:23 README.md
+-rw-rw-r-- 1 user user       1089 Dec  2 12:23 tokenizer_config.json
+-r--r--r-- 1 user user   33604895 Dec  2 12:23 tokenizer.json
+-r--r--r-- 1 user user    4584257 Dec  2 12:23 tokenizer.model
+11G	/home/user/ergo/out/l0-1-2.5bpw
+embedding prompt 0 T=6: rel L2 2.07e-04, min token cos 1.000000, max abs 1.767e-03, nonfinite 0
+embedding prompt 1 T=32: rel L2 2.07e-04, min token cos 1.000000, max abs 5.880e-03, nonfinite 0
+embedding prompt 2 T=153: rel L2 2.06e-04, min token cos 1.000000, max abs 5.880e-03, nonfinite 0
+embedding prompt 3 T=664: rel L2 2.08e-04, min token cos 1.000000, max abs 5.880e-03, nonfinite 0
+layer 0 prompt 0 T=6: rel L2 2.42e-02, min token cos 0.999172, max abs 1.027e+00, nonfinite 0
+layer 0 prompt 1 T=32: rel L2 2.28e-02, min token cos 0.999111, max abs 1.145e+00, nonfinite 0
+layer 0 prompt 2 T=153: rel L2 2.02e-02, min token cos 0.999008, max abs 1.466e+00, nonfinite 0
+layer 0 prompt 3 T=664: rel L2 2.51e-02, min token cos 0.998580, max abs 1.735e+00, nonfinite 0
+layer 1 prompt 0 T=6: rel L2 3.06e-02, min token cos 0.998695, max abs 3.279e+00, nonfinite 0
+layer 1 prompt 1 T=32: rel L2 2.53e-02, min token cos 0.998374, max abs 4.671e+00, nonfinite 0
+layer 1 prompt 2 T=153: rel L2 2.20e-02, min token cos 0.997523, max abs 4.955e+00, nonfinite 0
+layer 1 prompt 3 T=664: rel L2 2.23e-02, min token cos 0.997585, max abs 7.946e+00, nonfinite 0
+WORST rel diff 3.06e-02 (isolated)
+SMOKE DONE

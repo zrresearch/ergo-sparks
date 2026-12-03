@@ -1,0 +1,28 @@
+
+
+
+
+
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.178.04.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+layer 0 (sliding_attention, dense) prompt 0 T=6: rel L2 2.45e-03, min token cos 0.999994, max abs 1.490e-01
+layer 0 (sliding_attention, dense) prompt 1 T=32: rel L2 1.97e-03, min token cos 0.999996, max abs 2.197e-01
+layer 0 (sliding_attention, dense) prompt 2 T=153: rel L2 1.87e-03, min token cos 0.999991, max abs 2.496e-01
+layer 0 (sliding_attention, dense) prompt 3 T=664: rel L2 1.65e-03, min token cos 0.999994, max abs 2.734e-01
+layer 1 (sliding_attention, sparse) prompt 0 T=6: rel L2 2.66e-03, min token cos 0.999995, max abs 5.491e-01
+layer 1 (sliding_attention, sparse) prompt 1 T=32: rel L2 3.03e-03, min token cos 0.999985, max abs 1.212e+00
+layer 1 (sliding_attention, sparse) prompt 2 T=153: rel L2 4.14e-03, min token cos 0.999915, max abs 1.305e+00
+layer 1 (sliding_attention, sparse) prompt 3 T=664: rel L2 3.84e-03, min token cos 0.999561, max abs 3.668e+00
+layer 2 (sliding_attention, sparse) prompt 0 T=6: rel L2 4.02e-03, min token cos 0.999990, max abs 1.258e+00
+layer 2 (sliding_attention, sparse) prompt 1 T=32: rel L2 3.62e-03, min token cos 0.999985, max abs 6.223e+00
+layer 2 (sliding_attention, sparse) prompt 2 T=153: rel L2 4.86e-03, min token cos 0.998360, max abs 2.157e+00
+layer 2 (sliding_attention, sparse) prompt 3 T=664: rel L2 3.31e-03, min token cos 0.999821, max abs 6.242e+00
+layer 3 (full_attention, sparse) prompt 0 T=6: rel L2 7.21e-04, min token cos 0.999996, max abs 2.605e-01
+layer 3 (full_attention, sparse) prompt 1 T=32: rel L2 2.01e-03, min token cos 0.999998, max abs 1.957e+00
+layer 3 (full_attention, sparse) prompt 2 T=153: rel L2 2.73e-04, min token cos 0.999999, max abs 1.388e-01
+layer 3 (full_attention, sparse) prompt 3 T=664: rel L2 1.25e-03, min token cos 0.999993, max abs 2.517e+00
+layer 4 (sliding_attention, sparse) prompt 0 T=6: rel L2 1.86e-03, min token cos 0.999996, max abs 1.382e+00
+layer 4 (sliding_attention, sparse) prompt 1 T=32: rel L2 7.28e-04, min token cos 0.999968, max abs 5.023e-01
+layer 4 (sliding_attention, sparse) prompt 2 T=153: rel L2 1.87e-03, min token cos 0.999990, max abs 4.308e+00
+layer 4 (sliding_attention, sparse) prompt 3 T=664: rel L2 2.12e-03, min token cos 0.999405, max abs 3.761e+00

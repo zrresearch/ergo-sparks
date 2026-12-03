@@ -1,0 +1,32 @@
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_Attention; options = {std::shared_ptr<BC_Attention>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/attention_bc.h:11:74:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_SharedKVAttention; options = {std::shared_ptr<BC_SharedKVAttention>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/shared_kv_attention_bc.h:1:98:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_MLAttention; options = {std::shared_ptr<BC_MLAttention>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/mla_attention_bc.h:1:80:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_GatedRMSNorm; options = {std::shared_ptr<BC_GatedRMSNorm>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/gated_rmsnorm_bc.h:1:83:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_AttnResidual; options = {std::shared_ptr<BC_AttnResidual>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/attn_residual_bc.h:1:83:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_GatedMLP; options = {std::shared_ptr<BC_GatedMLP>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/mlp_bc.h:1:71:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_MLP; options = {std::shared_ptr<BC_MLP>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/mlp_bc.h:42:56:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_BlockSparseMLP; options = {std::shared_ptr<BC_BlockSparseMLP>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/blocksparse_mlp_bc.h:1:89:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_DSV4Compressor; options = {std::shared_ptr<BC_DSV4Compressor>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/dsv4_compressor_bc.h:1:89:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_DSV4Attention; options = {std::shared_ptr<BC_DSV4Attention>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/dsv4_attn_bc.h:1:86:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_DSV4BatchAttention; options = {std::shared_ptr<BC_DSV4BatchAttention>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/libtorch/dsv4_attn_bc.h:26:101:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = BC_SAM; options = {std::shared_ptr<BC_SAM>}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/sam_bc.h:1:56:   required from here
+/usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h: In instantiation of ‘pybind11::class_< <template-parameter-1-1>, <template-parameter-1-2> >::class_(pybind11::handle, const char*, const Extra& ...) [with Extra = {}; type_ = FrozenSAMCursor; options = {}]’:
+/ergo/exllamav3/exllamav3/exllamav3_ext/sam_bc.h:8:49:   required from here
+  363 |   struct alignas(c10::hardware_destructive_interference_size) PerDevicePool {
+  364 |     alignas(c10::hardware_destructive_interference_size) std::mutex mutex_;
+/ergo/exllamav3/exllamav3/exllamav3_ext/sam.cpp: In member function ‘std::pair<long int, long int> BC_SAM::accept_tensor(const at::Tensor&)’:
+  140 |     for (int i = 0; i < len - 1; ++i)
+/home/user/ergo/exllamav3/exllamav3_ext.cpython-312-aarch64-linux-gnu.so
+BUILD DONE
