@@ -1,0 +1,236 @@
+23:05 profile start
+=============
+== PyTorch ==
+=============
+PyTorch Version 2.13.0a0+9186a08
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.178.04.
+ -- Creating new job
+    Input directory: /model
+    Output directory: /ergo/out
+    Working directory: /ergo/work
+    Calibration size: 250 rows, 2048 columns
+    Target bitrate: 2.5 (decoder), 6 (head)
+    Output scales: auto
+    Codebook: mul1
+ -- Swapping to system memory disabled (integrated GPU)
+ -- Loaded model config
+    Architecture: ErgoForCausalLM
+ -- Created model instance:
+     - ErgoModel
+         - Embedding
+         - TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - MLP
+                 - [2x] Linear
+             - RMSNorm
+         - TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - BlockSparseMLP
+                 - [513x] Linear
+                 - MLP
+                     - [2x] Linear
+                 - RMSNorm
+             - RMSNorm
+         - RMSNorm
+         - Linear
+ -- Loaded tokenizer
+    Vocab size: 262144
+ -- RoPE settings
+    head_dim: 128
+    rope_scaling: None
+    rope_theta: 1000000.0
+    rotary_dim: None
+    partial_rotary_factor: 1.0
+    max_position_embeddings: 1048576
+    original_max_position_embeddings: None
+    rope_style: GPTJ
+    llama_4_scaling_beta: 0.0
+ -- Deciding quantization strategy
+ -- Quantization strategy, summary:
+     - 2.5 bpw:
+        layers.*.attention.k_proj                          2 tensors
+        layers.*.attention.q_proj                          2 tensors
+        layers.*.attention.v_proj                          2 tensors
+        layers.*.attention.wo                              2 tensors
+        layers.*.feed_forward.down                         1 tensor
+        layers.*.feed_forward.experts.*.down_proj        256 tensors
+        layers.*.feed_forward.experts.*.up_proj          256 tensors
+        layers.*.feed_forward.shared_down_proj             1 tensor
+        layers.*.feed_forward.shared_up_proj               1 tensor
+        layers.*.feed_forward.up                           1 tensor
+     - 6 bpw:
+        output                                             1 tensor
+ -- Final bitrate (excluding head): 2.50
+ -- Preparing input state
+ -- Loading unquantized module: tok_embeddings
+ -- Quantized: tok_embeddings                                                 bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [6.98 s]  rss: 21.09 GB
+ -- Loading unquantized module: layers.0
+ -- Captured: layers.0
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.down, block.mlp.input
+ -- Quantized: layers.0.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000406  o.  g_sc: 0.741699
+ -- Quantized: layers.0.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000369  o.  g_sc: 0.750721
+ -- Quantized: layers.0.attention.v_proj                                      bpw:  2.50  proxy_err: 0.000729  o.  g_sc: 0.754445
+ -- Quantized: layers.0.attention.wo                                          bpw:  2.50  proxy_err: 0.000337  o.  g_sc: 0.738877
+ -- Quantized: layers.0.feed_forward.up                                       bpw:  2.50  proxy_err: 0.000151  o.  g_sc: 0.757648
+ -- Quantized: layers.0.feed_forward.down                                     bpw:  2.50  proxy_err: 0.000114  o.  g_sc: 0.759472
+ -- Quantized: layers.0                                                       bpw:  2.50  rfn: 0.018475  cos: 0.000180  sqnr: 36.583201  [531.75 s]  rss: 17.25 GB
+ -- Estimated remaining time: warming up (1/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.1
+ -- Capturing in 13 passes: 8.6 GB of Hessians, 0.7 GB free
+ -- Captured: layers.1
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.1.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.738514
+ -- Quantized: layers.1.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000081  o.  g_sc: 0.728083
+ -- Quantized: layers.1.attention.v_proj                                      bpw:  2.50  proxy_err: 0.000281  o.  g_sc: 0.751135
+ -- Quantized: layers.1.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.000237  o.  g_sc: 0.751403
+ -- Quantized: layers.1.attention.wo                                          bpw:  2.50  proxy_err: 0.000287  o.  g_sc: 0.726652
+ -- Quantized: layers.1.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001350  o.  g_sc: 0.758453
+ -- Quantized: layers.1                                                       bpw:  2.51  rfn: 0.020170  cos: 0.000291  sqnr: 34.672092  [6201.35 s]  rss: 17.67 GB
+ -- Estimated remaining time: warming up (2/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: norm
+ -- Quantized: norm                                                           bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [59.85 s]  rss: 10.04 GB
+ -- Estimated remaining time: 37 minutes (avg over last 3 blocks)
+ -- Loading unquantized module: output
+ -- Captured: output
+ -- Hessians: block
+ -- Quantized: output                                                         bpw:  6.00  proxy_err: 0.000037  o.  g_sc: 0.497704
+ -- Quantized: output                                                         bpw:  6.00  rfn: 0.005872  cos: 0.000024  sqnr: 45.916626  [342.03 s]  rss: 15.17 GB
+ -- Estimated remaining time: < 1 minute (avg over last 4 blocks)
+ -- Saving checkpoint
+ -- Writing into /ergo/out
+ -- Writing model-00001-of-00002.safetensors
+ -- Writing model-00002-of-00002.safetensors
+ -- Copying non-tensor files from /model
+     - tokenizer.model
+     - tokenizer_config.json
+     - generation_config.json
+     - chat_template.jinja
+     - tokenizer.json
+ -- Writing model.safetensors.index.json
+ -- Writing config.json
+ -- Creating quantization_config.json
+ -- Finished compiling model to /ergo/out
+ -- All done
+{
+ "elapsed_s": 7171.474205732346,
+ "inclusive": {
+  "quantize_tiles_multigpu": {
+   "calls": 29892,
+   "s": 5422.4
+  },
+  "quantize_exl3_batch": {
+   "calls": 61,
+   "s": 5370.17
+  },
+  "quantize_tiles_frac": {
+   "calls": 29371,
+   "s": 5265.47
+  },
+  "ext.quantize_tiles_frac": {
+   "calls": 29371,
+   "s": 5264.57
+  },
+  "ldlq_batched": {
+   "calls": 63,
+   "s": 4611.14
+  },
+  "g_scale_search_batch": {
+   "calls": 66,
+   "s": 519.28
+  },
+  "quantize_exl3": {
+   "calls": 5,
+   "s": 423.69
+  },
+  "ldlq": {
+   "calls": 5,
+   "s": 347.79
+  },
+  "refit_scales": {
+   "calls": 525,
+   "s": 266.62
+  },
+  "quantize_tiles": {
+   "calls": 521,
+   "s": 156.72
+  },
+  "ext.quantize_tiles": {
+   "calls": 521,
+   "s": 156.66
+  },
+  "regularize": {
+   "calls": 525,
+   "s": 25.78
+  },
+  "scaled_ldl": {
+   "calls": 525,
+   "s": 19.93
+  },
+  "g_scale_gss": {
+   "calls": 5,
+   "s": 18.17
+  },
+  "block_ldl": {
+   "calls": 525,
+   "s": 14.53
+  },
+  "unrotate_H": {
+   "calls": 791,
+   "s": 7.62
+  },
+  "blockwise_preapply_had_r_": {
+   "calls": 2106,
+   "s": 6.92
+  },
+  "blockwise_preapply_had_l_": {
+   "calls": 2106,
+   "s": 4.79
+  },
+  "finalize_capture_H": {
+   "calls": 525,
+   "s": 2.1
+  },
+  "preapply_had_r_": {
+   "calls": 525,
+   "s": 1.73
+  },
+  "original_H": {
+   "calls": 525,
+   "s": 1.7
+  },
+  "sample_scale_tiles": {
+   "calls": 525,
+   "s": 1.62
+  },
+  "preapply_had_l_": {
+   "calls": 525,
+   "s": 1.61
+  },
+  "pack_trellis": {
+   "calls": 525,
+   "s": 0.79
+  },
+  "ext.pack_trellis_frac": {
+   "calls": 524,
+   "s": 0.73
+  },
+  "ext.pack_trellis": {
+   "calls": 1,
+   "s": 0.03
+  },
+  "ext.quantize_tiles_scratch": {
+   "calls": 1,
+   "s": 0.0
+  }
+ }
+}PROF DONE 01:05

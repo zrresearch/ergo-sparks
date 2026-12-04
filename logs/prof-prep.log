@@ -1,0 +1,6 @@
+[job] job-mx8k10s0-cdd6a0 started: ergo profile prep: copy layers 0-1 subset + exl3 build to spark-dell3  (pnpm -s job tail job-mx8k10s0-cdd6a0)
+156M	/home/user/ergo-prof/exllamav3
+31G	/home/user/ergo-prof/model
+13M	/home/user/ergo-prof/pylib-exl3
+PREP DONE
+[job] job-mx8k10s0-cdd6a0 done (exit 0) after 1m 11s

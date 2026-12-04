@@ -1,0 +1,113 @@
+{
+ "elapsed_s": 7171.474205732346,
+ "inclusive": {
+  "quantize_tiles_multigpu": {
+   "calls": 29892,
+   "s": 5422.4
+  },
+  "quantize_exl3_batch": {
+   "calls": 61,
+   "s": 5370.17
+  },
+  "quantize_tiles_frac": {
+   "calls": 29371,
+   "s": 5265.47
+  },
+  "ext.quantize_tiles_frac": {
+   "calls": 29371,
+   "s": 5264.57
+  },
+  "ldlq_batched": {
+   "calls": 63,
+   "s": 4611.14
+  },
+  "g_scale_search_batch": {
+   "calls": 66,
+   "s": 519.28
+  },
+  "quantize_exl3": {
+   "calls": 5,
+   "s": 423.69
+  },
+  "ldlq": {
+   "calls": 5,
+   "s": 347.79
+  },
+  "refit_scales": {
+   "calls": 525,
+   "s": 266.62
+  },
+  "quantize_tiles": {
+   "calls": 521,
+   "s": 156.72
+  },
+  "ext.quantize_tiles": {
+   "calls": 521,
+   "s": 156.66
+  },
+  "regularize": {
+   "calls": 525,
+   "s": 25.78
+  },
+  "scaled_ldl": {
+   "calls": 525,
+   "s": 19.93
+  },
+  "g_scale_gss": {
+   "calls": 5,
+   "s": 18.17
+  },
+  "block_ldl": {
+   "calls": 525,
+   "s": 14.53
+  },
+  "unrotate_H": {
+   "calls": 791,
+   "s": 7.62
+  },
+  "blockwise_preapply_had_r_": {
+   "calls": 2106,
+   "s": 6.92
+  },
+  "blockwise_preapply_had_l_": {
+   "calls": 2106,
+   "s": 4.79
+  },
+  "finalize_capture_H": {
+   "calls": 525,
+   "s": 2.1
+  },
+  "preapply_had_r_": {
+   "calls": 525,
+   "s": 1.73
+  },
+  "original_H": {
+   "calls": 525,
+   "s": 1.7
+  },
+  "sample_scale_tiles": {
+   "calls": 525,
+   "s": 1.62
+  },
+  "preapply_had_l_": {
+   "calls": 525,
+   "s": 1.61
+  },
+  "pack_trellis": {
+   "calls": 525,
+   "s": 0.79
+  },
+  "ext.pack_trellis_frac": {
+   "calls": 524,
+   "s": 0.73
+  },
+  "ext.pack_trellis": {
+   "calls": 1,
+   "s": 0.03
+  },
+  "ext.quantize_tiles_scratch": {
+   "calls": 1,
+   "s": 0.0
+  }
+ }
+}
