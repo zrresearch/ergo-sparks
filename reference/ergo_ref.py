@@ -201,6 +201,7 @@ def main():
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--stats", help="write max |activation| per layer and stage to this JSON")
+    ap.add_argument("--all-logits", action="store_true", help="also save FP32 logits at every position (full model: the KL gate)")
     a = ap.parse_args()
     global STATS
     if a.stats:
@@ -229,8 +230,11 @@ def main():
     nw = ck.get("norm.weight")
     head = ck.get("output.weight")
     last = [mm32(rms(x[-1:], nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
-    torch.save({"ids": seqs, "hidden": [torch.stack(h) for h in hidden], "routes": routes, "last_logits": last,
-                "layers": a.layers, "model": os.path.abspath(a.model)}, a.out)
+    out = {"ids": seqs, "hidden": [torch.stack(h) for h in hidden], "routes": routes, "last_logits": last,
+           "layers": a.layers, "model": os.path.abspath(a.model)}
+    if a.all_logits:
+        out["logits"] = [mm32(rms(x, nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
+    torch.save(out, a.out)
     print(f"saved {a.out}")
     if a.stats:
         json.dump(STATS, open(a.stats, "w"), indent=1)

@@ -1,0 +1,315 @@
+=============
+== PyTorch ==
+=============
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.178.04.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+ -- Creating new job
+    Input directory: /model
+    Output directory: /ergo/out/ergo-2.5bpw
+    Working directory: /ergo/work/full
+    Calibration size: 250 rows, 2048 columns
+    Target bitrate: 2.5 (decoder), 6 (head)
+    Output scales: auto
+    Codebook: mul1
+ -- Swapping to system memory disabled (integrated GPU)
+ -- Loaded model config
+    Architecture: ErgoForCausalLM
+ -- Created model instance:
+     - ErgoModel
+         - Embedding
+         - TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - MLP
+                 - [2x] Linear
+             - RMSNorm
+         - [63x] TransformerBlock
+             - RMSNorm
+             - Attention
+                 - [4x] Linear
+                 - [2x] RMSNorm
+             - [2x] RMSNorm
+             - BlockSparseMLP
+                 - [513x] Linear
+                 - MLP
+                     - [2x] Linear
+                 - RMSNorm
+             - RMSNorm
+         - RMSNorm
+         - Linear
+ -- Loaded tokenizer
+    Vocab size: 262144
+ -- RoPE settings
+    head_dim: 128
+    rope_scaling: None
+    rope_theta: 1000000.0
+    rotary_dim: None
+    partial_rotary_factor: 1.0
+    max_position_embeddings: 1048576
+    original_max_position_embeddings: None
+    rope_style: GPTJ
+    llama_4_scaling_beta: 0.0
+ -- Deciding quantization strategy
+ -- Quantization strategy, summary:
+     - 2.5 bpw:
+        layers.*.attention.k_proj                         64 tensors
+        layers.*.attention.q_proj                         64 tensors
+        layers.*.attention.v_proj                         64 tensors
+        layers.*.attention.wo                             64 tensors
+        layers.*.feed_forward.down                         1 tensor
+        layers.*.feed_forward.experts.*.down_proj     16,128 tensors
+        layers.*.feed_forward.experts.*.up_proj       16,128 tensors
+        layers.*.feed_forward.shared_down_proj            63 tensors
+        layers.*.feed_forward.shared_up_proj              63 tensors
+        layers.*.feed_forward.up                           1 tensor
+     - 6 bpw:
+        output                                             1 tensor
+ -- Final bitrate (excluding head): 2.50
+ -- Preparing input state
+ -- Loading unquantized module: tok_embeddings
+ -- Quantized: tok_embeddings                                                  bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [8.42 s]  rss: 21.12 GB
+ -- Loading unquantized module: layers.0
+ -- Captured: layers.0
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.down, block.mlp.input
+ -- Quantized: layers.0.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000406  o.  g_sc: 0.741699
+ -- Quantized: layers.0.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000369  o.  g_sc: 0.750721
+ -- Quantized: layers.0.attention.v_proj                                       bpw:  2.50  proxy_err: 0.000729  o.  g_sc: 0.754445
+ -- Quantized: layers.0.attention.wo                                           bpw:  2.50  proxy_err: 0.000337  o.  g_sc: 0.738877
+ -- Quantized: layers.0.feed_forward.up                                        bpw:  2.50  proxy_err: 0.000151  o.  g_sc: 0.757648
+ -- Quantized: layers.0.feed_forward.down                                      bpw:  2.50  proxy_err: 0.000114  o.  g_sc: 0.759472
+ -- Quantized: layers.0                                                        bpw:  2.50  rfn: 0.018475  cos: 0.000180  sqnr: 36.583201  [445.99 s]  rss: 18.49 GB
+ -- Estimated remaining time: warming up (1/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.1
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.1
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.1.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.738514
+ -- Quantized: layers.1.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000081  o.  g_sc: 0.728083
+ -- Quantized: layers.1.attention.v_proj                                       bpw:  2.50  proxy_err: 0.000281  o.  g_sc: 0.751135
+ -- Quantized: layers.1.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000237  o.  g_sc: 0.751403
+ -- Quantized: layers.1.attention.wo                                           bpw:  2.50  proxy_err: 0.000287  o.  g_sc: 0.726652
+ -- Quantized: layers.1.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001350  o.  g_sc: 0.758453
+ -- Quantized: layers.1                                                        bpw:  2.51  rfn: 0.020492  cos: 0.000292  sqnr: 34.603569  [6648.82 s]  rss: 18.90 GB
+ -- Estimated remaining time: warming up (2/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.2
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.2
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.2.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000474  o.  g_sc: 0.746430
+ -- Quantized: layers.2.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000339  o.  g_sc: 0.757461
+ -- Quantized: layers.2.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001424  o.  g_sc: 0.760244
+ -- Quantized: layers.2.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000445  o.  g_sc: 0.746076
+ -- Quantized: layers.2.attention.wo                                           bpw:  2.50  proxy_err: 0.000913  o.  g_sc: 0.728653
+ -- Quantized: layers.2.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001473  o.  g_sc: 0.758502
+ -- Quantized: layers.2                                                        bpw:  2.51  rfn: 0.035331  cos: 0.000914  sqnr: 28.617536  [6656.45 s]  rss: 18.94 GB
+ -- Estimated remaining time: 80 hours, 12 minutes (avg over last 3 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.3
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.3
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.3.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000572  o.  g_sc: 0.750656
+ -- Quantized: layers.3.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000695  o.  g_sc: 0.754683
+ -- Quantized: layers.3.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001599  o.  g_sc: 0.744033
+ -- Quantized: layers.3.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000778  o.  g_sc: 0.736047
+ -- Quantized: layers.3.attention.wo                                           bpw:  2.50  proxy_err: 0.000289  o.  g_sc: 0.713387
+ -- Quantized: layers.3.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001556  o.  g_sc: 0.758714
+ -- Quantized: layers.3                                                        bpw:  2.51  rfn: 0.022532  cos: 0.000409  sqnr: 33.188421  [6693.54 s]  rss: 19.03 GB
+ -- Estimated remaining time: 88 hours, 1 minute (avg over last 4 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.4
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.4
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.4.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000429  o.  g_sc: 0.747414
+ -- Quantized: layers.4.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000338  o.  g_sc: 0.758327
+ -- Quantized: layers.4.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001829  o.  g_sc: 0.755944
+ -- Quantized: layers.4.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000627  o.  g_sc: 0.722802
+ -- Quantized: layers.4.attention.wo                                           bpw:  2.50  proxy_err: 0.001270  o.  g_sc: 0.746147
+ -- Quantized: layers.4.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001498  o.  g_sc: 0.758679
+ -- Quantized: layers.4                                                        bpw:  2.51  rfn: 0.018902  cos: 0.000694  sqnr: 30.327660  [6657.68 s]  rss: 19.08 GB
+ -- Estimated remaining time: 91 hours, 50 minutes (avg over last 5 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.5
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ !! Non-finite reference state in calibration row 0, excluding row
+ !! Non-finite reference state in calibration row 3, excluding row
+ -- Captured: layers.5
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ !! Warning: block.mlp.206.down state has 33,183 inf values and 0 NaN values (out of 2,080,374,784)
+ -- Quantized: layers.5.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000597  o.  g_sc: 0.754649
+ -- Quantized: layers.5.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000674  o.  g_sc: 0.759396
+ -- Quantized: layers.5.attention.v_proj                                       bpw:  2.50  proxy_err: 0.002076  o.  g_sc: 0.755987
+ -- Quantized: layers.5.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000607  o.  g_sc: 0.723049
+ -- Quantized: layers.5.attention.wo                                           bpw:  2.50  proxy_err: 0.002003  o.  g_sc: 0.737811
+ -- Quantized: layers.5.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001212  o.  g_sc: 0.760671
+ !! Non-finite hidden state in calibration row 5, excluding row
+ !! Non-finite hidden state in calibration row 7, excluding row
+ !! Non-finite hidden state in calibration row 8, excluding row
+ !! Non-finite hidden state in calibration row 9, excluding row
+ !! Non-finite hidden state in calibration row 13, excluding row
+ !! Non-finite hidden state in calibration row 14, excluding row
+ !! Non-finite hidden state in calibration row 16, excluding row
+ !! Non-finite hidden state in calibration row 17, excluding row
+ !! Non-finite hidden state in calibration row 18, excluding row
+ !! Non-finite hidden state in calibration row 21, excluding row
+ !! Non-finite hidden state in calibration row 22, excluding row
+ !! Non-finite hidden state in calibration row 23, excluding row
+ !! Non-finite hidden state in calibration row 25, excluding row
+ !! Non-finite hidden state in calibration row 26, excluding row
+ !! Non-finite hidden state in calibration row 27, excluding row
+ !! Non-finite hidden state in calibration row 30, excluding row
+ !! Non-finite hidden state in calibration row 32, excluding row
+ !! Non-finite hidden state in calibration row 33, excluding row
+ !! Non-finite hidden state in calibration row 35, excluding row
+ !! Non-finite hidden state in calibration row 37, excluding row
+ !! Non-finite hidden state in calibration row 38, excluding row
+ !! Non-finite hidden state in calibration row 40, excluding row
+ !! Non-finite hidden state in calibration row 42, excluding row
+ !! Non-finite hidden state in calibration row 43, excluding row
+ !! Non-finite hidden state in calibration row 46, excluding row
+ !! Non-finite hidden state in calibration row 47, excluding row
+ !! Non-finite hidden state in calibration row 54, excluding row
+ !! Non-finite hidden state in calibration row 58, excluding row
+ !! Non-finite hidden state in calibration row 64, excluding row
+ !! Non-finite hidden state in calibration row 68, excluding row
+ !! Non-finite hidden state in calibration row 72, excluding row
+ !! Non-finite hidden state in calibration row 79, excluding row
+ !! Non-finite hidden state in calibration row 86, excluding row
+ !! Non-finite hidden state in calibration row 87, excluding row
+ !! Non-finite hidden state in calibration row 92, excluding row
+ !! Non-finite hidden state in calibration row 93, excluding row
+ !! Non-finite hidden state in calibration row 94, excluding row
+ !! Non-finite hidden state in calibration row 95, excluding row
+ !! Non-finite hidden state in calibration row 96, excluding row
+ !! Non-finite hidden state in calibration row 98, excluding row
+ !! Non-finite hidden state in calibration row 99, excluding row
+ !! Non-finite hidden state in calibration row 100, excluding row
+ !! Non-finite hidden state in calibration row 101, excluding row
+ !! Non-finite hidden state in calibration row 102, excluding row
+ !! Non-finite hidden state in calibration row 103, excluding row
+ !! Non-finite hidden state in calibration row 104, excluding row
+ !! Non-finite hidden state in calibration row 105, excluding row
+ !! Non-finite hidden state in calibration row 106, excluding row
+ !! Non-finite hidden state in calibration row 107, excluding row
+ !! Non-finite hidden state in calibration row 110, excluding row
+ !! Non-finite hidden state in calibration row 111, excluding row
+ !! Non-finite hidden state in calibration row 112, excluding row
+ !! Non-finite hidden state in calibration row 113, excluding row
+ !! Non-finite hidden state in calibration row 116, excluding row
+ !! Non-finite hidden state in calibration row 117, excluding row
+ !! Non-finite hidden state in calibration row 118, excluding row
+ !! Non-finite hidden state in calibration row 120, excluding row
+ !! Non-finite hidden state in calibration row 121, excluding row
+ !! Non-finite hidden state in calibration row 123, excluding row
+ !! Non-finite hidden state in calibration row 124, excluding row
+ !! Non-finite hidden state in calibration row 125, excluding row
+ !! Non-finite hidden state in calibration row 126, excluding row
+ !! Non-finite hidden state in calibration row 127, excluding row
+ !! Non-finite hidden state in calibration row 128, excluding row
+ !! Non-finite hidden state in calibration row 129, excluding row
+ !! Non-finite hidden state in calibration row 130, excluding row
+ !! Non-finite hidden state in calibration row 131, excluding row
+ !! Non-finite hidden state in calibration row 132, excluding row
+ !! Non-finite hidden state in calibration row 134, excluding row
+ !! Non-finite hidden state in calibration row 135, excluding row
+ !! Non-finite hidden state in calibration row 136, excluding row
+ !! Non-finite hidden state in calibration row 137, excluding row
+ !! Non-finite hidden state in calibration row 138, excluding row
+ !! Non-finite hidden state in calibration row 139, excluding row
+ !! Non-finite hidden state in calibration row 140, excluding row
+ !! Non-finite hidden state in calibration row 141, excluding row
+ !! Non-finite hidden state in calibration row 142, excluding row
+ !! Non-finite hidden state in calibration row 143, excluding row
+ !! Non-finite hidden state in calibration row 144, excluding row
+ !! Non-finite hidden state in calibration row 145, excluding row
+ !! Non-finite hidden state in calibration row 146, excluding row
+ !! Non-finite hidden state in calibration row 147, excluding row
+ !! Non-finite hidden state in calibration row 148, excluding row
+ !! Non-finite hidden state in calibration row 149, excluding row
+ !! Non-finite hidden state in calibration row 150, excluding row
+ !! Non-finite hidden state in calibration row 151, excluding row
+ !! Non-finite hidden state in calibration row 152, excluding row
+ !! Non-finite hidden state in calibration row 153, excluding row
+ !! Non-finite hidden state in calibration row 154, excluding row
+ !! Non-finite hidden state in calibration row 155, excluding row
+ !! Non-finite hidden state in calibration row 157, excluding row
+ !! Non-finite hidden state in calibration row 158, excluding row
+ !! Non-finite hidden state in calibration row 159, excluding row
+ !! Non-finite hidden state in calibration row 160, excluding row
+ !! Non-finite hidden state in calibration row 162, excluding row
+ !! Non-finite hidden state in calibration row 163, excluding row
+ !! Non-finite hidden state in calibration row 164, excluding row
+ !! Non-finite hidden state in calibration row 165, excluding row
+ !! Non-finite hidden state in calibration row 166, excluding row
+ !! Non-finite hidden state in calibration row 167, excluding row
+ !! Non-finite hidden state in calibration row 168, excluding row
+ !! Non-finite hidden state in calibration row 169, excluding row
+ !! Non-finite hidden state in calibration row 170, excluding row
+ !! Non-finite hidden state in calibration row 171, excluding row
+ !! Non-finite hidden state in calibration row 172, excluding row
+ !! Non-finite hidden state in calibration row 173, excluding row
+ !! Non-finite hidden state in calibration row 174, excluding row
+ !! Non-finite hidden state in calibration row 175, excluding row
+ !! Non-finite hidden state in calibration row 176, excluding row
+ !! Non-finite hidden state in calibration row 177, excluding row
+ !! Non-finite hidden state in calibration row 178, excluding row
+ !! Non-finite hidden state in calibration row 179, excluding row
+ !! Non-finite hidden state in calibration row 180, excluding row
+ !! Non-finite hidden state in calibration row 181, excluding row
+ !! Non-finite hidden state in calibration row 182, excluding row
+ !! Non-finite hidden state in calibration row 183, excluding row
+ !! Non-finite hidden state in calibration row 184, excluding row
+ !! Non-finite hidden state in calibration row 186, excluding row
+ !! Non-finite hidden state in calibration row 188, excluding row
+ !! Non-finite hidden state in calibration row 189, excluding row
+ !! Non-finite hidden state in calibration row 190, excluding row
+ !! Non-finite hidden state in calibration row 191, excluding row
+ !! Non-finite hidden state in calibration row 192, excluding row
+ !! Non-finite hidden state in calibration row 193, excluding row
+ !! Non-finite hidden state in calibration row 194, excluding row
+ !! Non-finite hidden state in calibration row 195, excluding row
+ !! Non-finite hidden state in calibration row 196, excluding row
+ !! Non-finite hidden state in calibration row 197, excluding row
+ !! Non-finite hidden state in calibration row 198, excluding row
+ !! Non-finite hidden state in calibration row 199, excluding row
+ !! Non-finite hidden state in calibration row 200, excluding row
+ !! Non-finite hidden state in calibration row 201, excluding row
+ !! Non-finite hidden state in calibration row 203, excluding row
+Traceback (most recent call last):
+  File "/ergo/exllamav3/convert.py", line 11, in <module>
+    main(_in_args, _job_state)
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ergo/exllamav3/exllamav3/conversion/convert_model.py", line 1915, in main
+    check_bad_rows(bad_rows, len(state))
+  File "/ergo/exllamav3/exllamav3/conversion/convert_model.py", line 911, in check_bad_rows
+    raise RuntimeError(
+RuntimeError: 135 of 250 calibration rows have produced non-finite states (> 10%), aborting job. Rows: [0, 3, 5, 7, 8, 9, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 30, 32, 33, 35, 37, 38, 40, 42, 43, 46, 47, 54, 58, 64, 68, 72, 79, 86, 87, 92, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 110, 111, 112, 113, 116, 117, 118, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 186, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 203]

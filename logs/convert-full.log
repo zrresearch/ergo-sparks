@@ -24,7 +24,7 @@ and the Product-Specific Terms for NVIDIA AI Products
 NOTE: CUDA Forward Compatibility mode ENABLED.
   Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.178.04.
   See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
- -- Creating new job
+ -- Resuming existing job
     Input directory: /model
     Output directory: /ergo/out/ergo-2.5bpw
     Working directory: /ergo/work/full
@@ -89,80 +89,882 @@ NOTE: CUDA Forward Compatibility mode ENABLED.
      - 6 bpw:
         output                                             1 tensor
  -- Final bitrate (excluding head): 2.50
- -- Preparing input state
- -- Loading unquantized module: tok_embeddings
- -- Quantized: tok_embeddings                                                  bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [8.42 s]  rss: 21.12 GB
- -- Loading unquantized module: layers.0
- -- Captured: layers.0
- -- Hessians: block.attn.input, block.attn.o, block.mlp.down, block.mlp.input
- -- Quantized: layers.0.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000406  o.  g_sc: 0.741699
- -- Quantized: layers.0.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000369  o.  g_sc: 0.750721
- -- Quantized: layers.0.attention.v_proj                                       bpw:  2.50  proxy_err: 0.000729  o.  g_sc: 0.754445
- -- Quantized: layers.0.attention.wo                                           bpw:  2.50  proxy_err: 0.000337  o.  g_sc: 0.738877
- -- Quantized: layers.0.feed_forward.up                                        bpw:  2.50  proxy_err: 0.000151  o.  g_sc: 0.757648
- -- Quantized: layers.0.feed_forward.down                                      bpw:  2.50  proxy_err: 0.000114  o.  g_sc: 0.759472
- -- Quantized: layers.0                                                        bpw:  2.50  rfn: 0.018475  cos: 0.000180  sqnr: 36.583201  [445.99 s]  rss: 18.49 GB
- -- Estimated remaining time: warming up (1/3 timed blocks)
- -- Saving checkpoint
- -- Loading unquantized module: layers.1
- -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
- -- Captured: layers.1
- -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
- -- Quantized: layers.1.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000074  o.  g_sc: 0.738514
- -- Quantized: layers.1.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000081  o.  g_sc: 0.728083
- -- Quantized: layers.1.attention.v_proj                                       bpw:  2.50  proxy_err: 0.000281  o.  g_sc: 0.751135
- -- Quantized: layers.1.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000237  o.  g_sc: 0.751403
- -- Quantized: layers.1.attention.wo                                           bpw:  2.50  proxy_err: 0.000287  o.  g_sc: 0.726652
- -- Quantized: layers.1.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001350  o.  g_sc: 0.758453
- -- Quantized: layers.1                                                        bpw:  2.51  rfn: 0.020492  cos: 0.000292  sqnr: 34.603569  [6648.82 s]  rss: 18.90 GB
- -- Estimated remaining time: warming up (2/3 timed blocks)
- -- Saving checkpoint
- -- Loading unquantized module: layers.2
- -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
- -- Captured: layers.2
- -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
- -- Quantized: layers.2.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000474  o.  g_sc: 0.746430
- -- Quantized: layers.2.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000339  o.  g_sc: 0.757461
- -- Quantized: layers.2.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001424  o.  g_sc: 0.760244
- -- Quantized: layers.2.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000445  o.  g_sc: 0.746076
- -- Quantized: layers.2.attention.wo                                           bpw:  2.50  proxy_err: 0.000913  o.  g_sc: 0.728653
- -- Quantized: layers.2.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001473  o.  g_sc: 0.758502
- -- Quantized: layers.2                                                        bpw:  2.51  rfn: 0.035331  cos: 0.000914  sqnr: 28.617536  [6656.45 s]  rss: 18.94 GB
- -- Estimated remaining time: 80 hours, 12 minutes (avg over last 3 blocks)
- -- Saving checkpoint
- -- Loading unquantized module: layers.3
- -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
- -- Captured: layers.3
- -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
- -- Quantized: layers.3.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000572  o.  g_sc: 0.750656
- -- Quantized: layers.3.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000695  o.  g_sc: 0.754683
- -- Quantized: layers.3.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001599  o.  g_sc: 0.744033
- -- Quantized: layers.3.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000778  o.  g_sc: 0.736047
- -- Quantized: layers.3.attention.wo                                           bpw:  2.50  proxy_err: 0.000289  o.  g_sc: 0.713387
- -- Quantized: layers.3.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001556  o.  g_sc: 0.758714
- -- Quantized: layers.3                                                        bpw:  2.51  rfn: 0.022532  cos: 0.000409  sqnr: 33.188421  [6693.54 s]  rss: 19.03 GB
- -- Estimated remaining time: 88 hours, 1 minute (avg over last 4 blocks)
- -- Saving checkpoint
- -- Loading unquantized module: layers.4
- -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
- -- Captured: layers.4
- -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
- -- Quantized: layers.4.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000429  o.  g_sc: 0.747414
- -- Quantized: layers.4.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000338  o.  g_sc: 0.758327
- -- Quantized: layers.4.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001829  o.  g_sc: 0.755944
- -- Quantized: layers.4.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000627  o.  g_sc: 0.722802
- -- Quantized: layers.4.attention.wo                                           bpw:  2.50  proxy_err: 0.001270  o.  g_sc: 0.746147
- -- Quantized: layers.4.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001498  o.  g_sc: 0.758679
- -- Quantized: layers.4                                                        bpw:  2.51  rfn: 0.018902  cos: 0.000694  sqnr: 30.327660  [6657.68 s]  rss: 19.08 GB
- -- Estimated remaining time: 91 hours, 50 minutes (avg over last 5 blocks)
- -- Saving checkpoint
+ -- Resuming at: layers.5
  -- Loading unquantized module: layers.5
- -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
- !! Non-finite reference state in calibration row 0, excluding row
- !! Non-finite reference state in calibration row 3, excluding row
+ -- Capturing in 2 passes: 8.6 GB of Hessians, 5.2 GB free
  -- Captured: layers.5
  -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
- !! Warning: block.mlp.206.down state has 33,183 inf values and 0 NaN values (out of 2,080,374,784)
  -- Quantized: layers.5.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000597  o.  g_sc: 0.754649
  -- Quantized: layers.5.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000674  o.  g_sc: 0.759396
  -- Quantized: layers.5.attention.v_proj                                       bpw:  2.50  proxy_err: 0.002076  o.  g_sc: 0.755987
+ -- Quantized: layers.5.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000607  o.  g_sc: 0.723049
+ -- Quantized: layers.5.attention.wo                                           bpw:  2.50  proxy_err: 0.002006  o.  g_sc: 0.737811
+ -- Quantized: layers.5.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001214  o.  g_sc: 0.760671
+ -- Quantized: layers.5                                                        bpw:  2.51  rfn: 0.016962  cos: 0.000700  sqnr: 29.792445  [6129.74 s]  rss: 18.80 GB
+ -- Estimated remaining time: warming up (1/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.6
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.6
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.6.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000487  o.  g_sc: 0.739118
+ -- Quantized: layers.6.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000452  o.  g_sc: 0.753403
+ -- Quantized: layers.6.attention.v_proj                                       bpw:  2.50  proxy_err: 0.001753  o.  g_sc: 0.752422
+ -- Quantized: layers.6.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000577  o.  g_sc: 0.723823
+ -- Quantized: layers.6.attention.wo                                           bpw:  2.50  proxy_err: 0.001746  o.  g_sc: 0.734886
+ -- Quantized: layers.6.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001127  o.  g_sc: 0.759343
+ -- Quantized: layers.6                                                        bpw:  2.51  rfn: 0.021380  cos: 0.000532  sqnr: 30.548846  [6716.83 s]  rss: 18.78 GB
+ -- Estimated remaining time: warming up (2/3 timed blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.7
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.7
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.7.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000823  o.  g_sc: 0.746104
+ -- Quantized: layers.7.attention.k_proj                                       bpw:  2.50  proxy_err: 0.001258  o.  g_sc: 0.755588
+ -- Quantized: layers.7.attention.v_proj                                       bpw:  2.50  proxy_err: 0.002557  o.  g_sc: 0.749239
+ -- Quantized: layers.7.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000734  o.  g_sc: 0.720820
+ -- Quantized: layers.7.attention.wo                                           bpw:  2.50  proxy_err: 0.000632  o.  g_sc: 0.727314
+ -- Quantized: layers.7.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001078  o.  g_sc: 0.758337
+ -- Quantized: layers.7                                                        bpw:  2.51  rfn: 0.019976  cos: 0.000640  sqnr: 30.270032  [6736.78 s]  rss: 18.79 GB
+ -- Estimated remaining time: 105 hours, 10 minutes (avg over last 3 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.8
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.8
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.8.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000568  o.  g_sc: 0.748832
+ -- Quantized: layers.8.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000490  o.  g_sc: 0.753254
+ -- Quantized: layers.8.attention.v_proj                                       bpw:  2.50  proxy_err: 0.002580  o.  g_sc: 0.756113
+ -- Quantized: layers.8.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000661  o.  g_sc: 0.730117
+ -- Quantized: layers.8.attention.wo                                           bpw:  2.50  proxy_err: 0.001524  o.  g_sc: 0.749080
+ -- Quantized: layers.8.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.000964  o.  g_sc: 0.759753
+ -- Quantized: layers.8                                                        bpw:  2.51  rfn: 0.019491  cos: 0.000786  sqnr: 29.110164  [6729.79 s]  rss: 18.78 GB
+ -- Estimated remaining time: 104 hours, 9 minutes (avg over last 4 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.9
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.9
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.9.attention.q_proj                                       bpw:  2.50  proxy_err: 0.000862  o.  g_sc: 0.751475
+ -- Quantized: layers.9.attention.k_proj                                       bpw:  2.50  proxy_err: 0.000845  o.  g_sc: 0.757130
+ -- Quantized: layers.9.attention.v_proj                                       bpw:  2.50  proxy_err: 0.003600  o.  g_sc: 0.757412
+ -- Quantized: layers.9.feed_forward.shared_up_proj                            bpw:  2.50  proxy_err: 0.000673  o.  g_sc: 0.729717
+ -- Quantized: layers.9.attention.wo                                           bpw:  2.50  proxy_err: 0.002583  o.  g_sc: 0.712752
+ -- Quantized: layers.9.feed_forward.shared_down_proj                          bpw:  2.50  proxy_err: 0.001201  o.  g_sc: 0.759501
+ -- Quantized: layers.9                                                        bpw:  2.51  rfn: 0.018109  cos: 0.001150  sqnr: 27.496344  [6731.40 s]  rss: 18.79 GB
+ -- Estimated remaining time: 102 hours, 48 minutes (avg over last 5 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.10
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.10
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.10.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000649  o.  g_sc: 0.749949
+ -- Quantized: layers.10.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000680  o.  g_sc: 0.758585
+ -- Quantized: layers.10.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003107  o.  g_sc: 0.756550
+ -- Quantized: layers.10.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.000779  o.  g_sc: 0.735965
+ -- Quantized: layers.10.attention.wo                                          bpw:  2.50  proxy_err: 0.002398  o.  g_sc: 0.752099
+ -- Quantized: layers.10.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000925  o.  g_sc: 0.760969
+ -- Quantized: layers.10                                                       bpw:  2.51  rfn: 0.028457  cos: 0.000812  sqnr: 28.597586  [6736.17 s]  rss: 18.78 GB
+ -- Estimated remaining time: 101 hours, 17 minutes (avg over last 6 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.11
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.11
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.11.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001163  o.  g_sc: 0.754956
+ -- Quantized: layers.11.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001451  o.  g_sc: 0.760092
+ -- Quantized: layers.11.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003646  o.  g_sc: 0.754879
+ -- Quantized: layers.11.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001115  o.  g_sc: 0.739786
+ -- Quantized: layers.11.attention.wo                                          bpw:  2.50  proxy_err: 0.000892  o.  g_sc: 0.750147
+ -- Quantized: layers.11.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001281  o.  g_sc: 0.758911
+ -- Quantized: layers.11                                                       bpw:  2.51  rfn: 0.015663  cos: 0.000690  sqnr: 29.518173  [6746.55 s]  rss: 18.78 GB
+ -- Estimated remaining time: 99 hours, 42 minutes (avg over last 7 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.12
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.12
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.12.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000622  o.  g_sc: 0.747780
+ -- Quantized: layers.12.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000807  o.  g_sc: 0.756817
+ -- Quantized: layers.12.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003220  o.  g_sc: 0.753345
+ -- Quantized: layers.12.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001290  o.  g_sc: 0.749947
+ -- Quantized: layers.12.attention.wo                                          bpw:  2.50  proxy_err: 0.002501  o.  g_sc: 0.746735
+ -- Quantized: layers.12.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001639  o.  g_sc: 0.757483
+ -- Quantized: layers.12                                                       bpw:  2.51  rfn: 0.021916  cos: 0.000873  sqnr: 28.353198  [6727.13 s]  rss: 18.78 GB
+ -- Estimated remaining time: 98 hours (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.13
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.13
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.13.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000686  o.  g_sc: 0.752655
+ -- Quantized: layers.13.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000844  o.  g_sc: 0.758315
+ -- Quantized: layers.13.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003036  o.  g_sc: 0.761297
+ -- Quantized: layers.13.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001344  o.  g_sc: 0.748286
+ -- Quantized: layers.13.attention.wo                                          bpw:  2.50  proxy_err: 0.002455  o.  g_sc: 0.749342
+ -- Quantized: layers.13.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001643  o.  g_sc: 0.761261
+ -- Quantized: layers.13                                                       bpw:  2.51  rfn: 0.022796  cos: 0.001206  sqnr: 27.277422  [6730.57 s]  rss: 18.80 GB
+ -- Estimated remaining time: 97 hours, 14 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.14
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.14
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.14.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000639  o.  g_sc: 0.751283
+ -- Quantized: layers.14.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000686  o.  g_sc: 0.757660
+ -- Quantized: layers.14.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003139  o.  g_sc: 0.756347
+ -- Quantized: layers.14.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001253  o.  g_sc: 0.753752
+ -- Quantized: layers.14.attention.wo                                          bpw:  2.50  proxy_err: 0.003006  o.  g_sc: 0.751817
+ -- Quantized: layers.14.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001389  o.  g_sc: 0.759571
+ -- Quantized: layers.14                                                       bpw:  2.51  rfn: 0.031154  cos: 0.000897  sqnr: 28.251711  [6747.11 s]  rss: 18.78 GB
+ -- Estimated remaining time: 95 hours, 25 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.15
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.15
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.15.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000961  o.  g_sc: 0.752449
+ -- Quantized: layers.15.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001436  o.  g_sc: 0.757070
+ -- Quantized: layers.15.attention.v_proj                                      bpw:  2.50  proxy_err: 0.002984  o.  g_sc: 0.758952
+ -- Quantized: layers.15.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001691  o.  g_sc: 0.754620
+ -- Quantized: layers.15.attention.wo                                          bpw:  2.50  proxy_err: 0.001160  o.  g_sc: 0.732754
+ -- Quantized: layers.15.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001659  o.  g_sc: 0.757342
+ -- Quantized: layers.15                                                       bpw:  2.51  rfn: 0.028711  cos: 0.001150  sqnr: 26.996923  [6735.01 s]  rss: 18.78 GB
+ -- Estimated remaining time: 93 hours, 32 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.16
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.16
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.16.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000854  o.  g_sc: 0.754905
+ -- Quantized: layers.16.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001188  o.  g_sc: 0.761748
+ -- Quantized: layers.16.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003659  o.  g_sc: 0.760442
+ -- Quantized: layers.16.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001831  o.  g_sc: 0.755990
+ -- Quantized: layers.16.attention.wo                                          bpw:  2.50  proxy_err: 0.002905  o.  g_sc: 0.744654
+ -- Quantized: layers.16.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001964  o.  g_sc: 0.761933
+ -- Quantized: layers.16                                                       bpw:  2.51  rfn: 0.030902  cos: 0.001506  sqnr: 25.858665  [6712.26 s]  rss: 18.78 GB
+ -- Estimated remaining time: 91 hours, 38 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.17
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.17
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.17.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000854  o.  g_sc: 0.754251
+ -- Quantized: layers.17.attention.k_proj                                      bpw:  2.50  proxy_err: 0.000857  o.  g_sc: 0.757424
+ -- Quantized: layers.17.attention.v_proj                                      bpw:  2.50  proxy_err: 0.004160  o.  g_sc: 0.760851
+ -- Quantized: layers.17.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002354  o.  g_sc: 0.758591
+ -- Quantized: layers.17.attention.wo                                          bpw:  2.50  proxy_err: 0.003500  o.  g_sc: 0.747043
+ -- Quantized: layers.17.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002126  o.  g_sc: 0.759241
+ -- Quantized: layers.17                                                       bpw:  2.51  rfn: 0.036916  cos: 0.001926  sqnr: 24.801958  [6710.18 s]  rss: 18.77 GB
+ -- Estimated remaining time: 89 hours, 44 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.18
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.18
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.18.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000802  o.  g_sc: 0.753371
+ -- Quantized: layers.18.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001012  o.  g_sc: 0.760345
+ -- Quantized: layers.18.attention.v_proj                                      bpw:  2.50  proxy_err: 0.004739  o.  g_sc: 0.756029
+ -- Quantized: layers.18.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002549  o.  g_sc: 0.757796
+ -- Quantized: layers.18.attention.wo                                          bpw:  2.50  proxy_err: 0.003973  o.  g_sc: 0.718648
+ -- Quantized: layers.18.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002069  o.  g_sc: 0.759627
+ -- Quantized: layers.18                                                       bpw:  2.51  rfn: 0.048982  cos: 0.001432  sqnr: 25.951514  [6715.66 s]  rss: 18.79 GB
+ -- Estimated remaining time: 87 hours, 50 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.19
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.19
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.19.attention.q_proj                                      bpw:  2.50  proxy_err: 0.000992  o.  g_sc: 0.751429
+ -- Quantized: layers.19.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001733  o.  g_sc: 0.756359
+ -- Quantized: layers.19.attention.v_proj                                      bpw:  2.50  proxy_err: 0.005409  o.  g_sc: 0.758287
+ -- Quantized: layers.19.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.004292  o.  g_sc: 0.759728
+ -- Quantized: layers.19.attention.wo                                          bpw:  2.50  proxy_err: 0.002074  o.  g_sc: 0.737427
+ -- Quantized: layers.19.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002749  o.  g_sc: 0.759229
+ -- Quantized: layers.19                                                       bpw:  2.51  rfn: 0.032363  cos: 0.001860  sqnr: 24.713171  [6724.12 s]  rss: 18.77 GB
+ -- Estimated remaining time: 85 hours, 56 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.20
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.20
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.20.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001037  o.  g_sc: 0.757381
+ -- Quantized: layers.20.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001386  o.  g_sc: 0.760158
+ -- Quantized: layers.20.attention.v_proj                                      bpw:  2.50  proxy_err: 0.005722  o.  g_sc: 0.759449
+ -- Quantized: layers.20.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.004664  o.  g_sc: 0.759845
+ -- Quantized: layers.20.attention.wo                                          bpw:  2.50  proxy_err: 0.004119  o.  g_sc: 0.753594
+ -- Quantized: layers.20.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002587  o.  g_sc: 0.757877
+ -- Quantized: layers.20                                                       bpw:  2.51  rfn: 0.036055  cos: 0.002050  sqnr: 24.326195  [6734.81 s]  rss: 18.77 GB
+ -- Estimated remaining time: 84 hours, 4 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.21
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.21
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.21.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001304  o.  g_sc: 0.754671
+ -- Quantized: layers.21.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001553  o.  g_sc: 0.760056
+ -- Quantized: layers.21.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008463  o.  g_sc: 0.754608
+ -- Quantized: layers.21.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.006031  o.  g_sc: 0.759227
+ -- Quantized: layers.21.attention.wo                                          bpw:  2.50  proxy_err: 0.004048  o.  g_sc: 0.750876
+ -- Quantized: layers.21.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002993  o.  g_sc: 0.758437
+ -- Quantized: layers.21                                                       bpw:  2.51  rfn: 0.037043  cos: 0.002539  sqnr: 23.438618  [6727.18 s]  rss: 18.77 GB
+ -- Estimated remaining time: 82 hours, 12 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.22
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.22
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.22.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001300  o.  g_sc: 0.756884
+ -- Quantized: layers.22.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001633  o.  g_sc: 0.758601
+ -- Quantized: layers.22.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008812  o.  g_sc: 0.759914
+ -- Quantized: layers.22.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.006392  o.  g_sc: 0.758132
+ -- Quantized: layers.22.attention.wo                                          bpw:  2.50  proxy_err: 0.003737  o.  g_sc: 0.733032
+ -- Quantized: layers.22.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002611  o.  g_sc: 0.759541
+ -- Quantized: layers.22                                                       bpw:  2.51  rfn: 0.043591  cos: 0.002085  sqnr: 24.499779  [6726.11 s]  rss: 18.77 GB
+ -- Estimated remaining time: 80 hours, 18 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.23
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.23
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.23.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001254  o.  g_sc: 0.755275
+ -- Quantized: layers.23.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002003  o.  g_sc: 0.759258
+ -- Quantized: layers.23.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010703  o.  g_sc: 0.755786
+ -- Quantized: layers.23.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.007758  o.  g_sc: 0.762022
+ -- Quantized: layers.23.attention.wo                                          bpw:  2.50  proxy_err: 0.001774  o.  g_sc: 0.739131
+ -- Quantized: layers.23.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.003076  o.  g_sc: 0.760235
+ -- Quantized: layers.23                                                       bpw:  2.51  rfn: 0.032859  cos: 0.002513  sqnr: 23.355296  [6726.27 s]  rss: 18.77 GB
+ -- Estimated remaining time: 78 hours, 25 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.24
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.24
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.24.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001357  o.  g_sc: 0.743353
+ -- Quantized: layers.24.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001976  o.  g_sc: 0.757343
+ -- Quantized: layers.24.attention.v_proj                                      bpw:  2.50  proxy_err: 0.007659  o.  g_sc: 0.754177
+ -- Quantized: layers.24.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008532  o.  g_sc: 0.761781
+ -- Quantized: layers.24.attention.wo                                          bpw:  2.50  proxy_err: 0.000799  o.  g_sc: 0.728470
+ -- Quantized: layers.24.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002545  o.  g_sc: 0.758967
+ -- Quantized: layers.24                                                       bpw:  2.51  rfn: 0.031240  cos: 0.001769  sqnr: 24.762060  [6719.34 s]  rss: 18.77 GB
+ -- Estimated remaining time: 76 hours, 34 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.25
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.25
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.25.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001511  o.  g_sc: 0.750386
+ -- Quantized: layers.25.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002484  o.  g_sc: 0.759524
+ -- Quantized: layers.25.attention.v_proj                                      bpw:  2.50  proxy_err: 0.011997  o.  g_sc: 0.757303
+ -- Quantized: layers.25.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.009745  o.  g_sc: 0.760590
+ -- Quantized: layers.25.attention.wo                                          bpw:  2.50  proxy_err: 0.001413  o.  g_sc: 0.744940
+ -- Quantized: layers.25.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002014  o.  g_sc: 0.759995
+ -- Quantized: layers.25                                                       bpw:  2.51  rfn: 0.023613  cos: 0.000808  sqnr: 27.847649  [6717.17 s]  rss: 18.77 GB
+ -- Estimated remaining time: 74 hours, 42 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.26
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.26
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.26.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001751  o.  g_sc: 0.738103
+ -- Quantized: layers.26.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002474  o.  g_sc: 0.758268
+ -- Quantized: layers.26.attention.v_proj                                      bpw:  2.50  proxy_err: 0.011823  o.  g_sc: 0.753376
+ -- Quantized: layers.26.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.010003  o.  g_sc: 0.758166
+ -- Quantized: layers.26.attention.wo                                          bpw:  2.50  proxy_err: 0.002595  o.  g_sc: 0.742414
+ -- Quantized: layers.26.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001554  o.  g_sc: 0.761307
+ -- Quantized: layers.26                                                       bpw:  2.51  rfn: 0.022946  cos: 0.000480  sqnr: 30.016380  [6707.64 s]  rss: 18.77 GB
+ -- Estimated remaining time: 72 hours, 49 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.27
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.27
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.27.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001474  o.  g_sc: 0.741160
+ -- Quantized: layers.27.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002430  o.  g_sc: 0.757848
+ -- Quantized: layers.27.attention.v_proj                                      bpw:  2.50  proxy_err: 0.003813  o.  g_sc: 0.761701
+ -- Quantized: layers.27.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008977  o.  g_sc: 0.759647
+ -- Quantized: layers.27.attention.wo                                          bpw:  2.50  proxy_err: 0.001653  o.  g_sc: 0.728295
+ -- Quantized: layers.27.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001683  o.  g_sc: 0.758527
+ -- Quantized: layers.27                                                       bpw:  2.51  rfn: 0.024559  cos: 0.000769  sqnr: 28.023745  [6721.37 s]  rss: 18.77 GB
+ -- Estimated remaining time: 70 hours, 57 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.28
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.28
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.28.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001676  o.  g_sc: 0.752407
+ -- Quantized: layers.28.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002060  o.  g_sc: 0.760779
+ -- Quantized: layers.28.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010518  o.  g_sc: 0.758263
+ -- Quantized: layers.28.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.009623  o.  g_sc: 0.757960
+ -- Quantized: layers.28.attention.wo                                          bpw:  2.50  proxy_err: 0.002384  o.  g_sc: 0.745436
+ -- Quantized: layers.28.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001924  o.  g_sc: 0.761339
+ -- Quantized: layers.28                                                       bpw:  2.51  rfn: 0.024568  cos: 0.000796  sqnr: 28.106868  [6728.88 s]  rss: 18.76 GB
+ -- Estimated remaining time: 69 hours, 5 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.29
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.29
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.29.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001812  o.  g_sc: 0.755329
+ -- Quantized: layers.29.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002110  o.  g_sc: 0.757939
+ -- Quantized: layers.29.attention.v_proj                                      bpw:  2.50  proxy_err: 0.006293  o.  g_sc: 0.754493
+ -- Quantized: layers.29.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.009357  o.  g_sc: 0.759651
+ -- Quantized: layers.29.attention.wo                                          bpw:  2.50  proxy_err: 0.002093  o.  g_sc: 0.724734
+ -- Quantized: layers.29.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001672  o.  g_sc: 0.760179
+ -- Quantized: layers.29                                                       bpw:  2.51  rfn: 0.016380  cos: 0.000528  sqnr: 29.920334  [6721.40 s]  rss: 18.77 GB
+ -- Estimated remaining time: 67 hours, 12 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.30
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.30
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.30.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002258  o.  g_sc: 0.751502
+ -- Quantized: layers.30.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002286  o.  g_sc: 0.758200
+ -- Quantized: layers.30.attention.v_proj                                      bpw:  2.50  proxy_err: 0.005950  o.  g_sc: 0.762724
+ -- Quantized: layers.30.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.010021  o.  g_sc: 0.759145
+ -- Quantized: layers.30.attention.wo                                          bpw:  2.50  proxy_err: 0.003348  o.  g_sc: 0.749441
+ -- Quantized: layers.30.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001873  o.  g_sc: 0.758884
+ -- Quantized: layers.30                                                       bpw:  2.51  rfn: 0.020866  cos: 0.000518  sqnr: 29.753267  [6718.44 s]  rss: 18.76 GB
+ -- Estimated remaining time: 65 hours, 20 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.31
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.31
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.31.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001590  o.  g_sc: 0.739635
+ -- Quantized: layers.31.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002294  o.  g_sc: 0.757465
+ -- Quantized: layers.31.attention.v_proj                                      bpw:  2.50  proxy_err: 0.006568  o.  g_sc: 0.759725
+ -- Quantized: layers.31.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.009456  o.  g_sc: 0.758484
+ -- Quantized: layers.31.attention.wo                                          bpw:  2.50  proxy_err: 0.001226  o.  g_sc: 0.695063
+ -- Quantized: layers.31.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001585  o.  g_sc: 0.759457
+ -- Quantized: layers.31                                                       bpw:  2.51  rfn: 0.016366  cos: 0.000625  sqnr: 29.174765  [6726.88 s]  rss: 18.76 GB
+ -- Estimated remaining time: 63 hours, 28 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.32
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.32
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.32.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002327  o.  g_sc: 0.756245
+ -- Quantized: layers.32.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002779  o.  g_sc: 0.756675
+ -- Quantized: layers.32.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008791  o.  g_sc: 0.762639
+ -- Quantized: layers.32.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008649  o.  g_sc: 0.759828
+ -- Quantized: layers.32.attention.wo                                          bpw:  2.50  proxy_err: 0.002306  o.  g_sc: 0.748081
+ -- Quantized: layers.32.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001690  o.  g_sc: 0.757018
+ -- Quantized: layers.32                                                       bpw:  2.51  rfn: 0.017099  cos: 0.000536  sqnr: 29.800408  [6711.62 s]  rss: 18.76 GB
+ -- Estimated remaining time: 61 hours, 35 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.33
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.33
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.33.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002523  o.  g_sc: 0.748782
+ -- Quantized: layers.33.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002549  o.  g_sc: 0.759099
+ -- Quantized: layers.33.attention.v_proj                                      bpw:  2.50  proxy_err: 0.006870  o.  g_sc: 0.760351
+ -- Quantized: layers.33.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008248  o.  g_sc: 0.760210
+ -- Quantized: layers.33.attention.wo                                          bpw:  2.50  proxy_err: 0.002764  o.  g_sc: 0.753285
+ -- Quantized: layers.33.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001594  o.  g_sc: 0.759326
+ -- Quantized: layers.33                                                       bpw:  2.51  rfn: 0.021155  cos: 0.000567  sqnr: 29.821004  [6698.71 s]  rss: 18.77 GB
+ -- Estimated remaining time: 59 hours, 42 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.34
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.34
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.34.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002204  o.  g_sc: 0.755046
+ -- Quantized: layers.34.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002530  o.  g_sc: 0.758409
+ -- Quantized: layers.34.attention.v_proj                                      bpw:  2.50  proxy_err: 0.009203  o.  g_sc: 0.758528
+ -- Quantized: layers.34.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008789  o.  g_sc: 0.758228
+ -- Quantized: layers.34.attention.wo                                          bpw:  2.50  proxy_err: 0.002482  o.  g_sc: 0.753654
+ -- Quantized: layers.34.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001796  o.  g_sc: 0.758999
+ -- Quantized: layers.34                                                       bpw:  2.51  rfn: 0.014567  cos: 0.000671  sqnr: 29.071698  [6708.26 s]  rss: 18.76 GB
+ -- Estimated remaining time: 57 hours, 50 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.35
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.35
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.35.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001771  o.  g_sc: 0.754311
+ -- Quantized: layers.35.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002653  o.  g_sc: 0.759965
+ -- Quantized: layers.35.attention.v_proj                                      bpw:  2.50  proxy_err: 0.011873  o.  g_sc: 0.759755
+ -- Quantized: layers.35.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.008268  o.  g_sc: 0.760315
+ -- Quantized: layers.35.attention.wo                                          bpw:  2.50  proxy_err: 0.001152  o.  g_sc: 0.749369
+ -- Quantized: layers.35.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002024  o.  g_sc: 0.759864
+ -- Quantized: layers.35                                                       bpw:  2.51  rfn: 0.021050  cos: 0.000662  sqnr: 29.021879  [6713.18 s]  rss: 18.76 GB
+ -- Estimated remaining time: 55 hours, 57 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.36
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.36
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.36.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002284  o.  g_sc: 0.754903
+ -- Quantized: layers.36.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002999  o.  g_sc: 0.758975
+ -- Quantized: layers.36.attention.v_proj                                      bpw:  2.50  proxy_err: 0.014461  o.  g_sc: 0.758528
+ -- Quantized: layers.36.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.007427  o.  g_sc: 0.758841
+ -- Quantized: layers.36.attention.wo                                          bpw:  2.50  proxy_err: 0.002675  o.  g_sc: 0.754649
+ -- Quantized: layers.36.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001946  o.  g_sc: 0.759133
+ -- Quantized: layers.36                                                       bpw:  2.51  rfn: 0.012814  cos: 0.000747  sqnr: 28.896932  [6714.36 s]  rss: 18.76 GB
+ -- Estimated remaining time: 54 hours, 5 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.37
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.37
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.37.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002182  o.  g_sc: 0.748743
+ -- Quantized: layers.37.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003126  o.  g_sc: 0.758490
+ -- Quantized: layers.37.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008505  o.  g_sc: 0.759947
+ -- Quantized: layers.37.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.006976  o.  g_sc: 0.760526
+ -- Quantized: layers.37.attention.wo                                          bpw:  2.50  proxy_err: 0.004008  o.  g_sc: 0.691829
+ -- Quantized: layers.37.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002314  o.  g_sc: 0.760704
+ -- Quantized: layers.37                                                       bpw:  2.51  rfn: 0.012766  cos: 0.000616  sqnr: 29.636631  [6709.87 s]  rss: 18.76 GB
+ -- Estimated remaining time: 52 hours, 12 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.38
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.38
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.38.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002253  o.  g_sc: 0.750414
+ -- Quantized: layers.38.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003441  o.  g_sc: 0.760493
+ -- Quantized: layers.38.attention.v_proj                                      bpw:  2.50  proxy_err: 0.012762  o.  g_sc: 0.759229
+ -- Quantized: layers.38.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.006914  o.  g_sc: 0.759733
+ -- Quantized: layers.38.attention.wo                                          bpw:  2.50  proxy_err: 0.002220  o.  g_sc: 0.750968
+ -- Quantized: layers.38.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002020  o.  g_sc: 0.753566
+ -- Quantized: layers.38                                                       bpw:  2.51  rfn: 0.011742  cos: 0.000573  sqnr: 29.829679  [6728.02 s]  rss: 18.77 GB
+ -- Estimated remaining time: 50 hours, 21 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.39
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.39
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.39.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002062  o.  g_sc: 0.746569
+ -- Quantized: layers.39.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003049  o.  g_sc: 0.757940
+ -- Quantized: layers.39.attention.v_proj                                      bpw:  2.50  proxy_err: 0.011106  o.  g_sc: 0.755478
+ -- Quantized: layers.39.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.007644  o.  g_sc: 0.758632
+ -- Quantized: layers.39.attention.wo                                          bpw:  2.50  proxy_err: 0.000624  o.  g_sc: 0.711317
+ -- Quantized: layers.39.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.002471  o.  g_sc: 0.760801
+ -- Quantized: layers.39                                                       bpw:  2.51  rfn: 0.013076  cos: 0.000484  sqnr: 30.563456  [6729.22 s]  rss: 18.76 GB
+ -- Estimated remaining time: 48 hours, 29 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.40
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.40
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.40.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002575  o.  g_sc: 0.755300
+ -- Quantized: layers.40.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003291  o.  g_sc: 0.756741
+ -- Quantized: layers.40.attention.v_proj                                      bpw:  2.50  proxy_err: 0.015641  o.  g_sc: 0.760013
+ -- Quantized: layers.40.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.005874  o.  g_sc: 0.757642
+ -- Quantized: layers.40.attention.wo                                          bpw:  2.50  proxy_err: 0.002877  o.  g_sc: 0.722717
+ -- Quantized: layers.40.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001603  o.  g_sc: 0.758913
+ -- Quantized: layers.40                                                       bpw:  2.51  rfn: 0.012395  cos: 0.000407  sqnr: 31.585267  [6701.10 s]  rss: 18.76 GB
+ -- Estimated remaining time: 46 hours, 37 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.41
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.41
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.41.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002556  o.  g_sc: 0.755312
+ -- Quantized: layers.41.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003380  o.  g_sc: 0.759877
+ -- Quantized: layers.41.attention.v_proj                                      bpw:  2.50  proxy_err: 0.015946  o.  g_sc: 0.760326
+ -- Quantized: layers.41.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.006680  o.  g_sc: 0.759053
+ -- Quantized: layers.41.attention.wo                                          bpw:  2.50  proxy_err: 0.002430  o.  g_sc: 0.749824
+ -- Quantized: layers.41.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001780  o.  g_sc: 0.760925
+ -- Quantized: layers.41                                                       bpw:  2.51  rfn: 0.009876  cos: 0.000256  sqnr: 33.563311  [6710.21 s]  rss: 18.76 GB
+ -- Estimated remaining time: 44 hours, 45 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.42
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.42
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.42.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002192  o.  g_sc: 0.752166
+ -- Quantized: layers.42.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003464  o.  g_sc: 0.757109
+ -- Quantized: layers.42.attention.v_proj                                      bpw:  2.50  proxy_err: 0.011877  o.  g_sc: 0.757836
+ -- Quantized: layers.42.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.005644  o.  g_sc: 0.757807
+ -- Quantized: layers.42.attention.wo                                          bpw:  2.50  proxy_err: 0.002101  o.  g_sc: 0.716399
+ -- Quantized: layers.42.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001611  o.  g_sc: 0.761515
+ -- Quantized: layers.42                                                       bpw:  2.51  rfn: 0.008639  cos: 0.000188  sqnr: 34.511250  [6707.75 s]  rss: 18.76 GB
+ -- Estimated remaining time: 42 hours, 53 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.43
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.43
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.43.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002078  o.  g_sc: 0.736062
+ -- Quantized: layers.43.attention.k_proj                                      bpw:  2.50  proxy_err: 0.004076  o.  g_sc: 0.760582
+ -- Quantized: layers.43.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010460  o.  g_sc: 0.756171
+ -- Quantized: layers.43.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.005478  o.  g_sc: 0.759996
+ -- Quantized: layers.43.attention.wo                                          bpw:  2.50  proxy_err: 0.000502  o.  g_sc: 0.736445
+ -- Quantized: layers.43.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001526  o.  g_sc: 0.760894
+ -- Quantized: layers.43                                                       bpw:  2.51  rfn: 0.012708  cos: 0.000187  sqnr: 34.851364  [6718.01 s]  rss: 18.77 GB
+ -- Estimated remaining time: 41 hours, 2 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.44
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.44
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.44.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002727  o.  g_sc: 0.749036
+ -- Quantized: layers.44.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003580  o.  g_sc: 0.757618
+ -- Quantized: layers.44.attention.v_proj                                      bpw:  2.50  proxy_err: 0.014334  o.  g_sc: 0.756307
+ -- Quantized: layers.44.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.005303  o.  g_sc: 0.760558
+ -- Quantized: layers.44.attention.wo                                          bpw:  2.50  proxy_err: 0.001937  o.  g_sc: 0.748260
+ -- Quantized: layers.44.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001428  o.  g_sc: 0.760293
+ -- Quantized: layers.44                                                       bpw:  2.51  rfn: 0.010573  cos: 0.000364  sqnr: 32.194663  [6703.87 s]  rss: 18.76 GB
+ -- Estimated remaining time: 39 hours, 9 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.45
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.45
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.45.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002796  o.  g_sc: 0.752877
+ -- Quantized: layers.45.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002939  o.  g_sc: 0.757567
+ -- Quantized: layers.45.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010265  o.  g_sc: 0.758985
+ -- Quantized: layers.45.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.005042  o.  g_sc: 0.761652
+ -- Quantized: layers.45.attention.wo                                          bpw:  2.50  proxy_err: 0.001972  o.  g_sc: 0.752118
+ -- Quantized: layers.45.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001721  o.  g_sc: 0.760637
+ -- Quantized: layers.45                                                       bpw:  2.51  rfn: 0.008670  cos: 0.000252  sqnr: 33.883545  [6697.47 s]  rss: 18.76 GB
+ -- Estimated remaining time: 37 hours, 17 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.46
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.46
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.46.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002467  o.  g_sc: 0.754329
+ -- Quantized: layers.46.attention.k_proj                                      bpw:  2.50  proxy_err: 0.004130  o.  g_sc: 0.756571
+ -- Quantized: layers.46.attention.v_proj                                      bpw:  2.50  proxy_err: 0.012455  o.  g_sc: 0.753965
+ -- Quantized: layers.46.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.004277  o.  g_sc: 0.759372
+ -- Quantized: layers.46.attention.wo                                          bpw:  2.50  proxy_err: 0.002077  o.  g_sc: 0.721994
+ -- Quantized: layers.46.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001575  o.  g_sc: 0.761441
+ -- Quantized: layers.46                                                       bpw:  2.51  rfn: 0.007279  cos: 0.000174  sqnr: 35.410333  [6714.14 s]  rss: 18.75 GB
+ -- Estimated remaining time: 35 hours, 24 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.47
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.47
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.47.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002011  o.  g_sc: 0.749847
+ -- Quantized: layers.47.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003712  o.  g_sc: 0.759790
+ -- Quantized: layers.47.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010577  o.  g_sc: 0.757078
+ -- Quantized: layers.47.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.003835  o.  g_sc: 0.759014
+ -- Quantized: layers.47.attention.wo                                          bpw:  2.50  proxy_err: 0.000472  o.  g_sc: 0.746318
+ -- Quantized: layers.47.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001379  o.  g_sc: 0.758220
+ -- Quantized: layers.47                                                       bpw:  2.51  rfn: 0.006896  cos: 0.000141  sqnr: 36.142252  [6710.21 s]  rss: 18.75 GB
+ -- Estimated remaining time: 33 hours, 32 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.48
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.48
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.48.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002743  o.  g_sc: 0.754747
+ -- Quantized: layers.48.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002386  o.  g_sc: 0.755202
+ -- Quantized: layers.48.attention.v_proj                                      bpw:  2.50  proxy_err: 0.015692  o.  g_sc: 0.749075
+ -- Quantized: layers.48.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.003644  o.  g_sc: 0.758354
+ -- Quantized: layers.48.attention.wo                                          bpw:  2.50  proxy_err: 0.001176  o.  g_sc: 0.713616
+ -- Quantized: layers.48.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001358  o.  g_sc: 0.759573
+ -- Quantized: layers.48                                                       bpw:  2.51  rfn: 0.007972  cos: 0.000160  sqnr: 35.890985  [6694.50 s]  rss: 18.77 GB
+ -- Estimated remaining time: 31 hours, 40 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.49
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.49
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.49.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002729  o.  g_sc: 0.749240
+ -- Quantized: layers.49.attention.k_proj                                      bpw:  2.50  proxy_err: 0.004283  o.  g_sc: 0.759810
+ -- Quantized: layers.49.attention.v_proj                                      bpw:  2.50  proxy_err: 0.015490  o.  g_sc: 0.758504
+ -- Quantized: layers.49.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.003249  o.  g_sc: 0.758808
+ -- Quantized: layers.49.attention.wo                                          bpw:  2.50  proxy_err: 0.001274  o.  g_sc: 0.749394
+ -- Quantized: layers.49.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001324  o.  g_sc: 0.758149
+ -- Quantized: layers.49                                                       bpw:  2.51  rfn: 0.007406  cos: 0.000152  sqnr: 36.168674  [6713.77 s]  rss: 18.75 GB
+ -- Estimated remaining time: 29 hours, 48 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.50
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.50
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.50.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002845  o.  g_sc: 0.749338
+ -- Quantized: layers.50.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003186  o.  g_sc: 0.757101
+ -- Quantized: layers.50.attention.v_proj                                      bpw:  2.50  proxy_err: 0.009627  o.  g_sc: 0.756771
+ -- Quantized: layers.50.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.003360  o.  g_sc: 0.760081
+ -- Quantized: layers.50.attention.wo                                          bpw:  2.50  proxy_err: 0.001124  o.  g_sc: 0.681392
+ -- Quantized: layers.50.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001341  o.  g_sc: 0.759886
+ -- Quantized: layers.50                                                       bpw:  2.51  rfn: 0.007812  cos: 0.000151  sqnr: 35.848330  [6695.65 s]  rss: 18.75 GB
+ -- Estimated remaining time: 27 hours, 56 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.51
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.51
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.51.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001679  o.  g_sc: 0.743728
+ -- Quantized: layers.51.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002606  o.  g_sc: 0.757890
+ -- Quantized: layers.51.attention.v_proj                                      bpw:  2.50  proxy_err: 0.009491  o.  g_sc: 0.757956
+ -- Quantized: layers.51.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.003023  o.  g_sc: 0.761837
+ -- Quantized: layers.51.attention.wo                                          bpw:  2.50  proxy_err: 0.000478  o.  g_sc: 0.726870
+ -- Quantized: layers.51.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001156  o.  g_sc: 0.759812
+ -- Quantized: layers.51                                                       bpw:  2.51  rfn: 0.008456  cos: 0.000230  sqnr: 34.285323  [6723.93 s]  rss: 18.75 GB
+ -- Estimated remaining time: 26 hours, 4 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.52
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.52
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.52.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002491  o.  g_sc: 0.753757
+ -- Quantized: layers.52.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003632  o.  g_sc: 0.759157
+ -- Quantized: layers.52.attention.v_proj                                      bpw:  2.50  proxy_err: 0.016061  o.  g_sc: 0.757671
+ -- Quantized: layers.52.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002886  o.  g_sc: 0.756928
+ -- Quantized: layers.52.attention.wo                                          bpw:  2.50  proxy_err: 0.001521  o.  g_sc: 0.751034
+ -- Quantized: layers.52.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001217  o.  g_sc: 0.760898
+ -- Quantized: layers.52                                                       bpw:  2.51  rfn: 0.007529  cos: 0.000189  sqnr: 35.610750  [6698.00 s]  rss: 18.75 GB
+ -- Estimated remaining time: 24 hours, 12 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.53
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.53
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.53.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002477  o.  g_sc: 0.753711
+ -- Quantized: layers.53.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003423  o.  g_sc: 0.759085
+ -- Quantized: layers.53.attention.v_proj                                      bpw:  2.50  proxy_err: 0.022782  o.  g_sc: 0.758531
+ -- Quantized: layers.53.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002955  o.  g_sc: 0.753487
+ -- Quantized: layers.53.attention.wo                                          bpw:  2.50  proxy_err: 0.002117  o.  g_sc: 0.727312
+ -- Quantized: layers.53.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001164  o.  g_sc: 0.757499
+ -- Quantized: layers.53                                                       bpw:  2.51  rfn: 0.008008  cos: 0.000209  sqnr: 35.090762  [6713.21 s]  rss: 18.77 GB
+ -- Estimated remaining time: 22 hours, 21 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.54
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.54
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.54.attention.q_proj                                      bpw:  2.50  proxy_err: 0.003069  o.  g_sc: 0.752971
+ -- Quantized: layers.54.attention.k_proj                                      bpw:  2.50  proxy_err: 0.001626  o.  g_sc: 0.755411
+ -- Quantized: layers.54.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008672  o.  g_sc: 0.756713
+ -- Quantized: layers.54.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002855  o.  g_sc: 0.758302
+ -- Quantized: layers.54.attention.wo                                          bpw:  2.50  proxy_err: 0.001244  o.  g_sc: 0.723145
+ -- Quantized: layers.54.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000880  o.  g_sc: 0.757033
+ -- Quantized: layers.54                                                       bpw:  2.51  rfn: 0.007689  cos: 0.000102  sqnr: 37.094915  [6694.32 s]  rss: 18.75 GB
+ -- Estimated remaining time: 20 hours, 29 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.55
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.55
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.55.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001742  o.  g_sc: 0.754198
+ -- Quantized: layers.55.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002146  o.  g_sc: 0.758703
+ -- Quantized: layers.55.attention.v_proj                                      bpw:  2.50  proxy_err: 0.009732  o.  g_sc: 0.758742
+ -- Quantized: layers.55.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002910  o.  g_sc: 0.757830
+ -- Quantized: layers.55.attention.wo                                          bpw:  2.50  proxy_err: 0.000507  o.  g_sc: 0.705197
+ -- Quantized: layers.55.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001073  o.  g_sc: 0.757708
+ -- Quantized: layers.55                                                       bpw:  2.51  rfn: 0.010574  cos: 0.000316  sqnr: 32.908002  [6708.67 s]  rss: 18.75 GB
+ -- Estimated remaining time: 18 hours, 37 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.56
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.56
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.56.attention.q_proj                                      bpw:  2.50  proxy_err: 0.003140  o.  g_sc: 0.753350
+ -- Quantized: layers.56.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003725  o.  g_sc: 0.760813
+ -- Quantized: layers.56.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010675  o.  g_sc: 0.758989
+ -- Quantized: layers.56.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002695  o.  g_sc: 0.756533
+ -- Quantized: layers.56.attention.wo                                          bpw:  2.50  proxy_err: 0.001438  o.  g_sc: 0.747801
+ -- Quantized: layers.56.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001152  o.  g_sc: 0.757937
+ -- Quantized: layers.56                                                       bpw:  2.51  rfn: 0.009571  cos: 0.000380  sqnr: 32.149941  [6687.53 s]  rss: 18.75 GB
+ -- Estimated remaining time: 16 hours, 45 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.57
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.57
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.57.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002889  o.  g_sc: 0.744820
+ -- Quantized: layers.57.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003533  o.  g_sc: 0.757298
+ -- Quantized: layers.57.attention.v_proj                                      bpw:  2.50  proxy_err: 0.021230  o.  g_sc: 0.748085
+ -- Quantized: layers.57.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002314  o.  g_sc: 0.759539
+ -- Quantized: layers.57.attention.wo                                          bpw:  2.50  proxy_err: 0.001479  o.  g_sc: 0.685690
+ -- Quantized: layers.57.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000934  o.  g_sc: 0.759357
+ -- Quantized: layers.57                                                       bpw:  2.51  rfn: 0.011629  cos: 0.000702  sqnr: 29.983672  [6701.63 s]  rss: 18.75 GB
+ -- Estimated remaining time: 14 hours, 53 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.58
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.58
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.58.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002938  o.  g_sc: 0.750505
+ -- Quantized: layers.58.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003598  o.  g_sc: 0.758096
+ -- Quantized: layers.58.attention.v_proj                                      bpw:  2.50  proxy_err: 0.016238  o.  g_sc: 0.758285
+ -- Quantized: layers.58.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002355  o.  g_sc: 0.760304
+ -- Quantized: layers.58.attention.wo                                          bpw:  2.50  proxy_err: 0.001526  o.  g_sc: 0.751262
+ -- Quantized: layers.58.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000976  o.  g_sc: 0.760123
+ -- Quantized: layers.58                                                       bpw:  2.51  rfn: 0.019638  cos: 0.000594  sqnr: 30.492035  [6699.83 s]  rss: 18.76 GB
+ -- Estimated remaining time: 13 hours, 2 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.59
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.59
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.59.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001948  o.  g_sc: 0.746038
+ -- Quantized: layers.59.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002502  o.  g_sc: 0.759697
+ -- Quantized: layers.59.attention.v_proj                                      bpw:  2.50  proxy_err: 0.010783  o.  g_sc: 0.758831
+ -- Quantized: layers.59.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.002059  o.  g_sc: 0.759757
+ -- Quantized: layers.59.attention.wo                                          bpw:  2.50  proxy_err: 0.000489  o.  g_sc: 0.718249
+ -- Quantized: layers.59.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001115  o.  g_sc: 0.758299
+ -- Quantized: layers.59                                                       bpw:  2.51  rfn: 0.016294  cos: 0.000769  sqnr: 29.544247  [6708.84 s]  rss: 18.75 GB
+ -- Estimated remaining time: 11 hours, 10 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.60
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.60
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.60.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002968  o.  g_sc: 0.748076
+ -- Quantized: layers.60.attention.k_proj                                      bpw:  2.50  proxy_err: 0.004048  o.  g_sc: 0.758698
+ -- Quantized: layers.60.attention.v_proj                                      bpw:  2.50  proxy_err: 0.016572  o.  g_sc: 0.754737
+ -- Quantized: layers.60.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001668  o.  g_sc: 0.759103
+ -- Quantized: layers.60.attention.wo                                          bpw:  2.50  proxy_err: 0.001027  o.  g_sc: 0.697665
+ -- Quantized: layers.60.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.001091  o.  g_sc: 0.759555
+ -- Quantized: layers.60                                                       bpw:  2.51  rfn: 0.015967  cos: 0.000769  sqnr: 29.979898  [6699.19 s]  rss: 18.75 GB
+ -- Estimated remaining time: 9 hours, 18 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.61
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.61
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.61.attention.q_proj                                      bpw:  2.50  proxy_err: 0.001966  o.  g_sc: 0.748007
+ -- Quantized: layers.61.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002874  o.  g_sc: 0.758480
+ -- Quantized: layers.61.attention.v_proj                                      bpw:  2.50  proxy_err: 0.013856  o.  g_sc: 0.753255
+ -- Quantized: layers.61.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001444  o.  g_sc: 0.757062
+ -- Quantized: layers.61.attention.wo                                          bpw:  2.50  proxy_err: 0.000902  o.  g_sc: 0.709811
+ -- Quantized: layers.61.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000985  o.  g_sc: 0.760446
+ -- Quantized: layers.61                                                       bpw:  2.51  rfn: 0.026700  cos: 0.000747  sqnr: 29.843382  [6721.25 s]  rss: 18.75 GB
+ -- Estimated remaining time: 7 hours, 26 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.62
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.62
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.62.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002035  o.  g_sc: 0.749301
+ -- Quantized: layers.62.attention.k_proj                                      bpw:  2.50  proxy_err: 0.002268  o.  g_sc: 0.757787
+ -- Quantized: layers.62.attention.v_proj                                      bpw:  2.50  proxy_err: 0.008754  o.  g_sc: 0.759611
+ -- Quantized: layers.62.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.001173  o.  g_sc: 0.758153
+ -- Quantized: layers.62.attention.wo                                          bpw:  2.50  proxy_err: 0.000959  o.  g_sc: 0.750566
+ -- Quantized: layers.62.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000974  o.  g_sc: 0.759024
+ -- Quantized: layers.62                                                       bpw:  2.51  rfn: 0.032496  cos: 0.000554  sqnr: 31.086992  [6708.32 s]  rss: 18.75 GB
+ -- Estimated remaining time: 5 hours, 35 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: layers.63
+ -- Capturing in 90 passes: 8.6 GB of Hessians, 0.1 GB free
+ -- Captured: layers.63
+ -- Hessians: block.attn.input, block.attn.o, block.mlp.*.down, block.mlp.down, block.mlp.input
+ -- Quantized: layers.63.attention.q_proj                                      bpw:  2.50  proxy_err: 0.002598  o.  g_sc: 0.720277
+ -- Quantized: layers.63.attention.k_proj                                      bpw:  2.50  proxy_err: 0.003173  o.  g_sc: 0.762466
+ -- Quantized: layers.63.attention.v_proj                                      bpw:  2.50  proxy_err: 0.007817  o.  g_sc: 0.758464
+ -- Quantized: layers.63.feed_forward.shared_up_proj                           bpw:  2.50  proxy_err: 0.000417  o.  g_sc: 0.762741
+ -- Quantized: layers.63.attention.wo                                          bpw:  2.50  proxy_err: 0.000195  o.  g_sc: 0.722145
+ -- Quantized: layers.63.feed_forward.shared_down_proj                         bpw:  2.50  proxy_err: 0.000967  o.  g_sc: 0.758809
+ -- Quantized: layers.63                                                       bpw:  2.51  rfn: 0.023950  cos: 0.000298  sqnr: 34.143180  [6711.65 s]  rss: 18.76 GB
+ -- Estimated remaining time: 3 hours, 43 minutes (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Loading unquantized module: norm
+ -- Quantized: norm                                                            bpw: 16.00  rfn: 0.000000  cos: 0.000000  sqnr: 0.000000  [62.68 s]  rss: 10.78 GB
+ -- Estimated remaining time: 1 hour, 37 minutes (avg over last 8 blocks)
+ -- Loading unquantized module: output
+ -- Captured: output
+ -- Hessians: block
+ -- Quantized: output                                                          bpw:  6.00  proxy_err: 0.000003  o.  g_sc: 0.443720
+ -- Quantized: output                                                          bpw:  6.00  rfn: 0.001850  cos: 0.000013  sqnr: 57.694335  [344.70 s]  rss: 14.86 GB
+ -- Estimated remaining time: < 1 minute (avg over last 8 blocks)
+ -- Saving checkpoint
+ -- Creating directory /ergo/out/ergo-2.5bpw
+ -- Writing model-00001-of-00064.safetensors
+ -- Writing model-00002-of-00064.safetensors
+ -- Writing model-00003-of-00064.safetensors
+ -- Writing model-00004-of-00064.safetensors
+ -- Writing model-00005-of-00064.safetensors
+ -- Writing model-00006-of-00064.safetensors
+ -- Writing model-00007-of-00064.safetensors
+ -- Writing model-00008-of-00064.safetensors
+ -- Writing model-00009-of-00064.safetensors
+ -- Writing model-00010-of-00064.safetensors
+ -- Writing model-00011-of-00064.safetensors
+ -- Writing model-00012-of-00064.safetensors
+ -- Writing model-00013-of-00064.safetensors
+ -- Writing model-00014-of-00064.safetensors
+ -- Writing model-00015-of-00064.safetensors
+ -- Writing model-00016-of-00064.safetensors
+ -- Writing model-00017-of-00064.safetensors
+ -- Writing model-00018-of-00064.safetensors
+ -- Writing model-00019-of-00064.safetensors
+ -- Writing model-00020-of-00064.safetensors
+ -- Writing model-00021-of-00064.safetensors
+ -- Writing model-00022-of-00064.safetensors
+ -- Writing model-00023-of-00064.safetensors
+ -- Writing model-00024-of-00064.safetensors
+ -- Writing model-00025-of-00064.safetensors
+ -- Writing model-00026-of-00064.safetensors
+ -- Writing model-00027-of-00064.safetensors
+ -- Writing model-00028-of-00064.safetensors
+ -- Writing model-00029-of-00064.safetensors
+ -- Writing model-00030-of-00064.safetensors
+ -- Writing model-00031-of-00064.safetensors
+ -- Writing model-00032-of-00064.safetensors
+ -- Writing model-00033-of-00064.safetensors
+ -- Writing model-00034-of-00064.safetensors
+ -- Writing model-00035-of-00064.safetensors
+ -- Writing model-00036-of-00064.safetensors
+ -- Writing model-00037-of-00064.safetensors
+ -- Writing model-00038-of-00064.safetensors
+ -- Writing model-00039-of-00064.safetensors
+ -- Writing model-00040-of-00064.safetensors
+ -- Writing model-00041-of-00064.safetensors
+ -- Writing model-00042-of-00064.safetensors
+ -- Writing model-00043-of-00064.safetensors
+ -- Writing model-00044-of-00064.safetensors
+ -- Writing model-00045-of-00064.safetensors
+ -- Writing model-00046-of-00064.safetensors
+ -- Writing model-00047-of-00064.safetensors
+ -- Writing model-00048-of-00064.safetensors
+ -- Writing model-00049-of-00064.safetensors
+ -- Writing model-00050-of-00064.safetensors
+ -- Writing model-00051-of-00064.safetensors
+ -- Writing model-00052-of-00064.safetensors
+ -- Writing model-00053-of-00064.safetensors
+ -- Writing model-00054-of-00064.safetensors
+ -- Writing model-00055-of-00064.safetensors
+ -- Writing model-00056-of-00064.safetensors
+ -- Writing model-00057-of-00064.safetensors
+ -- Writing model-00058-of-00064.safetensors
+ -- Writing model-00059-of-00064.safetensors
+ -- Writing model-00060-of-00064.safetensors
+ -- Writing model-00061-of-00064.safetensors
+ -- Writing model-00062-of-00064.safetensors
+ -- Writing model-00063-of-00064.safetensors
+ -- Writing model-00064-of-00064.safetensors
+ -- Copying non-tensor files from /model
+     - LICENSE.md
+     - generation_config.json
+     - chat_template.jinja
+     - tokenizer.json
+     - README.md
+     - .gitattributes
+     - tokenizer.model
+     - tokenizer_config.json
+ -- Writing model.safetensors.index.json
+ -- Writing config.json
+ -- Creating quantization_config.json
+ -- Finished compiling model to /ergo/out/ergo-2.5bpw
+ -- All done
+total 343436248
+drwxr-xr-x 2 user user       4096 Dec  8 02:31 .
+drwxrwxr-x 3 user user       4096 Dec  8 02:26 ..
+-rw-rw-r-- 1 user user       5978 Dec  8 02:31 chat_template.jinja
+-rw-r--r-- 1 user user       1581 Dec  8 02:31 config.json
+-rw-rw-r-- 1 user user        152 Dec  8 02:31 generation_config.json
+-rw-rw-r-- 1 user user       1628 Dec  8 02:31 .gitattributes
+-rw-rw-r-- 1 user user       6416 Dec  8 02:31 LICENSE.md
+-rw-r--r-- 1 user user 4510326635 Dec  8 02:26 model-00001-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00002-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00003-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00004-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00005-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00006-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00007-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:26 model-00008-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:27 model-00009-of-00064.safetensors
+-rw-r--r-- 1 user user 5483572329 Dec  8 02:27 model-00010-of-00064.safetensors
+-rw-r--r-- 1 user user 5483574413 Dec  8 02:27 model-00011-of-00064.safetensors
+-rw-r--r-- 1 user user 5483574413 Dec  8 02:27 model-00012-of-00064.safetensors
+328G	/home/user/ergo/out/ergo-2.5bpw
+CONVERT-FULL DONE

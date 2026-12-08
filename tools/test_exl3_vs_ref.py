@@ -7,6 +7,9 @@ output, and compares the residual stream after the embedding and after every dec
 
   --isolated: each block gets ergo_ref's input to that layer instead of the previous block's output, so its error is
               its own (the chained run shows how errors compound)
+  With a full-model reference saved with ergo_ref --all-logits (and not --isolated), the run continues through the final
+  norm and LM head and prints the KL gate: mean KL(ref || model) per position over the full vocabulary, its median and
+  99th percentile, top-1 agreement, and the next-token perplexity of both (per prompt and pooled).
 
   PYTHONPATH=<exllamav3 ergo branch> test_exl3_vs_ref.py --model DIR --ref REF.pt [--isolated]
 """
@@ -62,9 +65,32 @@ def main():
                 print(f"{'layer ' + str(layer) if is_block else 'embedding'} prompt {b} T={o.shape[0]}: rel L2 {rel:.2e}, "
                       f"min token cos {cos:.6f}, max abs {(o - r).abs().max().item():.3e}, "
                       f"nonfinite {int((~torch.isfinite(o)).sum())}", flush=True)
-            if is_block and layer == ref["layers"] - 1:
-                break  # the cut-down reference stops here; skip the final norm/head
+            if is_block and layer == ref["layers"] - 1 and (a.isolated or "logits" not in ref):
+                break  # the cut-down reference stops here (or no reference logits); skip the final norm/head
     print(f"WORST rel diff {worst:.2e} ({'isolated' if a.isolated else 'chained'})")
+    if not a.isolated and "logits" in ref:
+        kl_gate(ref, states, dev)
+
+
+def kl_gate(ref, states, dev):
+    kls, top1, nll_r, nll_m = [], [], [], []
+    for b, ids in enumerate(ref["ids"]):
+        m = states[b].reshape(-1, states[b].shape[-1]).float()
+        r = ref["logits"][b].to(dev).float()
+        v = min(m.shape[-1], r.shape[-1])
+        m, r = m[:, :v], r[:, :v]
+        lm, lr = F.log_softmax(m, -1), F.log_softmax(r, -1)
+        kl = (lr.exp() * (lr - lm)).sum(-1)
+        tgt = torch.tensor(ids[1:], device=dev)
+        n_r = -lr[:-1].gather(1, tgt[:, None])[:, 0]
+        n_m = -lm[:-1].gather(1, tgt[:, None])[:, 0]
+        t1 = (lm.argmax(-1) == lr.argmax(-1)).float()
+        print(f"KL prompt {b} T={len(ids)}: KL mean {kl.mean():.5f} median {kl.median():.5f} p99 {kl.quantile(0.99):.4f} "
+              f"max {kl.max():.3f}; top-1 {t1.mean():.4f}; ppl ref {n_r.mean().exp():.3f} model {n_m.mean().exp():.3f}", flush=True)
+        kls.append(kl.cpu()); top1.append(t1.cpu()); nll_r.append(n_r.cpu()); nll_m.append(n_m.cpu())
+    kl, t1, n_r, n_m = (torch.cat(x) for x in (kls, top1, nll_r, nll_m))
+    print(f"KL GATE pooled ({kl.numel()} positions): KL mean {kl.mean():.5f} median {kl.median():.5f} "
+          f"p99 {kl.quantile(0.99):.4f}; top-1 {t1.mean():.4f}; ppl ref {n_r.mean().exp():.3f} model {n_m.mean().exp():.3f}")
 
 
 if __name__ == "__main__":

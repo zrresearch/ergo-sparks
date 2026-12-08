@@ -6,3 +6,64 @@
 ALERT no Quantized lines in 20 min (stall?)
 ALERT 1 error/nan lines in log
 12-03 04:22  -- Quantized: layers.4 bpw: 2.51 rfn: 0.018902 cos: 0.000694 sqnr: 30.327660 [6657.68 s] rss: 19.08 GB | Estimated remaining time: 91 hours, 50 minutes (avg over last 5 blocks) | disk 1221G
+ALERT no Quantized lines in 35 min (stall?)
+ALERT no Quantized lines in 35 min (stall?)
+12-03 09:02  -- Quantized: layers.6 bpw: 2.51 rfn: 0.021380 cos: 0.000532 sqnr: 30.548846 [6716.83 s] rss: 18.78 GB | Estimated remaining time: warming up (2/3 timed blocks) | disk 1205G
+12-03 10:52  -- Quantized: layers.7 bpw: 2.51 rfn: 0.019976 cos: 0.000640 sqnr: 30.270032 [6736.78 s] rss: 18.79 GB | Estimated remaining time: 105 hours, 10 minutes (avg over last 3 blocks) | disk 1200G
+12-03 12:42  -- Quantized: layers.8 bpw: 2.51 rfn: 0.019491 cos: 0.000786 sqnr: 29.110164 [6729.79 s] rss: 18.78 GB | Estimated remaining time: 104 hours, 9 minutes (avg over last 4 blocks) | disk 1195G
+12-03 14:42  -- Quantized: layers.9 bpw: 2.51 rfn: 0.018109 cos: 0.001150 sqnr: 27.496344 [6731.40 s] rss: 18.79 GB | Estimated remaining time: 102 hours, 48 minutes (avg over last 5 blocks) | disk 1190G
+12-03 16:32  -- Quantized: layers.10 bpw: 2.51 rfn: 0.028457 cos: 0.000812 sqnr: 28.597586 [6736.17 s] rss: 18.78 GB | Estimated remaining time: 101 hours, 17 minutes (avg over last 6 blocks) | disk 1184G
+12-03 18:22  -- Quantized: layers.11 bpw: 2.51 rfn: 0.015663 cos: 0.000690 sqnr: 29.518173 [6746.55 s] rss: 18.78 GB | Estimated remaining time: 99 hours, 42 minutes (avg over last 7 blocks) | disk 1179G
+12-03 20:12  -- Quantized: layers.12 bpw: 2.51 rfn: 0.021916 cos: 0.000873 sqnr: 28.353198 [6727.13 s] rss: 18.78 GB | Estimated remaining time: 98 hours (avg over last 8 blocks) | disk 1174G
+12-03 22:03  -- Quantized: layers.13 bpw: 2.51 rfn: 0.022796 cos: 0.001206 sqnr: 27.277422 [6730.57 s] rss: 18.80 GB | Estimated remaining time: 97 hours, 14 minutes (avg over last 8 blocks) | disk 1169G
+12-04 00:03  -- Quantized: layers.14 bpw: 2.51 rfn: 0.031154 cos: 0.000897 sqnr: 28.251711 [6747.11 s] rss: 18.78 GB | Estimated remaining time: 95 hours, 25 minutes (avg over last 8 blocks) | disk 1164G
+12-04 01:53  -- Quantized: layers.15 bpw: 2.51 rfn: 0.028711 cos: 0.001150 sqnr: 26.996923 [6735.01 s] rss: 18.78 GB | Estimated remaining time: 93 hours, 32 minutes (avg over last 8 blocks) | disk 1159G
+12-04 03:43  -- Quantized: layers.16 bpw: 2.51 rfn: 0.030902 cos: 0.001506 sqnr: 25.858665 [6712.26 s] rss: 18.78 GB | Estimated remaining time: 91 hours, 38 minutes (avg over last 8 blocks) | disk 1154G
+12-04 05:33  -- Quantized: layers.17 bpw: 2.51 rfn: 0.036916 cos: 0.001926 sqnr: 24.801958 [6710.18 s] rss: 18.77 GB | Estimated remaining time: 89 hours, 44 minutes (avg over last 8 blocks) | disk 1148G
+12-04 07:23  -- Quantized: layers.18 bpw: 2.51 rfn: 0.048982 cos: 0.001432 sqnr: 25.951514 [6715.66 s] rss: 18.79 GB | Estimated remaining time: 87 hours, 50 minutes (avg over last 8 blocks) | disk 1143G
+12-04 09:24  -- Quantized: layers.19 bpw: 2.51 rfn: 0.032363 cos: 0.001860 sqnr: 24.713171 [6724.12 s] rss: 18.77 GB | Estimated remaining time: 85 hours, 56 minutes (avg over last 8 blocks) | disk 1138G
+12-04 11:14  -- Quantized: layers.20 bpw: 2.51 rfn: 0.036055 cos: 0.002050 sqnr: 24.326195 [6734.81 s] rss: 18.77 GB | Estimated remaining time: 84 hours, 4 minutes (avg over last 8 blocks) | disk 1133G
+12-04 13:04  -- Quantized: layers.21 bpw: 2.51 rfn: 0.037043 cos: 0.002539 sqnr: 23.438618 [6727.18 s] rss: 18.77 GB | Estimated remaining time: 82 hours, 12 minutes (avg over last 8 blocks) | disk 1128G
+12-04 14:54  -- Quantized: layers.22 bpw: 2.51 rfn: 0.043591 cos: 0.002085 sqnr: 24.499779 [6726.11 s] rss: 18.77 GB | Estimated remaining time: 80 hours, 18 minutes (avg over last 8 blocks) | disk 1123G
+12-04 16:44  -- Quantized: layers.23 bpw: 2.51 rfn: 0.032859 cos: 0.002513 sqnr: 23.355296 [6726.27 s] rss: 18.77 GB | Estimated remaining time: 78 hours, 25 minutes (avg over last 8 blocks) | disk 1118G
+12-04 18:44  -- Quantized: layers.24 bpw: 2.51 rfn: 0.031240 cos: 0.001769 sqnr: 24.762060 [6719.34 s] rss: 18.77 GB | Estimated remaining time: 76 hours, 34 minutes (avg over last 8 blocks) | disk 1113G
+12-04 20:34  -- Quantized: layers.25 bpw: 2.51 rfn: 0.023613 cos: 0.000808 sqnr: 27.847649 [6717.17 s] rss: 18.77 GB | Estimated remaining time: 74 hours, 42 minutes (avg over last 8 blocks) | disk 1108G
+12-04 22:25  -- Quantized: layers.26 bpw: 2.51 rfn: 0.022946 cos: 0.000480 sqnr: 30.016380 [6707.64 s] rss: 18.77 GB | Estimated remaining time: 72 hours, 49 minutes (avg over last 8 blocks) | disk 1103G
+12-05 00:15  -- Quantized: layers.27 bpw: 2.51 rfn: 0.024559 cos: 0.000769 sqnr: 28.023745 [6721.37 s] rss: 18.77 GB | Estimated remaining time: 70 hours, 57 minutes (avg over last 8 blocks) | disk 1098G
+12-05 02:05  -- Quantized: layers.28 bpw: 2.51 rfn: 0.024568 cos: 0.000796 sqnr: 28.106868 [6728.88 s] rss: 18.76 GB | Estimated remaining time: 69 hours, 5 minutes (avg over last 8 blocks) | disk 1093G
+12-05 04:05  -- Quantized: layers.29 bpw: 2.51 rfn: 0.016380 cos: 0.000528 sqnr: 29.920334 [6721.40 s] rss: 18.77 GB | Estimated remaining time: 67 hours, 12 minutes (avg over last 8 blocks) | disk 1087G
+12-05 05:55  -- Quantized: layers.30 bpw: 2.51 rfn: 0.020866 cos: 0.000518 sqnr: 29.753267 [6718.44 s] rss: 18.76 GB | Estimated remaining time: 65 hours, 20 minutes (avg over last 8 blocks) | disk 1082G
+12-05 07:46  -- Quantized: layers.31 bpw: 2.51 rfn: 0.016366 cos: 0.000625 sqnr: 29.174765 [6726.88 s] rss: 18.76 GB | Estimated remaining time: 63 hours, 28 minutes (avg over last 8 blocks) | disk 1077G
+12-05 09:36  -- Quantized: layers.32 bpw: 2.51 rfn: 0.017099 cos: 0.000536 sqnr: 29.800408 [6711.62 s] rss: 18.76 GB | Estimated remaining time: 61 hours, 35 minutes (avg over last 8 blocks) | disk 1072G
+12-05 11:26  -- Quantized: layers.33 bpw: 2.51 rfn: 0.021155 cos: 0.000567 sqnr: 29.821004 [6698.71 s] rss: 18.77 GB | Estimated remaining time: 59 hours, 42 minutes (avg over last 8 blocks) | disk 1067G
+12-05 13:16  -- Quantized: layers.34 bpw: 2.51 rfn: 0.014567 cos: 0.000671 sqnr: 29.071698 [6708.26 s] rss: 18.76 GB | Estimated remaining time: 57 hours, 50 minutes (avg over last 8 blocks) | disk 1062G
+12-05 15:16  -- Quantized: layers.35 bpw: 2.51 rfn: 0.021050 cos: 0.000662 sqnr: 29.021879 [6713.18 s] rss: 18.76 GB | Estimated remaining time: 55 hours, 57 minutes (avg over last 8 blocks) | disk 1057G
+12-05 17:06  -- Quantized: layers.36 bpw: 2.51 rfn: 0.012814 cos: 0.000747 sqnr: 28.896932 [6714.36 s] rss: 18.76 GB | Estimated remaining time: 54 hours, 5 minutes (avg over last 8 blocks) | disk 1052G
+12-05 18:57  -- Quantized: layers.37 bpw: 2.51 rfn: 0.012766 cos: 0.000616 sqnr: 29.636631 [6709.87 s] rss: 18.76 GB | Estimated remaining time: 52 hours, 12 minutes (avg over last 8 blocks) | disk 1046G
+12-05 20:47  -- Quantized: layers.38 bpw: 2.51 rfn: 0.011742 cos: 0.000573 sqnr: 29.829679 [6728.02 s] rss: 18.77 GB | Estimated remaining time: 50 hours, 21 minutes (avg over last 8 blocks) | disk 1041G
+12-05 22:37  -- Quantized: layers.39 bpw: 2.51 rfn: 0.013076 cos: 0.000484 sqnr: 30.563456 [6729.22 s] rss: 18.76 GB | Estimated remaining time: 48 hours, 29 minutes (avg over last 8 blocks) | disk 1036G
+12-06 00:27  -- Quantized: layers.40 bpw: 2.51 rfn: 0.012395 cos: 0.000407 sqnr: 31.585267 [6701.10 s] rss: 18.76 GB | Estimated remaining time: 46 hours, 37 minutes (avg over last 8 blocks) | disk 1031G
+12-06 02:27  -- Quantized: layers.41 bpw: 2.51 rfn: 0.009876 cos: 0.000256 sqnr: 33.563311 [6710.21 s] rss: 18.76 GB | Estimated remaining time: 44 hours, 45 minutes (avg over last 8 blocks) | disk 1026G
+12-06 04:17  -- Quantized: layers.42 bpw: 2.51 rfn: 0.008639 cos: 0.000188 sqnr: 34.511250 [6707.75 s] rss: 18.76 GB | Estimated remaining time: 42 hours, 53 minutes (avg over last 8 blocks) | disk 1021G
+12-06 06:08  -- Quantized: layers.43 bpw: 2.51 rfn: 0.012708 cos: 0.000187 sqnr: 34.851364 [6718.01 s] rss: 18.77 GB | Estimated remaining time: 41 hours, 2 minutes (avg over last 8 blocks) | disk 1016G
+12-06 07:58  -- Quantized: layers.44 bpw: 2.51 rfn: 0.010573 cos: 0.000364 sqnr: 32.194663 [6703.87 s] rss: 18.76 GB | Estimated remaining time: 39 hours, 9 minutes (avg over last 8 blocks) | disk 1011G
+12-06 09:48  -- Quantized: layers.45 bpw: 2.51 rfn: 0.008670 cos: 0.000252 sqnr: 33.883545 [6697.47 s] rss: 18.76 GB | Estimated remaining time: 37 hours, 17 minutes (avg over last 8 blocks) | disk 1006G
+12-06 11:38  -- Quantized: layers.46 bpw: 2.51 rfn: 0.007279 cos: 0.000174 sqnr: 35.410333 [6714.14 s] rss: 18.75 GB | Estimated remaining time: 35 hours, 24 minutes (avg over last 8 blocks) | disk 1001G
+12-06 13:38  -- Quantized: layers.47 bpw: 2.51 rfn: 0.006896 cos: 0.000141 sqnr: 36.142252 [6710.21 s] rss: 18.75 GB | Estimated remaining time: 33 hours, 32 minutes (avg over last 8 blocks) | disk 995G
+12-06 15:29  -- Quantized: layers.48 bpw: 2.51 rfn: 0.007972 cos: 0.000160 sqnr: 35.890985 [6694.50 s] rss: 18.77 GB | Estimated remaining time: 31 hours, 40 minutes (avg over last 8 blocks) | disk 990G
+12-06 17:19  -- Quantized: layers.49 bpw: 2.51 rfn: 0.007406 cos: 0.000152 sqnr: 36.168674 [6713.77 s] rss: 18.75 GB | Estimated remaining time: 29 hours, 48 minutes (avg over last 8 blocks) | disk 985G
+12-06 19:09  -- Quantized: layers.50 bpw: 2.51 rfn: 0.007812 cos: 0.000151 sqnr: 35.848330 [6695.65 s] rss: 18.75 GB | Estimated remaining time: 27 hours, 56 minutes (avg over last 8 blocks) | disk 980G
+12-06 20:59  -- Quantized: layers.51 bpw: 2.51 rfn: 0.008456 cos: 0.000230 sqnr: 34.285323 [6723.93 s] rss: 18.75 GB | Estimated remaining time: 26 hours, 4 minutes (avg over last 8 blocks) | disk 975G
+12-06 22:49  -- Quantized: layers.52 bpw: 2.51 rfn: 0.007529 cos: 0.000189 sqnr: 35.610750 [6698.00 s] rss: 18.75 GB | Estimated remaining time: 24 hours, 12 minutes (avg over last 8 blocks) | disk 970G
+12-07 00:50  -- Quantized: layers.53 bpw: 2.51 rfn: 0.008008 cos: 0.000209 sqnr: 35.090762 [6713.21 s] rss: 18.77 GB | Estimated remaining time: 22 hours, 21 minutes (avg over last 8 blocks) | disk 965G
+12-07 02:40  -- Quantized: layers.54 bpw: 2.51 rfn: 0.007689 cos: 0.000102 sqnr: 37.094915 [6694.32 s] rss: 18.75 GB | Estimated remaining time: 20 hours, 29 minutes (avg over last 8 blocks) | disk 960G
+12-07 04:30  -- Quantized: layers.55 bpw: 2.51 rfn: 0.010574 cos: 0.000316 sqnr: 32.908002 [6708.67 s] rss: 18.75 GB | Estimated remaining time: 18 hours, 37 minutes (avg over last 8 blocks) | disk 954G
+12-07 06:20  -- Quantized: layers.56 bpw: 2.51 rfn: 0.009571 cos: 0.000380 sqnr: 32.149941 [6687.53 s] rss: 18.75 GB | Estimated remaining time: 16 hours, 45 minutes (avg over last 8 blocks) | disk 949G
+12-07 08:10  -- Quantized: layers.57 bpw: 2.51 rfn: 0.011629 cos: 0.000702 sqnr: 29.983672 [6701.63 s] rss: 18.75 GB | Estimated remaining time: 14 hours, 53 minutes (avg over last 8 blocks) | disk 944G
+12-07 10:01  -- Quantized: layers.58 bpw: 2.51 rfn: 0.019638 cos: 0.000594 sqnr: 30.492035 [6699.83 s] rss: 18.76 GB | Estimated remaining time: 13 hours, 2 minutes (avg over last 8 blocks) | disk 939G
+12-07 12:01  -- Quantized: layers.59 bpw: 2.51 rfn: 0.016294 cos: 0.000769 sqnr: 29.544247 [6708.84 s] rss: 18.75 GB | Estimated remaining time: 11 hours, 10 minutes (avg over last 8 blocks) | disk 934G
+12-07 13:51  -- Quantized: layers.60 bpw: 2.51 rfn: 0.015967 cos: 0.000769 sqnr: 29.979898 [6699.19 s] rss: 18.75 GB | Estimated remaining time: 9 hours, 18 minutes (avg over last 8 blocks) | disk 929G
+12-07 15:41  -- Quantized: layers.61 bpw: 2.51 rfn: 0.026700 cos: 0.000747 sqnr: 29.843382 [6721.25 s] rss: 18.75 GB | Estimated remaining time: 7 hours, 26 minutes (avg over last 8 blocks) | disk 924G
+12-07 17:31  -- Quantized: layers.62 bpw: 2.51 rfn: 0.032496 cos: 0.000554 sqnr: 31.086992 [6708.32 s] rss: 18.75 GB | Estimated remaining time: 5 hours, 35 minutes (avg over last 8 blocks) | disk 919G
+12-07 19:22  -- Quantized: layers.63 bpw: 2.51 rfn: 0.023950 cos: 0.000298 sqnr: 34.143180 [6711.65 s] rss: 18.76 GB | Estimated remaining time: 1 hour, 37 minutes (avg over last 8 blocks) | disk 914G
+ALERT container ergo-convert not running
