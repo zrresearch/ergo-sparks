@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generate the model-written assistant turns for the fidelity gate from a served Ergo (OpenAI API; stdlib only).
-  mw_generate.py --url http://HOST:PORT --out answers.json [--max-tokens 1024]
+  mw_generate.py --url http://HOST:PORT --out answers.json [--max-tokens 512]
 Sampling: the release's generation_config (temperature 1.0, top_p 0.99), a fixed seed per item, reasoning_effort low.
 """
 import argparse, json, os, time, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", required=True); ap.add_argument("--out", required=True)
-ap.add_argument("--max-tokens", type=int, default=1024); ap.add_argument("--api-key", default="")
+ap.add_argument("--max-tokens", type=int, default=512); ap.add_argument("--api-key", default="")
 a = ap.parse_args()
 P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompts.json")))
 h = {"content-type": "application/json"} | ({"authorization": f"Bearer {a.api_key}"} if a.api_key else {})
