@@ -182,6 +182,27 @@ def layer(ck, i, x, cfg, pos, rec):
     return st(f"{L}.resid", gate(h, x, ck.get(f"{L}.post_ffn_residual.scale")))
 
 
+def layer_batch(ck, i, xs, cfg, rec):
+    """layer() for several sequences at once: attention per sequence, the feed-forward half (token-wise) on all
+    tokens together, so each routed expert is dequantized once per layer instead of once per sequence"""
+    L = f"layers.{i}"
+    eps = cfg["rms_norm_eps"]
+    sliding = (i + 1) % cfg.get("global_attention_every_n_layers", 4) != 0
+    mid = []
+    for x in xs:
+        pos = torch.arange(x.shape[0], device="cuda")
+        h = rms(x, ck.get(f"{L}.attention_norm.weight"), eps).to(torch.bfloat16)
+        h = attention(ck, L, h, cfg, pos, sliding)
+        h = rms(h, ck.get(f"{L}.post_attention_norm.weight"), eps)
+        mid.append(gate(h, x, ck.get(f"{L}.post_attention_residual.scale")))
+    x = torch.cat(mid)
+    h = rms(x, ck.get(f"{L}.ffn_norm.weight"), eps).to(torch.bfloat16)
+    h = dense(ck, L, h) if ck.has(f"{L}.feed_forward.up.weight") else moe(ck, L, h, cfg, rec)
+    h = rms(h, ck.get(f"{L}.post_ffn_norm.weight"), eps)
+    out = gate(h, x, ck.get(f"{L}.post_ffn_residual.scale"))
+    return list(out.split([m.shape[0] for m in mid]))
+
+
 def encode(model, prompts):
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(os.path.join(model, "tokenizer.json"))
@@ -203,6 +224,8 @@ def main():
     ap.add_argument("--stats", help="write max |activation| per layer and stage to this JSON")
     ap.add_argument("--all-logits", action="store_true", help="also save FP32 logits at every position (full model: the KL gate)")
     ap.add_argument("--no-hidden", action="store_true", help="do not keep the per-layer hidden states (long texts: logits only)")
+    ap.add_argument("--batch-ffn", action="store_true", help="run the feed-forward half on all sequences' tokens at once "
+                    "(many sequences: each expert dequantized once per layer; per-token math unchanged, GEMM shapes differ)")
     a = ap.parse_args()
     global STATS
     if a.stats:
@@ -220,9 +243,12 @@ def main():
     routes = [[] for _ in seqs]
     for i in range(a.layers):
         t = time.time()
+        if a.batch_ffn:
+            xs = layer_batch(ck, i, xs, cfg, [])
         for j, x in enumerate(xs):
-            pos = torch.arange(x.shape[0], device="cuda")
-            xs[j] = layer(ck, i, x, cfg, pos, routes[j])
+            if not a.batch_ffn:
+                pos = torch.arange(x.shape[0], device="cuda")
+                xs[j] = layer(ck, i, x, cfg, pos, routes[j])
             if not a.no_hidden:
                 hidden[j].append(xs[j].cpu())
         ck.close_layer(i)
@@ -242,7 +268,10 @@ def main():
     if any(meta):
         out["meta"] = meta
     if a.all_logits:
-        out["logits"] = [mm32(rms(x, nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
+        # with meta score_from: only the positions that predict scored tokens (from score_from - 1) are kept
+        lf = [max((m or {}).get("score_from", 0) - 1, 0) for m in meta]
+        out["logits"] = [mm32(rms(x[f:], nw, cfg["rms_norm_eps"]), head).cpu() for x, f in zip(xs, lf)]
+        out["logits_from"] = lf
     torch.save(out, a.out)
     print(f"saved {a.out}")
     if a.stats:

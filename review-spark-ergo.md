@@ -17,7 +17,7 @@ No malicious code, no binaries, no telemetry and no phone-home found. The repo i
 7. **Try running without `--security-opt=seccomp=unconfined` and `--security-opt=label=disable`** (`config/cluster.json:119-120`). Keep them only if startup fails without them. `--device=/dev/infiniband`, `--cap-add=IPC_LOCK` and `memlock=-1` are what RDMA needs.
 8. **Run the sharding container (README.md:115-122) with `--user $(id -u):$(id -g)`.** The image runs as root (`Dockerfile:23`), so without it the shard files are root-owned.
 
-Not a security finding: the stack is built for a switchless ring (direct cables between neighbouring nodes, one /24 subnet per link, `config/nodes.example.json`; `SPARKNET_TRANSPORT=oneshot-ring4`). On our switch, the sparknet and RDMA prefill-ring settings will need changes before it can work.
+Not a security finding: the stack is built for a switchless ring (direct cables between neighboring nodes, one /24 subnet per link, `config/nodes.example.json`; `SPARKNET_TRANSPORT=oneshot-ring4`). On our switch, the sparknet and RDMA prefill-ring settings will need changes before it can work.
 
 ---
 
@@ -107,7 +107,7 @@ Not a security finding: the stack is built for a switchless ring (direct cables 
 | `shell=True` / network input to subprocess | None. All `subprocess.run` calls take argv lists. The remote ssh command strings are built from local config only. | `doctor.py:158`; `cluster.py:61` |
 | Generated code | With `SPARK_ERGO_SM121_ATTN_PREFILL_MODE=reverse` (on in the recommended profile, `config/cluster.json:349`), the plugin rewrites vLLM's own `triton_unified_attention` source with a string replace, writes it to `/tmp/spark_ergo_tua_rev_<sha1>.py` and imports it. If a file with that name already exists, it is imported without checking its contents. Inside the container `/tmp` is private, so the risk is low. Outside a container, on a shared host, another user could plant that file. | `spark_ergo/vllm_plugin/prefill_long_ctx.py:146-164` |
 | Library search paths | Several loaders fall back to `/tmp/lib*.so` when the `csrc/` build is missing (`prefill_fast_ops.py:34-37`, `prefill_fast_ops_v2.py:43-46`, `prefill_comm_v2.py:361-366`, `prefill_comm_v3.py:289`, `prefill_rdma_ring.py:507-512`). Many also take an env override (`SPARK_ERGO_*_LIB`, e.g. `grouped_prefill.py:148,168,198`, `flash_prefill_fp8_sm121.py:54`). The Dockerfile builds every one of these libraries, so the fallback is not reached in the image. Outside a container it is the same planted-file risk as the row above. | as cited |
-| vLLM monkey-patches | `register()` patches vLLM internals (worker memory profiling, NCCL group priority, DSpark cache manager, top-k sampling, attention, communicator). These are performance and behaviour changes, with no I/O added. | `spark_ergo/vllm_plugin/__init__.py:138-181` |
+| vLLM monkey-patches | `register()` patches vLLM internals (worker memory profiling, NCCL group priority, DSpark cache manager, top-k sampling, attention, communicator). These are performance and behavior changes, with no I/O added. | `spark_ergo/vllm_plugin/__init__.py:138-181` |
 
 ## 7. Access to our data
 

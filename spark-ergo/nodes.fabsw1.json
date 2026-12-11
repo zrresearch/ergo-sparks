@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "ssh_user": "user",
+  "management_ifname": "enp1s0f0np0",
+  "topology": "ring4",
+  "_fabsw1_note": "Adapted from config/nodes.example.json (switchless ring) to the fabsw1 switch: every Dell has both CX-7 ports on the switch, port 0 halves on 10.0.100/101.x and port 1 halves on 10.0.106/107.x (same subnet = same L2 on the switch). Ring links alternate ports so each node uses both: links 0-1 and 2-3 on port 0 (100/101), links 1-2 and 3-0 on port 1 (106/107). management_ip = the fabric address of port 0 half 1, so torch.distributed (master port 29500) and gloo stay on the fabric. spark-dell1 runs DOCA userspace: mlx5_0 = rocep1s0f0, mlx5_1 = rocep1s0f1, mlx5_2 = roceP2p1s0f0, mlx5_3 = roceP2p1s0f1.",
+  "nodes": [
+    {"name": "spark-max", "rank": 0, "management_ip": "10.0.9.10", "head": true,
+     "roce_peer_hcas": {"1": ["rocep1s0f0", "roceP2p1s0f0"], "3": ["rocep1s0f1", "roceP2p1s0f1"]},
+     "roce_subnets": {"rocep1s0f0": "10.0.9.0/24", "roceP2p1s0f0": "10.0.9.0/24", "rocep1s0f1": "10.0.9.0/24", "roceP2p1s0f1": "10.0.9.0/24"}},
+    {"name": "spark-dell1", "rank": 1, "management_ip": "10.0.9.11", "head": false,
+     "roce_peer_hcas": {"0": ["mlx5_0", "mlx5_2"], "2": ["mlx5_1", "mlx5_3"]},
+     "roce_subnets": {"mlx5_0": "10.0.9.0/24", "mlx5_2": "10.0.9.0/24", "mlx5_1": "10.0.9.0/24", "mlx5_3": "10.0.9.0/24"}},
+    {"name": "spark-dell3", "rank": 2, "management_ip": "10.0.9.12", "head": false,
+     "roce_peer_hcas": {"3": ["rocep1s0f0", "roceP2p1s0f0"], "1": ["rocep1s0f1", "roceP2p1s0f1"]},
+     "roce_subnets": {"rocep1s0f0": "10.0.9.0/24", "roceP2p1s0f0": "10.0.9.0/24", "rocep1s0f1": "10.0.9.0/24", "roceP2p1s0f1": "10.0.9.0/24"}},
+    {"name": "spark-dell2", "rank": 3, "management_ip": "10.0.9.13", "head": false,
+     "roce_peer_hcas": {"2": ["rocep1s0f0", "roceP2p1s0f0"], "0": ["rocep1s0f1", "roceP2p1s0f1"]},
+     "roce_subnets": {"rocep1s0f0": "10.0.9.0/24", "roceP2p1s0f0": "10.0.9.0/24", "rocep1s0f1": "10.0.9.0/24", "roceP2p1s0f1": "10.0.9.0/24"}}
+  ]
+}

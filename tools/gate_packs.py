@@ -102,8 +102,9 @@ def load_refs(paths):
         r = torch.load(p)
         meta = r.get("meta") or [{"name": f"{os.path.basename(p)}#{i}", "category": "passage", "score_from": 0}
                                  for i in range(len(r["ids"]))]
-        for ids, lg, m in zip(r["ids"], r["logits"], meta):
-            seqs.append({"ids": ids, "logits": lg, **m})
+        lfs = r.get("logits_from") or [0] * len(r["ids"])
+        for ids, lg, m, lf in zip(r["ids"], r["logits"], meta, lfs):
+            seqs.append({"ids": ids, "logits": lg, "logits_from": lf, **m})
         del r
     return seqs
 
@@ -180,10 +181,13 @@ def main():
 
 def score(s, logits, dev, res, b):
     m = logits.reshape(-1, logits.shape[-1]).float()
-    r = s["logits"].to(dev).float()
-    v = min(m.shape[-1], r.shape[-1])
     lo = max(s["score_from"] - 1, 0)  # position p predicts token p + 1: score predictions of scored tokens only
-    m, r = m[lo:-1, :v], r[lo:-1, :v]
+    lf = s["logits_from"]  # the reference keeps logits from this position on
+    assert lf <= lo
+    r = s["logits"][lo - lf:].to(dev).float()
+    v = min(m.shape[-1], r.shape[-1])
+    m = m[lo:-1, :v]
+    r = r[:m.shape[0], :v]
     lm, lr = F.log_softmax(m, -1), F.log_softmax(r, -1)
     kl = (lr.exp() * (lr - lm)).sum(-1)
     tgt = torch.tensor(s["ids"][lo + 1:], device=dev)
