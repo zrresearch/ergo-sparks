@@ -202,13 +202,17 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--stats", help="write max |activation| per layer and stage to this JSON")
     ap.add_argument("--all-logits", action="store_true", help="also save FP32 logits at every position (full model: the KL gate)")
+    ap.add_argument("--no-hidden", action="store_true", help="do not keep the per-layer hidden states (long texts: logits only)")
     a = ap.parse_args()
     global STATS
     if a.stats:
         STATS = {}
     ck = Ckpt(a.model)
     cfg = ck.cfg
-    seqs = encode(a.model, json.load(open(a.prompts)))
+    prompts = json.load(open(a.prompts))
+    # entries: a string, a list of token ids, or {"ids": [...], "name", "category", "score_from"} (kept as "meta")
+    meta = [{k: p[k] for k in ("name", "category", "score_from")} if isinstance(p, dict) else None for p in prompts]
+    seqs = encode(a.model, [p["ids"] if isinstance(p, dict) else p for p in prompts])
     emb = ck.get("tok_embeddings.weight", "cpu")
     xs = [emb[torch.tensor(s)].float().cuda() for s in seqs]
     del emb
@@ -219,7 +223,8 @@ def main():
         for j, x in enumerate(xs):
             pos = torch.arange(x.shape[0], device="cuda")
             xs[j] = layer(ck, i, x, cfg, pos, routes[j])
-            hidden[j].append(xs[j].cpu())
+            if not a.no_hidden:
+                hidden[j].append(xs[j].cpu())
         ck.close_layer(i)
         gc.collect()
         alloc, resv = torch.cuda.memory_allocated() / 2**30, torch.cuda.memory_reserved() / 2**30
@@ -230,8 +235,12 @@ def main():
     nw = ck.get("norm.weight")
     head = ck.get("output.weight")
     last = [mm32(rms(x[-1:], nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
-    out = {"ids": seqs, "hidden": [torch.stack(h) for h in hidden], "routes": routes, "last_logits": last,
+    out = {"ids": seqs, "routes": routes, "last_logits": last,
            "layers": a.layers, "model": os.path.abspath(a.model)}
+    if not a.no_hidden:
+        out["hidden"] = [torch.stack(h) for h in hidden]
+    if any(meta):
+        out["meta"] = meta
     if a.all_logits:
         out["logits"] = [mm32(rms(x, nw, cfg["rms_norm_eps"]), head).cpu() for x in xs]
     torch.save(out, a.out)
