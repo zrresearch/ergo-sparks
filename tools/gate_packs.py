@@ -111,6 +111,9 @@ def load_refs(paths):
 
 @torch.inference_mode()
 def main():
+    # Run-to-run identical numbers: index_add_ (the per-expert accumulation) is atomic on CUDA unless deterministic
+    # algorithms are on; cuBLAS needs a fixed workspace (CUBLAS_WORKSPACE_CONFIG, set by gate-run.sh)
+    torch.use_deterministic_algorithms(True, warn_only=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--layout", required=True, choices=("ours", "ergoq1", "mia"))
