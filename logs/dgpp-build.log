@@ -1,0 +1,92 @@
+[job] job-mxiknn9r-dbf48b started: ergo dgpp build (spark-max, user, no sudo)  (pnpm -s job tail job-mxiknn9r-dbf48b)
+configure 2026-12-11T05:55:14+00:00
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : ON
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : Library not found
+--   Link pcre2test with libeditline ... : Library not found
+--   Link pcre2test with libreadline ... : Library not found
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- clang-format not found; format targets are unavailable
+-- Configuring done (4.8s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/user/ergo-dgpp/dgpp/build-release
+build 2026-12-11T05:55:19+00:00
+[ 63%] Linking CXX static library libdgpp_bus.a
+[ 63%] Built target dgpp_bus
+[ 63%] Linking CXX static library libdgpp_models_glm_dsa_loader.a
+[ 63%] Built target dgpp_models_glm_dsa_loader
+[ 63%] Linking CXX static library libdgpp_models_inkling2_loader.a
+[ 63%] Built target dgpp_models_inkling2_loader
+[ 63%] Linking CXX static library libdgpp_serve.a
+[ 63%] Built target dgpp_serve
+[ 65%] Linking CXX static library libdgpp_kernels.a
+[ 65%] Built target dgpp_kernels
+[ 73%] Linking CXX static library libdgpp_models_kv_pool.a
+[ 73%] Built target dgpp_models_kv_pool
+[ 73%] Linking CXX static library libdgpp_models_dory_layers.a
+[ 73%] Built target dgpp_models_dory_layers
+[ 73%] Linking CXX static library libdgpp_models_moe.a
+[ 73%] Built target dgpp_models_moe
+[ 73%] Linking CXX static library libdgpp_models_kda.a
+[ 73%] Built target dgpp_models_kda
+[ 73%] Linking CXX static library libdgpp_models_dflash2.a
+[ 73%] Built target dgpp_models_dflash2
+[ 78%] Linking CXX static library libdgpp_models_dsa.a
+[ 78%] Built target dgpp_models_dsa
+[ 80%] Linking CXX static library libdgpp_models_dsv4_attn.a
+[ 80%] Built target dgpp_models_dsv4_attn
+[ 82%] Linking CXX static library libdgpp_models_csa2.a
+[ 82%] Built target dgpp_models_csa2
+[ 85%] Linking CXX static library libdgpp_models_minimax.a
+[ 85%] Linking CXX static library libdgpp_models_ergo.a
+[ 87%] Linking CXX static library libdgpp_models_flint_layers.a
+[ 87%] Built target dgpp_models_minimax
+[ 87%] Built target dgpp_models_ergo
+[ 87%] Built target dgpp_models_flint_layers
+[ 87%] Linking CXX static library libdgpp_models_mimo_layers.a
+[ 90%] Built target dgpp_models_mimo_layers
+[ 90%] Linking CXX static library libdgpp_models_glm4_layers.a
+[ 90%] Built target dgpp_models_glm4_layers
+[ 95%] Linking CXX static library libdgpp_models_dsv4_layers.a
+[ 95%] Built target dgpp_models_dsv4_layers
+[ 97%] Linking CXX static library libdgpp_models_glm_dsa_layers.a
+[ 97%] Built target dgpp_models_glm_dsa_layers
+[ 97%] Linking CXX static library libdgpp_models_inkling2_layers.a
+[ 97%] Built target dgpp_models_inkling2_layers
+[ 97%] Linking CXX static library libdgpp_models_minimax_loader.a
+[ 97%] Built target dgpp_models_minimax_loader
+[ 97%] Linking CXX static library libdgpp_models_qwen_loader.a
+[ 97%] Built target dgpp_models_qwen_loader
+[100%] Linking CXX static library libdgpp_models_ergo_loader.a
+[100%] Built target dgpp_models_ergo_loader
+[100%] Linking CXX static library libdgpp_models_dsv41_layers.a
+[100%] Built target dgpp_models_dsv41_layers
+[100%] Linking CXX static library libdgpp_models_glm_loader.a
+[100%] Built target dgpp_models_glm_loader
+[100%] Linking CXX static library libdgpp_models_minimax_layers.a
+[100%] Built target dgpp_models_minimax_layers
+[100%] Linking CXX static library libdgpp_models_ergo_layers.a
+[100%] Built target dgpp_models_ergo_layers
+[100%] Linking CXX static library libdgpp_models_qwen_layers.a
+[100%] Built target dgpp_models_qwen_layers
+[100%] Linking CXX executable dgpp-serve
+[100%] Built target dgpp_serve_app
+-rwxrwxr-x 1 user user 136875176 Dec 11 06:01 build-release/dgpp-serve
+-rwxrwxr-x 1 user user 136875176 Dec 11 06:01 build-release/dgpp-serve
+BUILD DONE 2026-12-11T06:01:57+00:00
+[job] job-mxiknn9r-dbf48b done (exit 0) after 6m 44s

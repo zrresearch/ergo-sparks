@@ -1,0 +1,30 @@
+{
+ "form": "prose",
+ "haystack": "wikitext2-test.txt",
+ "code": "cb511f5706",
+ "sentence": "The secret passphrase for the archive is cb511f5706.",
+ "target_size": 64000,
+ "depth": 0.5,
+ "paragraph": 275,
+ "paragraphs": 638,
+ "token_rate": 0.22440411700975083,
+ "overhead": 57.76706392199344,
+ "thinking": "off",
+ "max_tokens": 256,
+ "ttft_s": 95.4185082912445,
+ "found": true,
+ "found_in_reasoning": false,
+ "usage": {
+  "prompt_tokens": 65133,
+  "completion_tokens": 10,
+  "total_tokens": 65143,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "content": "cb511f5706",
+ "reasoning": ""
+}

@@ -1,0 +1,246 @@
+[job] job-mxinq5si-3e6d99 started: ergo gate: HBP 3.08 x passages, det pair v2 (spark-dell1)  (pnpm -s job tail job-mxinq5si-3e6d99)
+2026-12-11 00:21:10 gate ergoq1 /home/user/.cache/huggingface/hub/models--HawkBearPig--Ergo-EXL3-3.08bpw/snapshots/b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e -> runs/gate-hbp308-passages-det2-r0.pt on spark-dell1
+overlay /ergo/overlay-b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.02431 top-1 0.8906
+passage/ref-heldout.pt#1: n 512 KL 0.02440 top-1 0.9199
+passage/ref-heldout.pt#2: n 512 KL 0.01702 top-1 0.9043
+passage/ref-heldout.pt#3: n 512 KL 0.02553 top-1 0.9238
+passage/ref-heldout.pt#4: n 512 KL 0.02497 top-1 0.9258
+passage/ref-heldout.pt#5: n 512 KL 0.01811 top-1 0.9707
+passage/ref-heldout.pt#6: n 512 KL 0.01695 top-1 0.9414
+passage/ref-heldout.pt#7: n 512 KL 0.01541 top-1 0.9375
+       passage: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+           ALL: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+GATE-RUN DONE 2026-12-11 00:24:54 rc 0
+2026-12-11 00:24:55 gate ergoq1 /home/user/.cache/huggingface/hub/models--HawkBearPig--Ergo-EXL3-3.08bpw/snapshots/b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e -> runs/gate-hbp308-passages-det2-r1.pt on spark-dell1
+overlay /ergo/overlay-b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.02431 top-1 0.8906
+passage/ref-heldout.pt#1: n 512 KL 0.02440 top-1 0.9199
+passage/ref-heldout.pt#2: n 512 KL 0.01702 top-1 0.9043
+passage/ref-heldout.pt#3: n 512 KL 0.02553 top-1 0.9238
+passage/ref-heldout.pt#4: n 512 KL 0.02497 top-1 0.9258
+passage/ref-heldout.pt#5: n 512 KL 0.01811 top-1 0.9707
+passage/ref-heldout.pt#6: n 512 KL 0.01695 top-1 0.9414
+passage/ref-heldout.pt#7: n 512 KL 0.01541 top-1 0.9375
+       passage: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+           ALL: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+GATE-RUN DONE 2026-12-11 00:28:32 rc 0
+2026-12-11 00:28:33 gate ergoq1 /home/user/.cache/huggingface/hub/models--HawkBearPig--Ergo-EXL3-3.08bpw/snapshots/b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e -> runs/gate-hbp308-passages-det2-r2.pt on spark-dell1
+overlay /ergo/overlay-b17ff20d8ebc2f3f33dbbe61ac1c51f726e3d62e: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.02431 top-1 0.8906
+passage/ref-heldout.pt#1: n 512 KL 0.02440 top-1 0.9199
+passage/ref-heldout.pt#2: n 512 KL 0.01702 top-1 0.9043
+passage/ref-heldout.pt#3: n 512 KL 0.02553 top-1 0.9238
+passage/ref-heldout.pt#4: n 512 KL 0.02497 top-1 0.9258
+passage/ref-heldout.pt#5: n 512 KL 0.01811 top-1 0.9707
+passage/ref-heldout.pt#6: n 512 KL 0.01695 top-1 0.9414
+passage/ref-heldout.pt#7: n 512 KL 0.01541 top-1 0.9375
+       passage: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+           ALL: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 0.9268 ppl ref 6.2871 pack 6.2684
+GATE-RUN DONE 2026-12-11 00:32:10 rc 0
+kl: identical (4096 positions)
+top1: identical (4096 positions)
+nll_ref: identical (4096 positions)
+nll_model: identical (4096 positions)
+seq: identical (4096 positions)
+DETERMINISTIC: identical
+GATE-PAIR DONE 2026-12-11 00:32:13
+[job] job-mxinq5si-3e6d99 done (exit 0) after 11m 3s

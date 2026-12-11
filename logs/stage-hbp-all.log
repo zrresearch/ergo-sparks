@@ -1,0 +1,21 @@
+[job] job-mxin9bgc-21c621 started: ergo: stage HBP 3.08 + drafter on 4 Dells (sha256 checked), retry  (pnpm -s job tail job-mxin9bgc-21c621)
+00:08:04 spark-dell1: copy 2.4G
+sent 246 bytes  received 12 bytes  172.00 bytes/sec
+00:08:06 STAGE OK spark-dell1 (2 files checked)
+00:08:06 spark-dell1: copy 405G
+sent 3,500 bytes  received 13 bytes  7,026.00 bytes/sec
+00:12:47 STAGE OK spark-dell1 (73 files checked)
+user@10.0.9.12: Permission denied (publickey,password).
+00:12:48 FANOUT FAILED 10.0.9.12: copy failed
+user@10.0.9.13: Permission denied (publickey,password).
+00:12:48 FANOUT FAILED 10.0.9.13: copy failed
+00:12:55 FANOUT OK 10.0.9.10 (all SHA256SUMS entries match)
+FANOUT DONE 00:12:55
+user@10.0.9.12: Permission denied (publickey,password).
+00:12:56 FANOUT FAILED 10.0.9.12: copy failed
+user@10.0.9.13: Permission denied (publickey,password).
+00:12:56 FANOUT FAILED 10.0.9.13: copy failed
+00:45:39 FANOUT OK 10.0.9.10 (all SHA256SUMS entries match)
+FANOUT DONE 00:45:39
+STAGE-ALL DONE 00:45:39
+[job] job-mxin9bgc-21c621 done (exit 0) after 37m 35s

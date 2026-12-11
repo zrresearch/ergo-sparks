@@ -1,0 +1,7 @@
+2026-12-11 06:05:43.659 INFO  dgpp-serve 0.4.0+gb3a0f9979b90 (git b3a0f9979b90)
+2026-12-11 06:05:43.659 INFO  host waits: park on the awaited word (WFET)
+2026-12-11 06:05:43.660 INFO  serve: HTTP stream flush pass
+2026-12-11 06:05:43.660 INFO  serve: SSE ping interval 30 s (-1 disables)
+2026-12-11 06:05:43.662 INFO  config: model=/home/user/ergo/out/ergo-2.5bpw world=1 fabric=29970 journal=29971 conc=8 kv=8192 kvdt=bf16 act=bf16 pfattn=bf16 dcattn=bf16 ngt=resident dw=checkpoint mtpef=fp8 bfw=checkpoint fp8head=gemv dh=exact dhb=32 mtph=checkpoint attw=checkpoint itopk=0 ctb=0 cbs=0 pf=bounded pfd=auto pfo=1 pfw=flash dcw=flash ctr=write pdl=1 dlp=0 dkv=per_loop emsh=replicated maxtok=256 queue=64 eos=1 graph=0 compact=1 mtp=0 mtpd=1 mss=0 msrow=8 msbase=28 mslam=0 msmin=1 msopt=0 msml=0 msad=1 msss=0.93 msdr=0 mdr=auto mdt=1 mvf=token dbr=0 batchmin=2 cand=128 pcgib=1.5 adm=full win=256 pfbudget=-1 pfidle=0 gapms=1000 ttftms=3000 pfhr=15 pfgrow=2 pfrec=25 pfstart=256 pfifloor=1024 pfearly=-1 pmin=1024 phead=1 ppin=50 ppart=1 pace=-1 inflight=-1 reasoning_in_content=0 rs=off dflash=off dfw=checkpoint lk=0 lkn=6 lks=8 lka=2 lkt=0 nvme=off (digest 1eb1b8cee1e95574)
+2026-12-11 06:05:43.807 ERROR serve: Ergo config.quantization_config.layout: only the ergoq-1 tensor layout is implemented, got ''
+rc=0

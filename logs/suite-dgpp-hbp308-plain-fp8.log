@@ -1,0 +1,41 @@
+=== 2026-12-11 04:54:35 dgpp-hbp308-plain-fp8 serving
+=== 2026-12-11 04:54:35 dgpp-hbp308-plain-fp8 exact
+prompt 0: serial 97fe07970c1d  nodraft -             conc 97fe07970c1d
+prompt 1: serial c60704571b18  nodraft -             conc c60704571b18
+prompt 2: serial 137928679ad5  nodraft -             conc 137928679ad5
+prompt 3: serial ed99a7ec15c2  nodraft -             conc ed99a7ec15c2
+prompt 4: serial cf8776f95c94  nodraft -             conc cf8776f95c94
+PASS (concurrency); drafting check UNCHECKED: no --no-draft-field
+rc=3
+=== 2026-12-11 04:55:32 dgpp-hbp308-plain-fp8 needle nominal 30000, suite form
+needle size 160076 depth 0.5: ttft 241.3 s, found False (max_tokens 64, reasoning_effort server default, 64 tokens out)
+rc=1
+=== 2026-12-11 04:59:37 dgpp-hbp308-plain-fp8 needle nominal 30000, low/1024
+needle size 160076 depth 0.5: ttft 0.5 s, found False (max_tokens 1024, reasoning_effort low, 1024 tokens out)
+rc=1
+=== 2026-12-11 05:00:29 dgpp-hbp308-plain-fp8 needle nominal 80000, suite form
+needle size 64076 depth 0.5: ttft 87.0 s, found False (max_tokens 64, reasoning_effort server default, 64 tokens out)
+rc=1
+=== 2026-12-11 05:01:59 dgpp-hbp308-plain-fp8 needle nominal 80000, low/1024
+needle size 64076 depth 0.5: ttft 0.3 s, found False (max_tokens 1024, reasoning_effort low, 1024 tokens out)
+rc=1
+=== 2026-12-11 05:02:47 dgpp-hbp308-plain-fp8 needle nominal 100000, suite form
+needle size 80076 depth 0.5: ttft 111.9 s, found False (max_tokens 64, reasoning_effort server default, 64 tokens out)
+rc=1
+=== 2026-12-11 05:04:42 dgpp-hbp308-plain-fp8 needle nominal 100000, low/1024
+needle size 80076 depth 0.5: ttft 0.3 s, found False (max_tokens 1024, reasoning_effort low, 1024 tokens out)
+rc=1
+=== 2026-12-11 05:05:30 dgpp-hbp308-plain-fp8 needle nominal 125000, suite form
+needle size 100076 depth 0.5: ttft 141.5 s, found False (max_tokens 64, reasoning_effort server default, 64 tokens out)
+rc=1
+=== 2026-12-11 05:07:55 dgpp-hbp308-plain-fp8 needle nominal 125000, low/1024
+needle size 100076 depth 0.5: ttft 0.3 s, found False (max_tokens 1024, reasoning_effort low, 1024 tokens out)
+rc=1
+=== 2026-12-11 05:08:45 dgpp-hbp308-plain-fp8 needle nominal 170000, suite form
+needle size 136077 depth 0.5: ttft 201.7 s, found False (max_tokens 64, reasoning_effort server default, 64 tokens out)
+rc=1
+=== 2026-12-11 05:12:09 dgpp-hbp308-plain-fp8 needle nominal 170000, low/1024
+needle size 136077 depth 0.5: ttft 0.5 s, found False (max_tokens 1024, reasoning_effort low, 1024 tokens out)
+rc=1
+NEEDLE-SWEEP DONE 2026-12-11 05:13:00 dgpp-hbp308-plain-fp8
+PLAIN-TESTS DONE 2026-12-11 05:13:00 dgpp-hbp308-plain-fp8

@@ -1,0 +1,161 @@
+[job] job-mximefk7-9e0f78 started: ergo gate: ours x passages, deterministic pair (spark-dell2)  (pnpm -s job tail job-mximefk7-9e0f78)
+2026-12-10 23:44:03 gate ours /home/user/ergo/out/ergo-2.5bpw -> runs/gate-ours-passages-det-r1.pt on spark-dell2
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.05596 top-1 0.8672
+passage/ref-heldout.pt#1: n 512 KL 0.06760 top-1 0.8633
+passage/ref-heldout.pt#2: n 512 KL 0.07036 top-1 0.8535
+passage/ref-heldout.pt#3: n 512 KL 0.06952 top-1 0.8828
+passage/ref-heldout.pt#4: n 512 KL 0.06994 top-1 0.8457
+passage/ref-heldout.pt#5: n 512 KL 0.04318 top-1 0.9473
+passage/ref-heldout.pt#6: n 512 KL 0.04859 top-1 0.8965
+passage/ref-heldout.pt#7: n 512 KL 0.04393 top-1 0.8906
+       passage: n   4096 KL mean 0.05864 median 0.02907 p99 0.3796 top-1 0.8809 ppl ref 6.2871 pack 6.4202
+           ALL: n   4096 KL mean 0.05864 median 0.02907 p99 0.3796 top-1 0.8809 ppl ref 6.2871 pack 6.4202
+GATE-RUN DONE 2026-12-10 23:47:22 rc 0
+2026-12-10 23:47:22 gate ours /home/user/ergo/out/ergo-2.5bpw -> runs/gate-ours-passages-det-r2.pt on spark-dell2
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.05596 top-1 0.8672
+passage/ref-heldout.pt#1: n 512 KL 0.06760 top-1 0.8633
+passage/ref-heldout.pt#2: n 512 KL 0.07036 top-1 0.8535
+passage/ref-heldout.pt#3: n 512 KL 0.06952 top-1 0.8828
+passage/ref-heldout.pt#4: n 512 KL 0.06994 top-1 0.8457
+passage/ref-heldout.pt#5: n 512 KL 0.04318 top-1 0.9473
+passage/ref-heldout.pt#6: n 512 KL 0.04859 top-1 0.8965
+passage/ref-heldout.pt#7: n 512 KL 0.04393 top-1 0.8906
+       passage: n   4096 KL mean 0.05864 median 0.02907 p99 0.3796 top-1 0.8809 ppl ref 6.2871 pack 6.4202
+           ALL: n   4096 KL mean 0.05864 median 0.02907 p99 0.3796 top-1 0.8809 ppl ref 6.2871 pack 6.4202
+GATE-RUN DONE 2026-12-10 23:50:31 rc 0
+kl: identical (4096 positions)
+top1: identical (4096 positions)
+nll_ref: identical (4096 positions)
+nll_model: identical (4096 positions)
+seq: identical (4096 positions)
+DETERMINISTIC: identical
+GATE-PAIR DONE 2026-12-10 23:50:34
+[job] job-mximefk7-9e0f78 done (exit 0) after 6m 31s

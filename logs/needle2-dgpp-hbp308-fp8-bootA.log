@@ -1,0 +1,19 @@
+=== 2026-12-11 05:16:51 dgpp-hbp308-plain-fp8 needle2 24000 tokens depth 0.5, thinking off
+needle size 25311 (target 24000) depth 0.5 (paragraph 129 of 220): ttft 35.6 s, found True (thinking off, max_tokens 256, 11 tokens out; in reasoning False; reply '3e3a99f80d')
+rc=0
+=== 2026-12-11 05:17:28 dgpp-hbp308-plain-fp8 needle2 64000 tokens depth 0.5, thinking off
+needle size 65133 (target 64000) depth 0.5 (paragraph 275 of 638): ttft 95.4 s, found True (thinking off, max_tokens 256, 10 tokens out; in reasoning False; reply 'cb511f5706')
+rc=0
+=== 2026-12-11 05:19:04 dgpp-hbp308-plain-fp8 needle2 100000 tokens depth 0.5, thinking off
+needle size 101651 (target 100000) depth 0.5 (paragraph 484 of 996): ttft 154.6 s, found True (thinking off, max_tokens 256, 10 tokens out; in reasoning False; reply '79ba3235f7')
+rc=0
+=== 2026-12-11 05:21:39 dgpp-hbp308-plain-fp8 needle2 136000 tokens depth 0.5, thinking off
+needle size 138047 (target 136000) depth 0.5 (paragraph 679 of 1450): ttft 217.2 s, found True (thinking off, max_tokens 256, 9 tokens out; in reasoning False; reply '8bbd1fd4f1')
+rc=0
+=== 2026-12-11 05:25:17 dgpp-hbp308-plain-fp8 needle2 136000 tokens depth 0.1, thinking off
+needle size 138048 (target 136000) depth 0.1 (paragraph 142 of 1450): ttft 217.3 s, found True (thinking off, max_tokens 256, 10 tokens out; in reasoning False; reply '98b4e345fd')
+rc=0
+=== 2026-12-11 05:28:55 dgpp-hbp308-plain-fp8 needle2 136000 tokens depth 0.9, thinking off
+needle size 138048 (target 136000) depth 0.9 (paragraph 1203 of 1450): ttft 218.6 s, found True (thinking off, max_tokens 256, 10 tokens out; in reasoning False; reply '47101860fd')
+rc=0
+NEEDLE-SWEEP DONE 2026-12-11 05:32:35 dgpp-hbp308-plain-fp8

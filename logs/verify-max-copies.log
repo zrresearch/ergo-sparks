@@ -1,0 +1,15 @@
+[job] job-mxil0l09-2ec6d3 started: ergo: sha256 spark-max model copies vs library (read-only)  (pnpm -s job tail job-mxil0l09-2ec6d3)
+23:05:17 inkling2small: hashing
+23:17:53 inkling2small: FULL MATCH (max 35 files, tank 36 files)
+23:17:53 bolt-v1: hashing
+23:19:28 bolt-v1: FULL MATCH (max 97 files, tank 99 files)
+23:19:28 bolt-v2: hashing
+23:20:51 bolt-v2: FULL MATCH (max 97 files, tank 99 files)
+23:20:51 ripple-ajensenwaud: hashing
+23:22:15 ripple-ajensenwaud: FULL MATCH (max 17 files, tank 17 files)
+23:22:15 apex-exl3-4bpw: hashing
+23:27:29 apex-exl3-4bpw: FULL MATCH (max 34 files, tank 35 files)
+23:27:29 qwen38-27b: hashing
+23:30:49 qwen38-27b: FULL MATCH (max 32 files, tank 32 files)
+VERIFY DONE 23:30:49
+[job] job-mxil0l09-2ec6d3 done (exit 0) after 25m 32s

@@ -5,7 +5,9 @@
                       [--prefill 2048,8192,32768]
   api_gates.py exact  --url URL [--model M] [--tokens 160] [--no-draft-field draft]
   api_gates.py reuse  --url URL [--model M] [--size 30000] [--turns 4] [--min-reuse 0.9]
-  api_gates.py needle --url URL [--model M] [--size 200000] [--depth 0.6]
+  api_gates.py needle --url URL [--model M] [--size 24000] [--depth 0.6] [--thinking off|low] [--needle-tokens N]
+                      [--haystack FILE] [--save reply.json]
+                      [--legacy-needle [--size 200000] [--reasoning-effort low]]   (the pre-2026-12-11 form)
   api_gates.py longdecode --url URL [--model M] [--size 32768] [--tokens 256] [--reps 3]
   (ergo-sparks copy of the playbook template: + longdecode, + --api-key for servers that require one)
 
@@ -14,7 +16,8 @@ count and temperature, distinct prompts per stream; cold prefill tok/s and TTFT 
 comes from the prompt cache; greedy token sha of each workload (coherence). Prints one block for BENCHMARK-LOG.md.
 exact: the same greedy requests serial, with drafting off (if the server takes a per-request field) and concurrent;
 replies must be identical. reuse: follow-up turns must resume >= min-reuse of the prompt from the cache.
-needle: a passphrase hidden at --depth in --size tokens of filler must be found.
+needle: a passphrase sentence at --depth in --size prompt tokens of natural prose (WikiText-2 test, built by
+needle_haystack.py; size measured on the server) must appear in the reply's content, reasoning off.
 Exit codes: 0 pass, 1 fail, 2 could not run, 3 ran but unverifiable (never reported as a pass).
 """
 import argparse, hashlib, json, random, statistics, sys, threading, time, urllib.request
@@ -37,8 +40,9 @@ def post(url, body, stream=False, timeout=7200):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
-def chat(a, content, max_tokens, temperature=0.0, seed=7, extra=None):
-    """streamed chat; returns text, completion tokens, ttft s, decode tok/s (first to last token)"""
+def chat(a, content, max_tokens, temperature=0.0, seed=7, extra=None, parts=None):
+    """streamed chat; returns text, completion tokens, ttft s, decode tok/s (first to last token).
+    parts: optional dict, filled with the reply's "content" and "reasoning" separately"""
     body = {"model": a.model, "messages": [{"role": "user", "content": content}], "max_tokens": max_tokens,
             "temperature": temperature, "seed": seed, "stream": True, "stream_options": {"include_usage": True}}
     body.update(extra or {})
@@ -54,6 +58,9 @@ def chat(a, content, max_tokens, temperature=0.0, seed=7, extra=None):
             for ch in ev.get("choices") or []:
                 d = ch.get("delta") or {}
                 piece = (d.get("content") or "") + (d.get("reasoning_content") or d.get("reasoning") or "")
+                if parts is not None:
+                    parts["content"] = parts.get("content", "") + (d.get("content") or "")
+                    parts["reasoning"] = parts.get("reasoning", "") + (d.get("reasoning_content") or d.get("reasoning") or "")
                 if piece:
                     now = time.time(); first = first or now; last = now; text.append(piece)
     n = usage.get("completion_tokens") or len(text)
@@ -165,13 +172,83 @@ def reuse(a):
     print("PASS" if ok else "FAIL"); return 0 if ok else 1
 
 
-def needle(a):
+HAYSTACK = "~/research/ergo-sparks/reference/needle/wikitext2-test.txt"  # tools/needle_haystack.py builds it
+NEEDLE_Q = "What is the secret passphrase for the archive, as stated in the text above? Reply with the passphrase only."
+
+
+def needle_legacy(a):
+    """the pre-2026-12-11 needle, kept so earlier results reproduce: random-word filler of int(0.8 * size) words
+    (size 30000, the old shared default, meant 200000), 'Remember: the passphrase is ...' at a character depth, server
+    reasoning unless --reasoning-effort, graded on content + reasoning. Its filler reads as a puzzle to Ergo."""
+    if a.size is None or a.size == 30000:
+        a.size = 200000
     phrase = f"the passphrase is {random.Random(7).getrandbits(40):010x}"
     body = filler(a.size, 7); cut = int(len(body) * a.depth)
     text = body[:cut] + f" Remember: {phrase}. " + body[cut:]
-    reply, _, ttft, _, usage = chat(a, text + "\n\nWhat is the passphrase? Answer with it only.", 64)
+    extra = {"reasoning_effort": a.reasoning_effort} if a.reasoning_effort else None
+    reply, n, ttft, _, usage = chat(a, text + "\n\nWhat is the passphrase? Answer with it only.", a.needle_tokens or 64,
+                                    extra=extra)
     found = phrase.split()[-1] in reply
-    print(f"needle size {usage.get('prompt_tokens')} depth {a.depth}: ttft {ttft:.1f} s, found {found}")
+    print(f"needle (legacy) size {usage.get('prompt_tokens')} depth {a.depth}: ttft {ttft:.1f} s, found {found} "
+          f"(max_tokens {a.needle_tokens or 64}, reasoning_effort {a.reasoning_effort or 'server default'}, {n} tokens out)")
+    if a.save:
+        with open(a.save, "w") as f:
+            json.dump({"form": "legacy", "phrase": phrase, "size": a.size, "depth": a.depth, "usage": usage,
+                       "reply": reply}, f, indent=1)
+    return 0 if found else 1
+
+
+def token_rate(a, paras):
+    """prompt tokens per haystack character and the fixed overhead (template + question), measured on the server
+    from two prompts cut from the END of the haystack (never part of a needle prompt up to ~150K tokens)"""
+    tail = "\n\n".join(paras[-60:]); small = tail[-8000:]
+    def pt(t):
+        return chat(a, t + "\n\n" + NEEDLE_Q, 1, extra={"chat_template_kwargs": {"enable_thinking": False}})[4]["prompt_tokens"]
+    big_t, small_t = pt(tail), pt(small)
+    rate = (big_t - small_t) / (len(tail) - len(small))
+    return rate, small_t - rate * len(small)
+
+
+def needle(a):
+    """natural-prose needle: WikiText-2 test paragraphs up to --size prompt tokens (measured, not estimated), one
+    needle sentence inserted between paragraphs at --depth, a direct question, reasoning off (Ergo's template switch
+    enable_thinking=false) or --thinking low (reasoning_effort low); found = the passphrase in the reply's content."""
+    if a.legacy_needle:
+        return needle_legacy(a)
+    size = a.size or 24000
+    code = f"{random.Random(f'needle-{size}-{a.depth}').getrandbits(40):010x}"
+    sentence = f"The secret passphrase for the archive is {code}."
+    paras = open(a.haystack, encoding="utf-8").read().split("\n\n")
+    rate, overhead = token_rate(a, paras)
+    budget = (size - overhead - len(sentence) * rate) / rate  # haystack characters for the target prompt size
+    if sum(len(p) + 2 for p in paras[:-60]) < budget:
+        print(f"haystack too short for {size} tokens", file=sys.stderr); return 2
+    body, n = [], 0
+    for p in paras:
+        if n + len(p) + 2 > budget:
+            break
+        body.append(p); n += len(p) + 2
+    k = min(range(len(body) + 1), key=lambda i: abs(sum(len(p) + 2 for p in body[:i]) - a.depth * n))
+    doc = "\n\n".join(body[:k] + [sentence] + body[k:])
+    if a.thinking == "off":
+        extra, max_tokens = {"chat_template_kwargs": {"enable_thinking": False}}, a.needle_tokens or 256
+    else:
+        extra, max_tokens = {"reasoning_effort": a.thinking}, a.needle_tokens or 2048
+    parts = {}
+    _, ntok, ttft, _, usage = chat(a, doc + "\n\n" + NEEDLE_Q, max_tokens, extra=extra, parts=parts)
+    content, reasoning = parts.get("content", ""), parts.get("reasoning", "")
+    found = code in content
+    pt = usage.get("prompt_tokens")
+    print(f"needle size {pt} (target {size}) depth {a.depth} (paragraph {k} of {len(body)}): ttft {ttft:.1f} s, "
+          f"found {found} (thinking {a.thinking}, max_tokens {max_tokens}, {ntok} tokens out; "
+          f"in reasoning {code in reasoning}; reply {content.strip()[:80]!r})")
+    if a.save:
+        with open(a.save, "w") as f:
+            json.dump({"form": "prose", "haystack": a.haystack.rsplit("/", 1)[-1], "code": code, "sentence": sentence,
+                       "target_size": size, "depth": a.depth, "paragraph": k, "paragraphs": len(body),
+                       "token_rate": rate, "overhead": overhead, "thinking": a.thinking, "max_tokens": max_tokens,
+                       "ttft_s": ttft, "found": found, "found_in_reasoning": code in reasoning, "usage": usage,
+                       "content": content, "reasoning": reasoning}, f, indent=1)
     return 0 if found else 1
 
 
@@ -197,8 +274,17 @@ def main():
     ap.add_argument("--streams", default="1,2,4"); ap.add_argument("--temps", default="0,0.7")
     ap.add_argument("--tokens", type=int, default=256); ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--prefill", default="2048,8192,32768"); ap.add_argument("--no-draft-field", default="")
-    ap.add_argument("--size", type=int, default=30000); ap.add_argument("--turns", type=int, default=4)
+    ap.add_argument("--size", type=int, help="reuse/longdecode: filler tokens (default 30000 / 32768); needle: target "
+                    "prompt tokens (default 24000; --legacy-needle: nominal filler size, default 200000)")
+    ap.add_argument("--turns", type=int, default=4)
     ap.add_argument("--min-reuse", type=float, default=0.9); ap.add_argument("--depth", type=float, default=0.6)
+    ap.add_argument("--needle-tokens", type=int, help="needle max_tokens (default 256 thinking off, 2048 low, 64 legacy)")
+    ap.add_argument("--reasoning-effort", default="", help="--legacy-needle only")
+    ap.add_argument("--thinking", default="off", choices=["off", "minimal", "low", "medium"],
+                    help="needle: off = enable_thinking false; else reasoning_effort")
+    ap.add_argument("--haystack", default=HAYSTACK); ap.add_argument("--legacy-needle", action="store_true",
+                    help="the old random-word needle and size mapping (reproduces results before 2026-12-11)")
+    ap.add_argument("--save", help="needle: write the phrase, usage and full reply to this JSON file")
     a = ap.parse_args()
     a.url = a.url.rstrip("/").removesuffix("/v1")
     global API_KEY
@@ -207,8 +293,8 @@ def main():
         a.model = model_id(a)
         if a.cmd == "exact" and a.tokens == 256:
             a.tokens = 160
-        if a.cmd == "needle" and a.size == 30000:
-            a.size = 200000
+        if a.size is None and a.cmd in ("reuse", "longdecode"):
+            a.size = 30000  # the old shared default (longdecode's usage line says 32768; runs so far passed --size)
         sys.exit({"bench": bench, "exact": exact, "reuse": reuse, "needle": needle, "longdecode": longdecode}[a.cmd](a))
     except (OSError, ValueError, KeyError) as e:
         print(f"could not run: {e}", file=sys.stderr); sys.exit(2)

@@ -1,0 +1,6 @@
+[job] job-mxipcooh-44f785 started: ergo: stage Mia 2.50 to spark-dell1 for the gate (df guard 15 GB)  (pnpm -s job tail job-mxipcooh-44f785)
+01:06:40 spark-dell1: copy 363G
+sent 390,181,652,809 bytes  received 1,627 bytes  526,916,481.35 bytes/sec
+01:23:22 STAGE OK spark-dell1 (78 files checked)
+STAGE-MIA DONE 01:23:25
+[job] job-mxipcooh-44f785 done (exit 0) after 16m 44s

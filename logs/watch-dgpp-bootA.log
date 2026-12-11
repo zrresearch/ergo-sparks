@@ -1,0 +1,8 @@
+04:42 health HTTP 000
+spark-max: 2026-12-11 11:42:42.906 INFO  rank 0: memory plan total 105.88 GiB (104.61 GiB device + 1.27 GiB pinned) + 1.43 GiB of driver page records against 115.21 GiB available, which leaves 7.89 GiB (reserve asked: 2.00 GiB; device free 114.41 GiB of 121.63 GiB, host 
+spark-dell1: 2026-12-11 11:42:42.880 INFO  rank 1: memory plan total 105.88 GiB (104.61 GiB device + 1.27 GiB pinned) + 1.43 GiB of driver page records against 114.44 GiB available, which leaves 7.12 GiB (reserve asked: 2.00 GiB; device free 29.82 GiB of 121.63 GiB, host a
+spark-dell3: 2026-12-11 11:42:42.890 INFO  rank 2: memory plan total 105.88 GiB (104.61 GiB device + 1.27 GiB pinned) + 1.43 GiB of driver page records against 113.85 GiB available, which leaves 6.54 GiB (reserve asked: 2.00 GiB; device free 27.00 GiB of 121.63 GiB, host a
+spark-dell2: 2026-12-11 11:42:42.903 INFO  rank 3: memory plan total 105.88 GiB (104.61 GiB device + 1.27 GiB pinned) + 1.43 GiB of driver page records against 115.19 GiB available, which leaves 7.88 GiB (reserve asked: 2.00 GiB; device free 26.33 GiB of 121.63 GiB, host a
+05:17 health HTTP 200
+05:32 health HTTP 000
+05:33 watchdog stopped (dgpp stopped 05:32:45)

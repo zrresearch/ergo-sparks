@@ -1,0 +1,30 @@
+cca2d429010a1a9ead745f95558071f4  /home/user/ergo/tune/coop_autotune_v1.bin
+/ergo/runs/gate-ours-both-r1.pt
+      held-out: n   4096 KL mean 0.05864 median 0.02907 p99 0.3796 top-1 88.09% ppl ref 6.2871 pack 6.4202
+ model-written: n  13201 KL mean 0.26888 median 0.00930 p99 3.2216 top-1 85.14% ppl ref 1.5781 pack 1.8844
+          chat: n   2804 KL mean 0.33415 median 0.04890 p99 3.4063 top-1 82.77% ppl ref 1.7369 pack 2.1599
+          code: n   3072 KL mean 0.25520 median 0.00604 p99 3.1839 top-1 85.19% ppl ref 1.5676 pack 1.8664
+     code_edit: n   1536 KL mean 0.26003 median 0.02237 p99 2.9473 top-1 84.96% ppl ref 1.6671 pack 1.9534
+          math: n   2496 KL mean 0.18529 median 0.00007 p99 2.9677 top-1 90.62% ppl ref 1.3106 pack 1.4599
+         tools: n   1245 KL mean 0.15416 median 0.00027 p99 2.0368 top-1 88.76% ppl ref 1.5218 pack 1.7067
+       writing: n   2048 KL mean 0.37830 median 0.05427 p99 4.1423 top-1 79.54% ppl ref 1.7197 pack 2.2375
+cca2d429010a1a9ead745f95558071f4  /home/user/ergo/tune/coop_autotune_v1.bin
+/ergo/runs/gate-hbp308-both-r1.pt
+      held-out: n   4096 KL mean 0.02084 median 0.00906 p99 0.1720 top-1 92.68% ppl ref 6.2871 pack 6.2684
+ model-written: n  13201 KL mean 0.12262 median 0.00246 p99 1.6735 top-1 90.70% ppl ref 1.5781 pack 1.4605
+          chat: n   2804 KL mean 0.15506 median 0.01516 p99 1.6486 top-1 88.66% ppl ref 1.7369 pack 1.5191
+          code: n   3072 KL mean 0.11363 median 0.00125 p99 1.6125 top-1 91.11% ppl ref 1.5676 pack 1.4689
+     code_edit: n   1536 KL mean 0.12179 median 0.00644 p99 1.5246 top-1 90.82% ppl ref 1.6671 pack 1.5592
+          math: n   2496 KL mean 0.09527 median 0.00001 p99 1.6578 top-1 93.75% ppl ref 1.3106 pack 1.2424
+         tools: n   1245 KL mean 0.08117 median 0.00004 p99 1.1093 top-1 93.17% ppl ref 1.5218 pack 1.4992
+       writing: n   2048 KL mean 0.15087 median 0.01488 p99 2.0006 top-1 87.55% ppl ref 1.7197 pack 1.5661
+cca2d429010a1a9ead745f95558071f4  /home/user/ergo/tune/coop_autotune_v1.bin
+/ergo/runs/gate-mia250-both-r1.pt
+      held-out: n   4096 KL mean 0.04136 median 0.01816 p99 0.2594 top-1 89.92% ppl ref 6.2871 pack 6.2988
+ model-written: n  13201 KL mean 0.20175 median 0.00524 p99 2.8262 top-1 87.42% ppl ref 1.5781 pack 1.7649
+          chat: n   2804 KL mean 0.27128 median 0.03216 p99 3.2902 top-1 84.95% ppl ref 1.7369 pack 2.0105
+          code: n   3072 KL mean 0.19831 median 0.00293 p99 3.1311 top-1 87.27% ppl ref 1.5676 pack 1.7398
+     code_edit: n   1536 KL mean 0.17048 median 0.01512 p99 2.2564 top-1 87.76% ppl ref 1.6671 pack 1.8338
+          math: n   2496 KL mean 0.13430 median 0.00003 p99 2.4556 top-1 92.39% ppl ref 1.3106 pack 1.3975
+         tools: n   1245 KL mean 0.10579 median 0.00007 p99 1.5008 top-1 91.41% ppl ref 1.5218 pack 1.6406
+       writing: n   2048 KL mean 0.27571 median 0.03559 p99 3.0718 top-1 82.28% ppl ref 1.7197 pack 2.0365

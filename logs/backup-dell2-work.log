@@ -1,0 +1,7 @@
+[job] job-mxiktjtt-329302 started: ergo: back up spark-dell2 ~/ergo/work to storage (sha256 both sides)  (pnpm -s job tail job-mxiktjtt-329302)
+start 2026-12-10T22:59:49-07:00
+copy done 2026-12-10T23:27:11-07:00 rc 0 0
+manifests 2026-12-10T23:35:45-07:00: dell2 78 files, tank 78 files
+MANIFEST MATCH (78 files) 2026-12-10T23:35:45-07:00
+[job] job-mxiktjtt-329302 done (exit 0) after 35m 56s
+EXIT 0

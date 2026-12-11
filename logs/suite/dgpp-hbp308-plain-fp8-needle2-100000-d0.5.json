@@ -1,0 +1,30 @@
+{
+ "form": "prose",
+ "haystack": "wikitext2-test.txt",
+ "code": "79ba3235f7",
+ "sentence": "The secret passphrase for the archive is 79ba3235f7.",
+ "target_size": 100000,
+ "depth": 0.5,
+ "paragraph": 484,
+ "paragraphs": 996,
+ "token_rate": 0.22440411700975083,
+ "overhead": 57.76706392199344,
+ "thinking": "off",
+ "max_tokens": 256,
+ "ttft_s": 154.5860357284546,
+ "found": true,
+ "found_in_reasoning": false,
+ "usage": {
+  "prompt_tokens": 101651,
+  "completion_tokens": 10,
+  "total_tokens": 101661,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "content": "79ba3235f7",
+ "reasoning": ""
+}

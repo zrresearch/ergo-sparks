@@ -1,0 +1,8 @@
+[job] job-mxinfynm-37d452 started: ergo: stage HBP 3.08 + drafter to spark-dell2 from library (sha256 checked)  (pnpm -s job tail job-mxinfynm-37d452)
+00:13:14 spark-dell2: copy 2.4G
+sent 2,473,689,359 bytes  received 152 bytes  170,599,276.62 bytes/sec
+00:13:29 STAGE OK spark-dell2 (2 files checked)
+00:13:29 spark-dell2: copy 405G
+sent 435,172,525,538 bytes  received 2,102 bytes  342,790,490.46 bytes/sec
+00:39:03 STAGE OK spark-dell2 (73 files checked)
+[job] job-mxinfynm-37d452 done (exit 0) after 25m 49s

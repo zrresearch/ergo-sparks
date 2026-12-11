@@ -1,0 +1,2 @@
+longdecode 32768: 29.61 tok/s after the prompt (prompt 26293, 256 tokens out, ttft 34.8 s, reps 28.14, 29.61, 31.34)
+rc=0

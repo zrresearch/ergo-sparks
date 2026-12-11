@@ -1,0 +1,17 @@
+{
+ "phrase": "the passphrase is f252e6b438",
+ "size": 200000,
+ "depth": 0.5,
+ "usage": {
+  "prompt_tokens": 160076,
+  "completion_tokens": 64,
+  "total_tokens": 160140,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 64
+  }
+ },
+ "reply": "I'll solve the puzzle. I'll output only the passphrase. I should inspect the text. I have a long list of words. I should infer the pattern. I should be careful. I have a user-provided puzzle. I should find the passphrase. I should analyze it.\n\nI have a sequence"
+}

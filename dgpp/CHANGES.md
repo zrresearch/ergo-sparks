@@ -19,3 +19,9 @@
   runtime). So the 2 GiB rule is applied to the worst rank: `engine.kv_capacity` -> 196608 (ergo-3.08-w4-kv196k.json)
   leaves ~2.1 GiB on spark-dell3 and ~2.5 GiB on spark-max by the same arithmetic. Served ceiling 196,608 - 10,240 =
   186,368 tokens. (229,376 was prepared but never booted.)
+- 2026-12-11 04:41: plain-mode boot A for the drafts-off exact check and the needle: ergo-3.08-w4-kv196k.json
+  unchanged (FP8 KV, kv_capacity 196,608) with `current.knobs` = `--no-dflash --memory-headroom-gib 2` (no DSpark
+  drafter). Without the drafter each rank keeps 6.54-7.89 GiB beyond dgpp's plan. Exact drafts-off == drafts-on;
+  needle (fixed test) found up to 138,048 tokens at depths 0.1/0.5/0.9. Stopped 05:32:45.
+- 2026-12-11: ergo-3.08-w4-bf16kv-kv163k.json (engine.kv_dtype bf16, kv_capacity 163,840) prepared for an FP8-vs-bf16
+  KV needle comparison; not booted, since the fixed needle passed with FP8 KV.

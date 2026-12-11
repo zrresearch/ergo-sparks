@@ -1,0 +1,2 @@
+[job] job-mxim4v5n-c8f47c started: ergo: pre-stage HBP 3.08 to spark-dell1 (partial, rsync)  (pnpm -s job tail job-mxim4v5n-c8f47c)
+[job] job-mxim4v5n-c8f47c done (exit 0) after 21m 47s
