@@ -1,0 +1,20 @@
+## exact_diag rsoff-1 model=amazon-ergo-tp4-ring-exl3-250 tokens=160 (token ids from logprobs; margin = logprob gap top-1 vs top-2 in serialA)
+logprob tokens per reply: [160, 160, 160, 160, 160] completion_tokens: [160, 160, 160, 160, 160]
+serialB  prompt 0: DIFF at token 4/160 (serialA top-2 margin 0.000)
+serialB  prompt 1: DIFF at token 26/160 (serialA top-2 margin 2.188)
+serialB  prompt 2: same
+serialB  prompt 3: DIFF at token 9/160 (serialA top-2 margin 0.719)
+serialB  prompt 4: DIFF at token 40/160 (serialA top-2 margin 0.062)
+conc2    prompt 0: DIFF at token 4/160 (serialA top-2 margin 0.000)
+conc2    prompt 1: DIFF at token 21/160 (serialA top-2 margin 1.187)
+conc2    prompt 2: DIFF at token 59/160 (serialA top-2 margin 0.344)
+conc2    prompt 3: DIFF at token 11/160 (serialA top-2 margin 3.187)
+conc2    prompt 4: DIFF at token 36/160 (serialA top-2 margin 0.062)
+conc5    prompt 0: DIFF at token 4/160 (serialA top-2 margin 0.000)
+conc5    prompt 1: DIFF at token 21/160 (serialA top-2 margin 1.187)
+conc5    prompt 2: DIFF at token 5/160 (serialA top-2 margin 0.875)
+conc5    prompt 3: DIFF at token 10/160 (serialA top-2 margin 0.469)
+conc5    prompt 4: DIFF at token 36/160 (serialA top-2 margin 0.062)
+conc2    prompt 0 (second copy, beside prompt 4): DIFF at token 4/160 (serialA top-2 margin 0.000)
+same2    prompt 0 x2: DIFF at token 4/160 (serialA top-2 margin 0.000); DIFF at token 4/160 (serialA top-2 margin 0.000); copies identical to each other: True
+same5    prompt 0 x5: DIFF at token 4/160 (serialA top-2 margin 0.000); DIFF at token 4/160 (serialA top-2 margin 0.000); DIFF at token 9/160 (serialA top-2 margin 0.656); DIFF at token 4/160 (serialA top-2 margin 0.000); DIFF at token 9/160 (serialA top-2 margin 0.656); copies identical to each other: False

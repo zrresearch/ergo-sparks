@@ -16,6 +16,12 @@ allow_secopt = os.environ.get("ALLOW_SECOPT") == "1"
 root_in = os.environ.get("ROOT_IN_CONTAINER") == "1"
 nodraft = os.environ.get("NODRAFT") == "1"   # diagnosis variant: no DSpark drafter (no --speculative-config / --draft-kv-pool)
 suffix = "-nodraft" if nodraft else ""
+# diagnosis variants (12-12): VARIANT names the suffix; ADD_ENV="K=V;K=V" adds container env; PC_OFF=1 turns prefix caching off
+variant = os.environ.get("VARIANT", "")
+if variant: suffix += "-" + variant
+add_env = [x for x in os.environ.get("ADD_ENV", "").split(";") if x]
+pc_off = os.environ.get("PC_OFF") == "1"
+add_args = os.environ.get("ADD_ARGS", "").split()   # extra engine flags appended at the end
 os.makedirs(out, exist_ok=True)
 for r in json.load(open(render)):
     a = list(r["argv"])
@@ -36,7 +42,13 @@ for r in json.load(open(render)):
     if nodraft:
         i = a.index("--speculative-config"); del a[i:i + 2]
         a = [x for x in a if x != "--draft-kv-pool"]
-    a = a[:img] + extra + a[img:]
+    if pc_off:
+        a = ["--no-enable-prefix-caching" if x == "--enable-prefix-caching" else x for x in a]
+        if "--prefix-cache-retention-interval" in a:
+            i = a.index("--prefix-cache-retention-interval"); del a[i:i + 2]
+    for kv in add_env:
+        extra += ["-e", kv]
+    a = a[:img] + extra + a[img:] + add_args
     body = " ".join(shlex.quote(x) for x in a)
     body = body.replace("'$HOME/", '"$HOME"/\'').replace("__UIDGID__", '"$(id -u):$(id -g)"').replace("__KEYFILE__", '"$HOME"/spark-ergo/api-key.env')
     open(f"{out}/run-r{r['rank']}{suffix}.sh", "w").write(

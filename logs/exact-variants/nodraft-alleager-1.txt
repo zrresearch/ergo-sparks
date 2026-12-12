@@ -1,0 +1,20 @@
+## exact_diag nodraft-alleager-1 model=amazon-ergo-tp4-ring-exl3-250 tokens=160 (token ids from logprobs; margin = logprob gap top-1 vs top-2 in serialA)
+logprob tokens per reply: [160, 160, 160, 160, 160] completion_tokens: [160, 160, 160, 160, 160]
+serialB  prompt 0: same
+serialB  prompt 1: same
+serialB  prompt 2: same
+serialB  prompt 3: same
+serialB  prompt 4: same
+conc2    prompt 0: DIFF at token 5/160 (serialA top-2 margin 2.031)
+conc2    prompt 1: DIFF at token 21/160 (serialA top-2 margin 1.031)
+conc2    prompt 2: DIFF at token 5/160 (serialA top-2 margin 0.531)
+conc2    prompt 3: DIFF at token 9/160 (serialA top-2 margin 0.438)
+conc2    prompt 4: DIFF at token 7/160 (serialA top-2 margin 0.469)
+conc5    prompt 0: DIFF at token 4/160 (serialA top-2 margin 0.562)
+conc5    prompt 1: DIFF at token 21/160 (serialA top-2 margin 1.031)
+conc5    prompt 2: DIFF at token 9/160 (serialA top-2 margin 1.625)
+conc5    prompt 3: DIFF at token 5/160 (serialA top-2 margin 2.813)
+conc5    prompt 4: DIFF at token 7/160 (serialA top-2 margin 0.469)
+conc2    prompt 0 (second copy, beside prompt 4): DIFF at token 12/160 (serialA top-2 margin 0.125)
+same2    prompt 0 x2: DIFF at token 12/160 (serialA top-2 margin 0.125); DIFF at token 12/160 (serialA top-2 margin 0.125); copies identical to each other: False
+same5    prompt 0 x5: DIFF at token 12/160 (serialA top-2 margin 0.125); DIFF at token 7/160 (serialA top-2 margin 1.813); DIFF at token 12/160 (serialA top-2 margin 0.125); DIFF at token 12/160 (serialA top-2 margin 0.125); DIFF at token 4/160 (serialA top-2 margin 0.562); copies identical to each other: False

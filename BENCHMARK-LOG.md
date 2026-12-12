@@ -323,3 +323,52 @@ Model-written, by category (KL mean / top-1):
     configuration that is deterministic (warm, serial, prefix-cache hit).
 - Not tested: batch-invariant vLLM settings, prefix caching off, per-kernel isolation (each needs a config experiment;
   no code was changed). Logs: logs/exact-diag-*.txt and logs/exact-diag/*.json. Server stopped 04:24:36; 4 Dells idle.
+
+## 2026-12-12 10:03-11:43 spark-ergo exact follow-up: prefix caching off, batch-invariant mode, kernel switches (no code, no rebuild)
+
+- Same image (spark-ergo-exl3:d7f8397), weights and containment as the 03:34 entry; every variant booted through launcher
+  ln-mxk88k7y-6c17e8 (start script picks run-rN-<variant>.sh from ~/spark-ergo/mode; mode file removed after). Variants are
+  the rendered profile plus container env / engine flags only (spark-ergo/launch/rendered/variants/); the active values
+  were read back from inside rank 0 (`docker exec env`, container args) at each boot.
+- Per variant: tools/exact_diag.py twice (pass 1 starts cold; pass 2 is the verdict: serial x2, pairs, 5 distinct, 2 and
+  5 identical copies; 160 greedy tokens, server-default reasoning), then `api_gates.py bench --streams 1,4 --temps 0
+  --tokens 256 --reps 2 --prefill 8192`. Drafts on (DSpark K=7) unless named.
+- Variants: base = profile as shipped; nopc = `--no-enable-prefix-caching` (retention interval dropped);
+  bi = VLLM_BATCH_INVARIANT=1 (the image's vLLM 0.1.dev26190 reads it in envs.py; no rebuild; the server logged its
+  batch-invariance sampling warning); gemv0 = SPARK_ERGO_SM121_FP8_GEMV_MAX_M=0 (dense always FP8 activations + CUTLASS);
+  rsoff = SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 (no sparknet ReduceScatter in decode); moe1 = SPARK_ERGO_DECODE_MOE_SM121=0 +
+  SPARK_ERGO_TP_MOE_FUSED_MIN_TOKENS=1 (one MoE family, mixedk, for 1-1024 tokens); seg16 = SPARK_ERGO_SM121_ATTN_SEGMENTS=16
+  (no 32/16 split-K switch); tune1 = SPARK_ERGO_EXL3_MAX_AUTOTUNE_ROWS=1 (no timed autotune above 1 row); all = every switch
+  above plus prefix caching off; nodraft-alleager = all + drafts off + `--enforce-eager` (no CUDA-graph padding).
+
+| Variant | serial = serial (pass 1, cold) | serial = serial (pass 2) | pairs = serial | 5 distinct = serial | 2 copies = serial; equal to each other | 5 copies = serial; equal | x1 prose/code/count tok/s | x4 prose/code/count | 8K prefill tok/s |
+|---|---|---|---|---|---|---|---|---|---|
+| base | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 29.6 / 35.6 / 37.0 | 71.0 / 76.2 / 77.5 | 2,168 |
+| nopc | **5/5** | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 28.6 / 35.9 / 34.6 | 69.4 / 77.4 / 74.6 | 2,140 |
+| bi | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 32.2 / 29.7 / 35.5 | 73.2 / 78.8 / 77.3 | 1,910 |
+| gemv0 | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 32.2 / 38.2 / 32.0 | 71.6 / 76.6 / 72.1 | 2,169 |
+| rsoff | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; yes | 0/5; no | 34.3 / 34.0 / 33.0 | 70.1 / 77.6 / 75.6 | 2,192 |
+| moe1 | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 22.1 / 22.4 / 20.8 | 48.6 / 50.2 / 51.6 | 2,149 |
+| seg16 | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 32.3 / 32.8 / 37.2 | 69.2 / 77.6 / 76.1 | 2,139 |
+| tune1 | 1/5 | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 32.4 / 31.1 / 32.0 | 73.1 / 73.0 / 77.2 | 2,113 |
+| all | **5/5** | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 18.9 / 22.6 / 25.6 | 43.4 / 47.8 / 53.0 | 1,933 |
+| nodraft-alleager | **5/5** | 5/5 | 0/5 | 0/5 | 0/2; no | 0/5; no | 14.6 / 14.6 / 14.5 | 35.6 / 35.2 / 35.2 | 2,167 |
+
+- **No switch, and no combination of the switches available without code changes, makes concurrent output equal serial
+  output.** Every variant gives 0/5 on pairs and on 5 distinct prompts, and identical copies run together still differ
+  from serial and (except 2 copies under rsoff) from each other. First differing tokens stay early (0-94; most 4-30).
+- Prefix caching off (nopc, all, nodraft-alleager) removes the other effect found at 04:04: the first, cold run of a prompt
+  now equals its repeats (5/5 vs 1/5 with caching on). Cost: within the run-to-run spread of this short check
+  (decode -3 % to +1 %, 8K prefill -1 %), but repeated prompts lose their cache hits.
+- Speed costs of the switches (2 reps, so single-stream rows move by about ±10 % between runs of the same build):
+  bi, gemv0, rsoff, seg16, tune1 are within that noise (bi -12 % on 8K prefill); moe1 costs 30-40 % of decode; all costs
+  36-45 % (x1) and 32-39 % (x4); all + drafts off + eager runs at about half of base.
+- Where the remaining variance sits (by elimination): kernels without an env switch: the ExLlamaV3 MoE and GEMM kernels
+  themselves (work split and scheduling by total rows: atomic work-queue counters in exl3_moe_kernel.cuh:410/642,
+  coop/mixedk tiling), the routed-expert grouping across tokens, and NCCL's own algorithm and chunk choice by message
+  size. Each needs a code-level fix (batch-invariant kernels or fixed splits), which this run did not do.
+- Logs: logs/spark-ergo-variants.log, logs/spark-ergo-variants2.log, logs/exact-variants/ (per-variant exact text + JSON,
+  speed). Server stopped 11:43:09; all 4 Dells idle.
+- dell1 cleanup (same go, 10:01): rank 0 on spark-max, rank 2 on spark-dell3 and rank 3 on spark-dell2 re-checked with
+  sha256 -c against their manifests (84 entries each, all pass), then spark-dell1's rank-0, rank-2 and rank-3 dirs were
+  deleted (rank-1 and the four manifests kept): free 94 -> 332 GiB.
