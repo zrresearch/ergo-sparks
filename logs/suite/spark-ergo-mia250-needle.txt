@@ -1,0 +1,2 @@
+needle size 138047 (target 136000) depth 0.5 (paragraph 679 of 1450): ttft 73.9 s, found True (thinking off, max_tokens 256, 9 tokens out; in reasoning False; reply '8bbd1fd4f1')
+rc=0

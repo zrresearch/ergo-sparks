@@ -1,0 +1,7 @@
+prompt 0: serial 2cb165bb9b03  nodraft -             conc adc28c2024fa  DIFFERS
+prompt 1: serial 925c99bb24f8  nodraft -             conc 7304e7fa3010  DIFFERS
+prompt 2: serial 0e798bbe96d9  nodraft -             conc 870a9546e472  DIFFERS
+prompt 3: serial c298e7d8283d  nodraft -             conc ded28ac0290a  DIFFERS
+prompt 4: serial 7b2ec9072ec7  nodraft -             conc 5e7742171704  DIFFERS
+FAIL: 5 prompt(s) differ
+rc=1

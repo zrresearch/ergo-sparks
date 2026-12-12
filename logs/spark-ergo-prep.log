@@ -1,0 +1,14 @@
+== 09:17:03 1. source -> spark-dell1 (d7f8397)
+1
+== 09:17:03 2. drafter
+DRAFTER OK spark-dell1 (2 files)
+DRAFTER OK spark-max (2 files)
+DRAFTER OK spark-dell3 (2 files)
+DRAFTER OK spark-dell2 (2 files)
+== 09:17:19 3. base image pull on spark-dell1
+docker.io/vllm/vllm-openai@sha256:76fa1e0c83d260a2c2590af53b7a699037bc1f7c2bbcc34f12a6707aabad16bc
+sha256:76fa1e0c83d260a2c2590af53b7a699037bc1f7c2bbcc34f12a6707aabad16bc 11445395780
+== 09:21:25 4. hard-linked Mia source on spark-dell1
+mia-src files 84, links on dense-00001: 2
+ 415G
+PREP DONE 09:21:26

@@ -216,3 +216,51 @@ Model-written, by category (KL mean / top-1):
   still failing at long context) was not met, so FP8 KV shows no retrieval loss to separate here. Not covered: depths
   other than 0.1/0.5/0.9, sizes above 138K (pool ceiling 186,368), drafts on with the fixed test.
 - dgpp launcher stopped 05:32:45; all 4 Dells idle (no GPU processes, 116.1-116.5 GiB available).
+
+## 2026-12-12 03:34-04:01 spark-ergo baseline: Mia 2.50 bpw, TP4, DSpark K=7 (same speed suite + API gates as dgpp)
+
+- Engine: mjjjjaazing/spark-ergo @e3ccaf8 with the security review's conditions (branch fabsw1-contained d7f8397:
+  sparknet pinned to b01f350d, `--no-build-isolation`), image spark-ergo-exl3:d7f8397 built from source on spark-dell1 as
+  user (base vllm/vllm-openai@sha256:76fa1e0c, vcruz305/exllamav3 @10593655), copied by docker save|load to the other
+  three Dells (identical layers). Profile tp4-ring-exl3-250 as shipped, rendered by `spark-ergo render` with
+  spark-ergo/nodes.fabsw1.json (ring4 mapped onto fabsw1: links 0-1 and 2-3 on CX-7 port 0 (100/101.x), 1-2 and 3-0 on
+  port 1 (106/107.x)); spark-dell1's NCCL_IB_HCA set to its mlx5_* names. Ranks spark-max, spark-dell1, spark-dell3, spark-dell2.
+- Pack: Mia-AiLab/Ergo-1.1T-EXL3-4x-DGX-Sparks @0e4091a2 (library, sha-checked), sliced into TP4 rank dirs with the
+  repo's shard_ergo_tp4.py inside the image as user (79.3 GiB of experts per rank + 47.5 GiB dense, 84 files); Mia's
+  repo has no tokenizer.model, which vLLM's Ergo tokenizer needs (boot 1 failed on it), so Amazon-FMR/Ergo-mxfp8
+  @badd2eca's tokenizer.model (sha256 8146667a, the same file HBP ships; tokenizer.json identical in all three) was
+  added to every rank dir. Drafter HawkBearPig/Ergo-dspark-EXL3-4bit @cd22e072 (K=7, BF16 draft KV pool).
+- Serving: FP8 KV 8 GiB/rank, 524,288 max context, 8 seqs, prefix caching, server sampling default T 0.7 / top_p 0.95
+  (requests set their own). Contained run: containers as uid 1000, no host HF-cache mount, HF_HUB_OFFLINE=1, default
+  seccomp (no `--security-opt` passed), no restart policy, API on spark-max's fleet LAN address :8000 with an API key
+  (unauthenticated /v1/models = 401). Because of the key, SparkMan launcher ln-mxk88k7y-6c17e8 is start/stop only and
+  shows starting/failed by design (its probe is refused). Ready 210 s after start. MemAvailable 8-9 GiB per node.
+- Client: tools/api_gates.py via tools/api-suite.sh (key from a file, `API_KEY_FILE`), LONG 170000, same as the dgpp
+  entry above. Greedy coherence (thinking off): 17*23 = 391, Canberra, correct two-sentence Rayleigh answer.
+
+| Measure | dgpp + HBP 3.08, drafts on (12-11 01:29) | spark-ergo + Mia 2.50, DSpark K=7 |
+|---|---|---|
+| decode T=0 prose x1 / x2 / x4 (tok/s total) | 38.1 / 53.6 / 78.3 | 31.4 / 47.4 / 68.6 |
+| decode T=0 code x1 / x2 / x4 | 32.5 / 53.9 / 77.3 | 32.4 / 58.2 / 75.5 |
+| decode T=0 count x1 / x2 / x4 | 35.0 / 52.0 / 79.4 | 38.6 / 52.5 / 85.1 |
+| decode T=0.7 prose x1 / x2 / x4 | 34.4 / 54.0 / 73.6 | 29.5 / 47.7 / 72.1 |
+| decode T=0.7 code x1 / x2 / x4 | 33.1 / 52.3 / 69.8 | 29.3 / 53.5 / 76.4 |
+| decode T=0.7 count x1 / x2 / x4 | 47.1 / 52.5 / 73.4 | 34.9 / 57.7 / 78.1 |
+| prefill 2K / 8K / 32K prompt (tok/s, cold) | 707 / 760 / 777 | 1,552 / 1,618 / 1,779 |
+| prefill 136K prompt (tok/s, TTFT) | 689 (197.5 s) | 1,916 (71.0 s) |
+| decode after 26K prompt | 29.6 | 24.1 |
+| decode after 136K prompt | 32.6 | 35.4 |
+| exact: 5 greedy prompts, serial vs 5 concurrent | PASS (0 differ) | **FAIL: all 5 differ** |
+| reuse: 24K-token prompt, follow-up turns | cached share 1.00 every turn | not checkable: server reports no cached-token count (second turn wall 1.8 s vs 11.8 s cold first turn; the test stops there) |
+| needle (prose, depth 0.5, thinking off) | found at 138,047 tokens (FP8 KV, drafts off, 12-11 05:16) | found at 138,047 tokens (TTFT 73.9 s, 9 tokens) |
+
+- Prefill is 2.2-2.8x dgpp's on every size; decode is within about ±20 % of dgpp per row (lower on prose/T=0.7 single
+  stream, higher on count and code x4). Different packs (Mia 2.50 vs HBP 3.08) and drafters, so this compares stacks
+  as shipped, not engines on one pack.
+- exact FAIL: greedy output of the same prompt changes when 4 other requests run beside it (serial shas 2cb165bb9b03,
+  925c99bb24f8, 0e798bbe96d9, c298e7d8283d, 7b2ec9072ec7; concurrent all different). dgpp passed the same test. Cause not
+  investigated (batch-shape-dependent kernels and DSpark verification are candidates; spark-ergo's own "0 det diffs"
+  gate is not this test). The drafts-off half needs a profile without the drafter.
+- Not run: the 3-pack KL gate is offline (gate_packs.py; Mia 2.50 = KL 0.04136 held-out, 12-11 entry), so no new
+  fidelity number here. Raw outputs: logs/suite/spark-ergo-mia250-*.txt, logs/spark-ergo-baseline.log; boot 1 failure
+  logs/spark-ergo-baseline.try1.log. Launcher stopped 04:01; all 4 Dells idle.

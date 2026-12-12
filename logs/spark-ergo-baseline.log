@@ -1,0 +1,69 @@
+[03:38:09] start launcher ln-mxk88k7y-6c17e8: 2026-12-12 03:38:10 start ln-mxk88k7y-6c17e8: {"name":"Ergo 1.1T spark-ergo TP4 (Mia 2.50, dev)","nodeIds":["spark-max","spark-dell1","spark-dell3","spark-dell2"],"dir":"~/spark-ergo","startScript":"sparkman-start.sh","stopScript":"sparkman-stop.sh","port":8000,"sudo":false,"caps":["tools","thinking"],"maxOutput":131072,"contextWindow":524288,"notes":"mjjjjaazing/spark-ergo @e3ccaf8 + review conditions (branch fabsw1-contained d7f8397: sparknet pinned b0
+[03:41:35] /health 200 after 210 s
+== greedy coherence
+model amazon-ergo-tp4-ring-exl3-250
+Q: What is 17*23? Answer with just the number.
+A: 391
+(completion tokens 4)
+
+Q: What is the capital of Australia? One word.
+A: Canberra
+(completion tokens 3)
+
+Q: Write two sentences about why the sky is blue.
+A: The sky appears blue because molecules in Earth’s atmosphere scatter shorter wavelengths of sunlight more strongly than longer wavelengths, a phenomenon called Rayleigh scattering. This scattering sends blue light across the sky toward our eyes, while violet light is scattered even more but appears less prominent due to how our eyes perceive color and some absorption in the upper atmosphere.
+(completion tokens 67)
+
+== suite
+=== 2026-12-12 03:41:39 spark-ergo-mia250 bench: bench --streams 1,2,4 --temps 0,0.7 --tokens 256 --reps 3 --prefill 2048,8192,32768,170000
+## bench 2026-12-12 03:41 model=amazon-ergo-tp4-ring-exl3-250 url=http://10.0.0.11:8000 tokens=256 reps=3
+coherence prose: sha b4771d96056d
+coherence code: sha d1ad4062cb51
+coherence count: sha 24120cde708f
+decode T=0.0 prose x1:   31.36 tok/s total ( 31.36/stream, reps 27.8, 31.4, 31.4)
+decode T=0.0 prose x2:   47.39 tok/s total ( 23.69/stream, reps 42.9, 47.4, 47.4)
+decode T=0.0 prose x4:   68.56 tok/s total ( 17.14/stream, reps 68.6, 71.2, 65.7)
+decode T=0.0 code  x1:   32.42 tok/s total ( 32.42/stream, reps 32.5, 32.4, 32.4)
+decode T=0.0 code  x2:   58.16 tok/s total ( 29.08/stream, reps 58.2, 56.1, 60.8)
+decode T=0.0 code  x4:   75.49 tok/s total ( 18.87/stream, reps 74.5, 77.9, 75.5)
+decode T=0.0 count x1:   38.60 tok/s total ( 38.60/stream, reps 34.0, 38.6, 38.6)
+decode T=0.0 count x2:   52.45 tok/s total ( 26.22/stream, reps 58.1, 50.6, 52.4)
+decode T=0.0 count x4:   85.11 tok/s total ( 21.28/stream, reps 85.1, 70.6, 86.4)
+decode T=0.7 prose x1:   29.47 tok/s total ( 29.47/stream, reps 24.3, 30.9, 29.5)
+decode T=0.7 prose x2:   47.67 tok/s total ( 23.83/stream, reps 54.2, 47.7, 47.0)
+decode T=0.7 prose x4:   72.11 tok/s total ( 18.03/stream, reps 71.9, 72.5, 72.1)
+decode T=0.7 code  x1:   29.30 tok/s total ( 29.30/stream, reps 26.4, 29.3, 39.1)
+decode T=0.7 code  x2:   53.53 tok/s total ( 26.77/stream, reps 53.5, 54.4, 51.9)
+decode T=0.7 code  x4:   76.35 tok/s total ( 19.09/stream, reps 73.6, 76.3, 78.1)
+decode T=0.7 count x1:   34.89 tok/s total ( 34.89/stream, reps 27.5, 35.9, 34.9)
+decode T=0.7 count x2:   57.66 tok/s total ( 28.83/stream, reps 52.9, 61.9, 57.7)
+decode T=0.7 count x4:   78.14 tok/s total ( 19.53/stream, reps 78.1, 73.9, 86.1)
+prefill 2048:   1551.8 tok/s, ttft 1.10 s (prompt 1710, cached 0)
+prefill 8192:   1618.0 tok/s, ttft 4.09 s (prompt 6627, cached 0)
+prefill 32768:   1778.7 tok/s, ttft 14.78 s (prompt 26287, cached 0)
+prefill 170000:   1916.1 tok/s, ttft 71.01 s (prompt 136070, cached 0)
+rc=0
+=== 2026-12-12 03:56:50 spark-ergo-mia250 longdecode32k: longdecode --size 32768 --tokens 256 --reps 3
+longdecode 32768: 24.05 tok/s after the prompt (prompt 26291, 256 tokens out, ttft 13.1 s, reps 23.50, 24.05, 26.97)
+rc=0
+=== 2026-12-12 03:58:00 spark-ergo-mia250 longdecodeT: longdecode --size 170000 --tokens 256 --reps 1
+longdecode 170000: 35.39 tok/s after the prompt (prompt 136078, 256 tokens out, ttft 70.5 s, reps 35.39)
+rc=0
+=== 2026-12-12 03:59:18 spark-ergo-mia250 exact: exact
+prompt 0: serial 2cb165bb9b03  nodraft -             conc adc28c2024fa  DIFFERS
+prompt 1: serial 925c99bb24f8  nodraft -             conc 7304e7fa3010  DIFFERS
+prompt 2: serial 0e798bbe96d9  nodraft -             conc 870a9546e472  DIFFERS
+prompt 3: serial c298e7d8283d  nodraft -             conc ded28ac0290a  DIFFERS
+prompt 4: serial 7b2ec9072ec7  nodraft -             conc 5e7742171704  DIFFERS
+FAIL: 5 prompt(s) differ
+rc=1
+=== 2026-12-12 03:59:47 spark-ergo-mia250 reuse: reuse --size 30000 --turns 4
+turn 0: prompt 24056, cached None, share 0.00, wall 11.8 s
+turn 1: prompt 24105, cached None, share 0.00, wall 1.8 s
+UNCHECKED: server reports no cached-token count
+rc=3
+=== 2026-12-12 04:00:01 spark-ergo-mia250 needle: needle --size 136000 --depth 0.5
+needle size 138047 (target 136000) depth 0.5 (paragraph 679 of 1450): ttft 73.9 s, found True (thinking off, max_tokens 256, 9 tokens out; in reasoning False; reply '8bbd1fd4f1')
+rc=0
+SUITE DONE 2026-12-12 04:01:19 spark-ergo-mia250
+BASELINE DONE 04:01:19

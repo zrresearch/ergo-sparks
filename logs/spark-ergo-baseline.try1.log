@@ -1,0 +1,110 @@
+[03:34:11] start launcher ln-mxk88k7y-6c17e8: 2026-12-12 03:34:12 start ln-mxk88k7y-6c17e8: {"name":"Ergo 1.1T spark-ergo TP4 (Mia 2.50, dev)","nodeIds":["spark-max","spark-dell1","spark-dell3","spark-dell2"],"dir":"~/spark-ergo","startScript":"sparkman-start.sh","stopScript":"sparkman-stop.sh","port":8000,"sudo":false,"caps":["tools","thinking"],"maxOutput":131072,"contextWindow":524288,"notes":"mjjjjaazing/spark-ergo @e3ccaf8 + review conditions (branch fabsw1-contained d7f8397: sparknet pinned b0
+[03:37:08] CONTAINER NOT RUNNING: spark-max:r0=exited
+spark-dell1:r1=exited
+spark-dell3:r2=exited
+spark-dell2:r3=exited
+--- spark-max r0
+  File "/usr/local/lib/python3.14/dist-packages/vllm/config/reasoning.py", line 79, in initialize_token_ids
+    tokenizer = cached_tokenizer_from_config(model_config=model_config)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 316, in cached_tokenizer_from_config
+    return cached_get_tokenizer(
+        model_config.tokenizer,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 286, in get_tokenizer
+    tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 63, in from_pretrained
+    return cls(model_file, truncation_side=kwargs.get("truncation_side", "left"))
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 66, in __init__
+    self.sp = spm.SentencePieceProcessor(model_file=model_file)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 230, in __init__
+    self.Load(model_file=model_file, model_proto=model_proto)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 270, in Load
+    return self.LoadFromFile(model_file)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 274, in LoadFromFile
+    return self._processor.LoadFromFile(filename)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+RuntimeError: NOT_FOUND: "/model/tokenizer.model": No such file or directory
+--- spark-dell1 r1
+  File "/usr/local/lib/python3.14/dist-packages/vllm/config/reasoning.py", line 79, in initialize_token_ids
+    tokenizer = cached_tokenizer_from_config(model_config=model_config)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 316, in cached_tokenizer_from_config
+    return cached_get_tokenizer(
+        model_config.tokenizer,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 286, in get_tokenizer
+    tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 63, in from_pretrained
+    return cls(model_file, truncation_side=kwargs.get("truncation_side", "left"))
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 66, in __init__
+    self.sp = spm.SentencePieceProcessor(model_file=model_file)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 230, in __init__
+    self.Load(model_file=model_file, model_proto=model_proto)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 270, in Load
+    return self.LoadFromFile(model_file)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 274, in LoadFromFile
+    return self._processor.LoadFromFile(filename)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+RuntimeError: NOT_FOUND: "/model/tokenizer.model": No such file or directory
+--- spark-dell3 r2
+  File "/usr/local/lib/python3.14/dist-packages/vllm/config/reasoning.py", line 79, in initialize_token_ids
+    tokenizer = cached_tokenizer_from_config(model_config=model_config)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 316, in cached_tokenizer_from_config
+    return cached_get_tokenizer(
+        model_config.tokenizer,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 286, in get_tokenizer
+    tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 63, in from_pretrained
+    return cls(model_file, truncation_side=kwargs.get("truncation_side", "left"))
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 66, in __init__
+    self.sp = spm.SentencePieceProcessor(model_file=model_file)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 230, in __init__
+    self.Load(model_file=model_file, model_proto=model_proto)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 270, in Load
+    return self.LoadFromFile(model_file)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 274, in LoadFromFile
+    return self._processor.LoadFromFile(filename)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+RuntimeError: NOT_FOUND: "/model/tokenizer.model": No such file or directory
+--- spark-dell2 r3
+    tokenizer = cached_tokenizer_from_config(model_config=model_config)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 316, in cached_tokenizer_from_config
+    return cached_get_tokenizer(
+        model_config.tokenizer,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/registry.py", line 286, in get_tokenizer
+    tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 63, in from_pretrained
+    return cls(model_file, truncation_side=kwargs.get("truncation_side", "left"))
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tokenizers/ergo.py", line 66, in __init__
+    self.sp = spm.SentencePieceProcessor(model_file=model_file)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 230, in __init__
+    self.Load(model_file=model_file, model_proto=model_proto)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 270, in Load
+    return self.LoadFromFile(model_file)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/sentencepiece/__init__.py", line 274, in LoadFromFile
+    return self._processor.LoadFromFile(filename)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+RuntimeError: NOT_FOUND: "/model/tokenizer.model": No such file or directory
+(MainProcess pid=1) INFO 12-12 10:34:29 [kernel.py:578] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_q
+BASELINE FAILED start

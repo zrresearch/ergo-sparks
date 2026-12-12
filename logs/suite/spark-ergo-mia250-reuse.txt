@@ -1,0 +1,4 @@
+turn 0: prompt 24056, cached None, share 0.00, wall 11.8 s
+turn 1: prompt 24105, cached None, share 0.00, wall 1.8 s
+UNCHECKED: server reports no cached-token count
+rc=3

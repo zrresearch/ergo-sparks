@@ -1,0 +1,27 @@
+## bench 2026-12-12 03:41 model=amazon-ergo-tp4-ring-exl3-250 url=http://10.0.0.11:8000 tokens=256 reps=3
+coherence prose: sha b4771d96056d
+coherence code: sha d1ad4062cb51
+coherence count: sha 24120cde708f
+decode T=0.0 prose x1:   31.36 tok/s total ( 31.36/stream, reps 27.8, 31.4, 31.4)
+decode T=0.0 prose x2:   47.39 tok/s total ( 23.69/stream, reps 42.9, 47.4, 47.4)
+decode T=0.0 prose x4:   68.56 tok/s total ( 17.14/stream, reps 68.6, 71.2, 65.7)
+decode T=0.0 code  x1:   32.42 tok/s total ( 32.42/stream, reps 32.5, 32.4, 32.4)
+decode T=0.0 code  x2:   58.16 tok/s total ( 29.08/stream, reps 58.2, 56.1, 60.8)
+decode T=0.0 code  x4:   75.49 tok/s total ( 18.87/stream, reps 74.5, 77.9, 75.5)
+decode T=0.0 count x1:   38.60 tok/s total ( 38.60/stream, reps 34.0, 38.6, 38.6)
+decode T=0.0 count x2:   52.45 tok/s total ( 26.22/stream, reps 58.1, 50.6, 52.4)
+decode T=0.0 count x4:   85.11 tok/s total ( 21.28/stream, reps 85.1, 70.6, 86.4)
+decode T=0.7 prose x1:   29.47 tok/s total ( 29.47/stream, reps 24.3, 30.9, 29.5)
+decode T=0.7 prose x2:   47.67 tok/s total ( 23.83/stream, reps 54.2, 47.7, 47.0)
+decode T=0.7 prose x4:   72.11 tok/s total ( 18.03/stream, reps 71.9, 72.5, 72.1)
+decode T=0.7 code  x1:   29.30 tok/s total ( 29.30/stream, reps 26.4, 29.3, 39.1)
+decode T=0.7 code  x2:   53.53 tok/s total ( 26.77/stream, reps 53.5, 54.4, 51.9)
+decode T=0.7 code  x4:   76.35 tok/s total ( 19.09/stream, reps 73.6, 76.3, 78.1)
+decode T=0.7 count x1:   34.89 tok/s total ( 34.89/stream, reps 27.5, 35.9, 34.9)
+decode T=0.7 count x2:   57.66 tok/s total ( 28.83/stream, reps 52.9, 61.9, 57.7)
+decode T=0.7 count x4:   78.14 tok/s total ( 19.53/stream, reps 78.1, 73.9, 86.1)
+prefill 2048:   1551.8 tok/s, ttft 1.10 s (prompt 1710, cached 0)
+prefill 8192:   1618.0 tok/s, ttft 4.09 s (prompt 6627, cached 0)
+prefill 32768:   1778.7 tok/s, ttft 14.78 s (prompt 26287, cached 0)
+prefill 170000:   1916.1 tok/s, ttft 71.01 s (prompt 136070, cached 0)
+rc=0

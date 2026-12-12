@@ -1,0 +1,56 @@
+
+== 02:25:17 a. Mia source check on spark-dell1
+MIA SRC OK (78 files vs library blob sha256)
+
+== 02:29:16 b. image build on spark-dell1
+#16 exporting manifest list sha256:29638b2c977d9a3f84e8bda13ba85a8c5acffc81c219270c6da9ed91b2f89e80 done
+#16 naming to docker.io/library/spark-ergo-exl3:d7f8397 done
+#16 unpacking to docker.io/library/spark-ergo-exl3:d7f8397
+#16 unpacking to docker.io/library/spark-ergo-exl3:d7f8397 4.0s done
+#16 DONE 24.7s
+sha256:29638b2c977d9a3f84e8bda13ba85a8c5acffc81c219270c6da9ed91b2f89e80 12303204863
+#10 [4/9] RUN git clone --branch "v0.6.0"       https://github.com/christopherowen/dgx-spark-networking.git /opt/sparknet     && git -C /opt/sparknet checkout b01f350d061a6434c2186df73fa568ab4a9e4aa0     && pip install --no-cache-dir --no-deps --no-build-isolation -e /opt/sparknet     && python3 -c 'from sparknet.oneshot._proxy import load; print("sparknet proxy ABI:", load().roce_abi_version())'
+
+== 02:39:35 c. TP4 shards on spark-dell1
+[shard-tp4 rank=0] 63/63 shards (79.3 GiB written in 327.7s)
+[shard-tp4 rank=0] DONE in 327.7s (in=315.7 GiB -> out=79.3 GiB)
+rank 0: 83 files 136216265538 B
+[shard-tp4 rank=1] 63/63 shards (79.3 GiB written in 390.1s)
+[shard-tp4 rank=1] DONE in 390.1s (in=315.7 GiB -> out=79.3 GiB)
+rank 1: 83 files 136216265538 B
+[shard-tp4 rank=2] 63/63 shards (79.3 GiB written in 394.6s)
+[shard-tp4 rank=2] DONE in 394.6s (in=315.7 GiB -> out=79.3 GiB)
+rank 2: 83 files 136216265538 B
+[shard-tp4 rank=3] 63/63 shards (79.3 GiB written in 393.0s)
+[shard-tp4 rank=3] DONE in 393.0s (in=315.7 GiB -> out=79.3 GiB)
+rank 3: 83 files 136216265538 B
+
+== 03:06:34 d. shards to their ranks
+user@10.0.9.12: Permission denied (publickey,password).
+SHARD COPY FAILED rank 2 -> spark-dell3: 3
+user@10.0.9.13: Permission denied (publickey,password).
+SHARD COPY FAILED rank 3 -> spark-dell2: 3
+SHARD OK rank 0 -> spark-max (83 files)
+
+== 03:14:59 e. image to spark-max, spark-dell3, spark-dell2
+03:15:00 spark-ergo-exl3:d7f8397 spark-dell1 -> spark-max
+Loaded image: spark-ergo-exl3:d7f8397
+03:25:13 spark-ergo-exl3:d7f8397 spark-dell1 -> spark-dell3
+Loaded image: spark-ergo-exl3:d7f8397
+03:29:30 spark-ergo-exl3:d7f8397 spark-dell1 -> spark-dell2
+Loaded image: spark-ergo-exl3:d7f8397
+spark-dell1 4216087a5230
+spark-max 4216087a5230
+spark-dell3 4216087a5230
+spark-dell2 4216087a5230
+
+== 03:33:47 f. drop page cache of staged files
+spark-max.ito.example.edu fadvised 100 files
+Mem:             121           5          88           0          29         116
+spark-dell1 fadvised 396 files
+Mem:             121           5         102           0          15         116
+spark-dell2 fadvised 100 files
+Mem:             121           5          76           0          41         116
+spark-dell3 fadvised 100 files
+Mem:             121           5          75           0          41         115
+STAGE-SE DONE 03:34:02

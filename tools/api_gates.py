@@ -270,6 +270,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["bench", "exact", "reuse", "needle", "longdecode"])
     ap.add_argument("--api-key", default="")
+    ap.add_argument("--api-key-file", default="", help="read the key from this file (keeps it off the command line)")
     ap.add_argument("--url", default="http://127.0.0.1:8888"); ap.add_argument("--model")
     ap.add_argument("--streams", default="1,2,4"); ap.add_argument("--temps", default="0,0.7")
     ap.add_argument("--tokens", type=int, default=256); ap.add_argument("--reps", type=int, default=3)
@@ -288,7 +289,7 @@ def main():
     a = ap.parse_args()
     a.url = a.url.rstrip("/").removesuffix("/v1")
     global API_KEY
-    API_KEY = a.api_key
+    API_KEY = a.api_key or (open(a.api_key_file).read().strip().removeprefix("VLLM_API_KEY=") if a.api_key_file else "")
     try:
         a.model = model_id(a)
         if a.cmd == "exact" and a.tokens == 256:
