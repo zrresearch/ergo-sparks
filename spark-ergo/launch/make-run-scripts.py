@@ -14,6 +14,8 @@ import json, os, shlex, sys
 render, out, lan = sys.argv[1], sys.argv[2], sys.argv[3]
 allow_secopt = os.environ.get("ALLOW_SECOPT") == "1"
 root_in = os.environ.get("ROOT_IN_CONTAINER") == "1"
+nodraft = os.environ.get("NODRAFT") == "1"   # diagnosis variant: no DSpark drafter (no --speculative-config / --draft-kv-pool)
+suffix = "-nodraft" if nodraft else ""
 os.makedirs(out, exist_ok=True)
 for r in json.load(open(render)):
     a = list(r["argv"])
@@ -31,10 +33,13 @@ for r in json.load(open(render)):
     if r["rank"] == 0:
         extra += ["--env-file", "__KEYFILE__"]
         k = a.index("--host"); assert a[k + 1] == "0.0.0.0"; a[k + 1] = lan
+    if nodraft:
+        i = a.index("--speculative-config"); del a[i:i + 2]
+        a = [x for x in a if x != "--draft-kv-pool"]
     a = a[:img] + extra + a[img:]
     body = " ".join(shlex.quote(x) for x in a)
     body = body.replace("'$HOME/", '"$HOME"/\'').replace("__UIDGID__", '"$(id -u):$(id -g)"').replace("__KEYFILE__", '"$HOME"/spark-ergo/api-key.env')
-    open(f"{out}/run-r{r['rank']}.sh", "w").write(
+    open(f"{out}/run-r{r['rank']}{suffix}.sh", "w").write(
         "#!/bin/bash\n# spark-ergo rank %d on %s, rendered by spark-ergo render (tp4-ring-exl3-250) + make-run-scripts.py\nset -euo pipefail\n"
         "mkdir -p \"$HOME\"/spark-ergo-cache/home\ndocker rm -f spark-ergo-r%d >/dev/null 2>&1 || true\nexec %s\n" % (r["rank"], r["node"], r["rank"], body))
     print(r["rank"], r["node"], "ok")

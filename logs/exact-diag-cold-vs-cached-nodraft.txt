@@ -1,0 +1,6 @@
+drafts OFF: cold (never-seen prompt) vs repeated (prefix-cache hit), serial, warm server
+prompt 0: run1 vs run2 DIFF at token 9; run2 vs run3 same
+prompt 1: run1 vs run2 DIFF at token 5; run2 vs run3 same
+prompt 2: run1 vs run2 DIFF at token 132; run2 vs run3 same
+prompt 3: run1 vs run2 DIFF at token 6; run2 vs run3 same
+prompt 4: run1 vs run2 DIFF at token 1; run2 vs run3 same

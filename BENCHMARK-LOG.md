@@ -264,3 +264,62 @@ Model-written, by category (KL mean / top-1):
 - Not run: the 3-pack KL gate is offline (gate_packs.py; Mia 2.50 = KL 0.04136 held-out, 12-11 entry), so no new
   fidelity number here. Raw outputs: logs/suite/spark-ergo-mia250-*.txt, logs/spark-ergo-baseline.log; boot 1 failure
   logs/spark-ergo-baseline.try1.log. Launcher stopped 04:01; all 4 Dells idle.
+
+## 2026-12-12 04:04-04:24 spark-ergo exact-test failure: diagnosis (no code changes, same image and weights)
+
+- Server: the 03:34 baseline setup, restarted through launcher ln-mxk88k7y-6c17e8. Boot A 04:04 (profile as shipped,
+  DSpark K=7 drafts on; healthy in 170 s). Boot B 04:12 (drafts off: the same rendered run scripts minus
+  `--speculative-config` and `--draft-kv-pool`, chosen by `~/spark-ergo/mode`; healthy in 140 s; mode file removed
+  after). Prefix caching on in both (as shipped).
+- Client: tools/exact_diag.py, the 5 exact-test prompts (T=0, seed 7, 160 tokens, server-default reasoning), non-streamed
+  with logprobs and token ids. Runs per pass: serial twice, pairs (0,1)(2,3)(4,0), 5 distinct at once, 2 and 5
+  identical copies of prompt 0 at once. "First diff" = first token id that differs from the first serial run;
+  "margin" = top-1 minus top-2 logprob of the serial run at that token. Every chosen token in every run (serial and
+  concurrent, 13 replies checked: 3 serial, 5 distinct and 5 identical concurrent) is the top-1 of its own returned logprobs: sampling is greedy throughout. Where they
+  differ, the logits themselves differ.
+
+| Condition | Drafts on, pass 1 (cold boot) | Drafts on, pass 2 | Drafts off, pass 1 | Drafts off, pass 2 |
+|---|---|---|---|---|
+| serial vs serial | 4/5 differ (tokens 4-38) | **5/5 same** | 5/5 same* | 5/5 same |
+| 2 concurrent (pairs) | 5/5 differ (tokens 7-29) | 5/5 differ (4-29) | 5/5 differ (3-31) | 5/5 differ (3-21) |
+| 5 distinct concurrent | 5/5 differ (4-53) | 5/5 differ (4-29) | 5/5 differ (7-49) | 5/5 differ (0-58) |
+| 2 identical copies | both differ from serial; differ from each other | same | both differ (token 8); copies equal | differ; copies differ |
+| 5 identical copies | all differ; copies differ | all differ; copies differ | all differ; 4 of 5 equal | all differ at token 8; copies differ later |
+| margin at first diff | 0.09-1.6 | 0.03-4.5 | 0.03-2.0 | 0.03-1.4 |
+
+  *Drafts-off pass 1 was not fully cold: two timed-out attempts had already sent some of its prompts.
+- Pass-1 serial difference = prefix cache, not warm-up: on a warm server, a never-seen prompt run three times gives run 1
+  (cold prefill) != run 2 (prefix-cache hit) for 5/5 prompts (first diff tokens 9, 23, 34, 3, 7 drafts on; 9, 5, 132,
+  6, 1 drafts off), and run 2 == run 3 always (logs/exact-diag-cold-vs-cached*.txt). Warm serial replies were identical
+  across both passes.
+- What changes: wording and choices inside the reasoning, not facts, in every pair read (serial vs 5 concurrent, both
+  boots). Example, prompt 2: "I'll respond with a simple list of the first twelve primes..." vs "I'll respond with the
+  first twelve primes..."; both list the same primes and the same running sum. Prompt 4 (drafts off): one picks a real
+  book (The Left Hand of Darkness), the other weighs a fictional one. No wrong numbers or facts seen in 160 tokens.
+- Likely cause: batch-shape-dependent kernel selection and numerics in spark-ergo's plugin, so a token's logits depend
+  on how many tokens share its forward step (concurrency, verification depth, how much of the prompt the prefix cache
+  covers). Not DSpark: drafts off fails the same way. Evidence (read only, spark-ergo e3ccaf8 vllm_plugin, ExLlamaV3
+  fork 10593655 and sparknet b01f350d in the image):
+  - Dense layers (ergo_exl3_quant.py:161-185): M <= SPARK_ERGO_SM121_FP8_GEMV_MAX_M (8 in this profile) runs the W8A16
+    GEMV on BF16 activations; M > 8 quantizes activations to FP8 per token and runs a CUTLASS FP8 GEMM. The same row
+    gets BF16 or FP8 activations depending on the batch.
+  - Routed MoE (kernels.py:545-600): 1 token and up to the mgemm limit -> exl3_mgemm; exactly 5-6 tokens -> exl3_moe_coop;
+    8..1024 tokens (TP_MOE_FUSED_MIN/MAX) -> exl3_moe_mixedk; prefill -> grouped FP8 prefill. Different kernels with FP16
+    intermediates ("squares up(x) in FP16", kernels.py:102-103). With drafts on, one request verifies 8 tokens per step,
+    so 1 request and 2+ requests already take different paths.
+  - ExLlamaV3 GEMM autotune keyed per row count (kernels.py:205-224, SPARK_ERGO_EXL3_MAX_AUTOTUNE_ROWS=64): each M gets
+    its own timed kernel choice (the same mechanism that made our 3-pack gate differ across hosts on 12-11).
+  - Attention (triton_attn_sm121.py:425-430): 32 split-K softmax segments for <= 2 sequences or <= 9 tokens, 16
+    otherwise; BLOCK_M 64 vs 16 by query length. The FP8 Q scale is a unit constant, so no cross-row amax coupling there
+    (the author's comment says this was done for determinism).
+  - Decode collectives: sparknet one-shot ReduceScatter at T >= 8 (DECODE_RS_MIN_TOKENS), NCCL below. sparknet reduces
+    peers in fixed rank order in FP32 (sparknet/oneshot/_device.py:370-424), so it switches path with T but is not
+    itself nondeterministic.
+  - Identical copies diverging from each other in the same run points to row-position or scheduling effects as well
+    (ExLlamaV3 MoE kernels hand out work with atomic counters, exl3_moe_kernel.cuh:410/642; copies also race for the
+    prefix cache: one prefills cold, the others hit it). Not pinned to one kernel.
+  - Mia's README and spark-ergo's docs make no batch-invariance claim. spark-ergo's own "0 det diffs" gate
+    (eval_gate.py:234-242) repeats each case serially after a priming pass, which on this server is exactly the
+    configuration that is deterministic (warm, serial, prefix-cache hit).
+- Not tested: batch-invariant vLLM settings, prefix caching off, per-kernel isolation (each needs a config experiment;
+  no code was changed). Logs: logs/exact-diag-*.txt and logs/exact-diag/*.json. Server stopped 04:24:36; 4 Dells idle.

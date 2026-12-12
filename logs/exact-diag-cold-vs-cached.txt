@@ -1,0 +1,6 @@
+cold (never-seen prompt) vs immediately repeated (prefix-cache hit), serial, drafts on, warm server
+prompt 0: run1 vs run2 DIFF at token 9; run2 vs run3 same; cached tokens run2 None
+prompt 1: run1 vs run2 DIFF at token 23; run2 vs run3 same; cached tokens run2 None
+prompt 2: run1 vs run2 DIFF at token 34; run2 vs run3 same; cached tokens run2 None
+prompt 3: run1 vs run2 DIFF at token 3; run2 vs run3 same; cached tokens run2 None
+prompt 4: run1 vs run2 DIFF at token 7; run2 vs run3 same; cached tokens run2 None
