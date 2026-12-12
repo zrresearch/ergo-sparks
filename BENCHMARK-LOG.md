@@ -361,8 +361,8 @@ Model-written, by category (KL mean / top-1):
   now equals its repeats (5/5 vs 1/5 with caching on). Cost: within the run-to-run spread of this short check
   (decode -3 % to +1 %, 8K prefill -1 %), but repeated prompts lose their cache hits.
 - Speed costs of the switches (2 reps, so single-stream rows move by about ±10 % between runs of the same build):
-  bi, gemv0, rsoff, seg16, tune1 are within that noise (bi -12 % on 8K prefill); moe1 costs 30-40 % of decode; all costs
-  36-45 % (x1) and 32-39 % (x4); all + drafts off + eager runs at about half of base.
+  bi, gemv0, rsoff, seg16, tune1 are within that noise (bi -12 % on 8K prefill); moe1 costs 25-44 % (x1) and 32-34 % (x4)
+  of decode; all costs 31-37 % (x1) and 32-39 % (x4); all + drafts off + eager costs 51-61 % (x1) and 50-55 % (x4).
 - Where the remaining variance sits (by elimination): kernels without an env switch: the ExLlamaV3 MoE and GEMM kernels
   themselves (work split and scheduling by total rows: atomic work-queue counters in exl3_moe_kernel.cuh:410/642,
   coop/mixedk tiling), the routed-expert grouping across tokens, and NCCL's own algorithm and chunk choice by message
