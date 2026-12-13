@@ -1,0 +1,113 @@
+c488d867deb47c01fdb0838fcd524f1bf22a7b32
+IMAGE=tensorfold-ergo-spark:1e2251bf7376
+#18 0.199 5d7d6b0140005e9ce785522ebf5aac9a24365a9a8d3df83a57988583951965c8  /opt/tf-patches/engine-mul1/0017-ergo-c1-reach.patch
+#18 DONE 0.2s
+
+#19 [runtime 3/5] COPY --from=build /opt/tensorfold/ /opt/tensorfold/
+#19 DONE 0.1s
+
+#20 [runtime 4/5] RUN shopt -s nullglob  && so=$(find /usr/lib /lib -name 'libnccl.so.2*' | head -1)  && test -n "${so}" || { echo "no libnccl.so.2 in runtime image" >&2; exit 1; }  && ver=$( { grep -aoE '[0-9]+\.[0-9]+\.[0-9]+' "${so}" || true; } | { grep -xE '2\.[0-9]+\.[0-9]+' || true; }            | sort -u -t. -k1,1n -k2,2n -k3,3n | tail -1 )  && echo "libnccl: ${so} (${ver:-unknown}), minimum 2.30.0"  && ln -s "/opt/tensorfold/native/bin/tensorfold-native" /usr/local/bin/tensorfold-native  && ln -s "/opt/tensorfold/native/bin/tensorfold-native" /usr/local/bin/tensorfold  && tensorfold-native --version
+#20 0.287 libnccl: /usr/lib/aarch64-linux-gnu/libnccl.so.2.30.7 (2.30.7), minimum 2.30.0
+#20 0.291 tensorfold-native 1.3.8
+#20 DONE 0.3s
+
+#21 [runtime 5/5] WORKDIR /workspace
+#21 DONE 0.0s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 4.2s done
+#22 exporting manifest sha256:9226f3750e7d858061c1e24f25d24c5cc578a2019941341fe1f53c06e91fe53e done
+#22 exporting config sha256:4822b42ad20ed3fff7e1fe6e787ad6ea5681fd76eac7db040baa1a278c175705 done
+#22 exporting attestation manifest sha256:578d020c5b34d9e020fe67776ce5918e3713dfc52ae12dc0135fa21d410895a8 done
+#22 exporting manifest list sha256:70e3579011086b9f0a320b157de49dc5c25ca3d3efb221e3a1867975b84dc551 done
+#22 naming to docker.io/library/tensorfold-ergo-spark:1e2251bf7376 done
+#22 unpacking to docker.io/library/tensorfold-ergo-spark:1e2251bf7376
+#22 unpacking to docker.io/library/tensorfold-ergo-spark:1e2251bf7376 1.0s done
+#22 DONE 5.2s
+sha256:70e3579011086b9f0a320b157de49dc5c25ca3d3efb221e3a1867975b84dc551 2086057971
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.3.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+tf_repo=https://github.com/ashhart/TensorFold.git
+tf_ref=bf1a2eb229fca83bda61125122b22c4edd5a5033
+tf_commit=bf1a2eb229fca83bda61125122b22c4edd5a5033
+tf_version=tensorfold-native 1.3.8
+ergo_codebook=mul1
+zig=0.17.0 cpu=native sm=121 optimize=fast strip=false
+arch=aarch64
+nvcc=V13.3.73
+xgrammar=v0.2.8 97787376faee5ed8466cfad57c99855e4ce2f6aa
+patches=55
+a496fb5624842df20b96c9e29bb1b1bdf0ba01570dcca14c3c81033c7a017aea  /opt/tf-patches/engine/0001-ergo-cuda-tp4-exl3-fp8-kv.patch
+0fc19db4d2922ec73d979d863b8c92b2a283e61165ef85eac277e827ffcd1568  /opt/tf-patches/engine/0002-ergo-perf-tc-attn-q8-exl3-dspark.patch
+940686db7d80e4de6b4951311ff2c98a23e4f3c4cc90c14e44bed740c7773962  /opt/tf-patches/engine/0003-ergo-dspark-8-and-fast-load.patch
+162b89a83ec1dd228fa89314846c8f2356bd7c2550187f12f2fe84c471965f75  /opt/tf-patches/engine/0004-ergo-wave2-dspark-tc-q8-fused-overlap.patch
+0133158933b37efae0bbceccf09b197c58204c09a938e20133baddf2c5e0d53f  /opt/tf-patches/engine/0083-server-extra-eos-and-tool-reject-log.patch
+3594292b40076392a4b77333fced0d810ac9613a5c40d6ea76c857773cb20e03  /opt/tf-patches/engine/0084-ergo-server-reply-markers.patch
+a72a179f54bc32ec5ecaf7ad3ee9c83c3416ed20b1ec5e69ae90c57a96d4ba2b  /opt/tf-patches/engine/0085-ergo-tokenizer-normalized-mask.patch
+43442cde8704f6ebeb2802a30161a515bcf1a4a1e459d8c60e3ad3d8dc0fca7a  /opt/tf-patches/engine/0086-ergo-round1-cpasync-q8tc-blockattn-shared.patch
+aeb6fff94c325b2c9c2290fcbb367c2b78523ba9c457daa9c344d72156d7322f  /opt/tf-patches/engine/0087-ergo-round2-nospill-tbk64-q4dspark-2bucket.patch
+3a77a83e7ae70d820ece54bf326ca70a0536300784a94dfbfaf29b9c9cff5e97  /opt/tf-patches/engine/0088-ergo-round3-mb-pipeline-dnk6s4-fusedrot-smoothcal.patch
+b35148e86adeb2c24a9c9a4edfadfec5566c20124f52ccf9a3d434f1b5574179  /opt/tf-patches/engine/0089-ergo-round4-exl3lop3-2phase-pplan-q8tcm4-fullblock.patch
+20b6df1f7a49c17a7caced9b8c1a3428a29558edfc3d4df5405b0cfe2d4d062a  /opt/tf-patches/engine/0090-ergo-round5-rocesum-exl3pipe-w8a8pf-q4m8-attn.patch
+090913162768954730fb304caceeccb8f327788641fff52693a85bb8300d568b  /opt/tf-patches/engine/0091-ergo-round6-exl3s3-fuseds8-qsmem-attn-m192.patch
+1200ca961b38782f6108774277cc3b82a86a6df65b0c4e8955a6ff03ad082af1  /opt/tf-patches/engine/0092-ergo-round7-rocefuse-i32qk-k6pp-q8swap-costfix.patch
+5cba49e31201cc49299b71f6a19db82f2b5a14f3014bcbab1e6c83b4b2168771  /opt/tf-patches/engine/0093-ergo-round8-fp8qk-rocelead-helddepth-router-q8tc.patch
+e9785e05413e18000598c8007dd200abb21becd230388691d7e9710d273fcab7  /opt/tf-patches/engine/0094-ergo-round9-fp8exl3-w8a8fused-sh36ovlp-markov-spec.patch
+4eaf56c9c40ce55a5e959b10044548d708e86f157af231558734d11bd9a8f92d  /opt/tf-patches/engine/0095-ergo-round10-wqkv-swz-tail512-r1grp-shsamp-cal.patch
+36402e4309c46fd5d3526177942505240c39efdfd548eda6c77d4cf5a32ab5ec  /opt/tf-patches/engine/0096-ergo-round11-exdn128-pipe-fp8pv-distsamp-planfix.patch
+d64166b529c16c72c1791f74af2825acdab7eba17251a222451cf7930f986a03  /opt/tf-patches/engine/0097-ergo-round12-dynexdn-plan32-2bufattn-c4fix-roce.patch
+1cb3d94b12961183c8b80ac41a7fa7486ecbf1b2000970bb09227fe2ed865e27  /opt/tf-patches/engine/0098-ergo-round13-ringroce-attnpipe-bucketfix-dnst2-fusedrtr.patch
+c9f6561ac0889e4fa904a69eec36740c56db902c54a4ab80d1772138de30a505  /opt/tf-patches/engine/0099-ergo-round14-w8a8coal-exl3r1-q8m8-attnbf16-dsparkpipe.patch
+0308baf5789c73e291608098134f93cf6714c80dc7d8a3962de67f2c14df7f92  /opt/tf-patches/engine/0100-ergo-round15-dnk6coal-attnx4-vfp8-w8a8pipe-dsparkk-roce36.patch
+cb3cf04275af62c8ec6336ff2337e40b47ce4d8ec7ab3192c95f9841ee1ec009  /opt/tf-patches/engine/0101-ergo-round16-gumbel-dsparkattn-markovroce-l0l63pipe.patch
+c2d04d35caa2a7cadad6597c4c42c012cfa6f33a7b29c001f21bc26ab7e21c9c  /opt/tf-patches/engine/0102-ergo-round17-prefill-attn-exl3-dist-sampler-roce.patch
+e15381885e6c2566f1ecae59f5e054a7ffbec763d9aab501c0708e3b08e2ce7d  /opt/tf-patches/engine/0103-ergo-round18-exl3-dspark-roce-rs-prefill-pipeline.patch
+967abbdafc27a101636dc3b0388082c62e7b9dd72e5a22c91e3191b902c25b4c  /opt/tf-patches/engine/0104-ergo-round19-roce-rs-mb1split-q4pack-splitk-fp8kv.patch
+a8667a4b1b71e5193b48cc4ee327a49a71e7c15c5ef8e8510ea29807fccf8c6f  /opt/tf-patches/engine/0105-ergo-round20-shup-exl3-q8nt2-roce-markov-drovlp.patch
+65e6c01a3444a1ddd9a24821b1558d0b5b283e33e000dcf52878910d2960d396  /opt/tf-patches/engine/0106-ergo-round21-coupled-gumbel-nuc-q8nt2-roce-attn.patch
+089254f4f4a27a1aced003822056b72a9b8015f51272ed6d16f54c06dbc4e5ba  /opt/tf-patches/engine/0107-ergo-round22-decode-moe-roce-q8pack-exl3s3-samp.patch
+12b659415f4e00234a5587054dfedbe09abb3bf1a135df47b34d09a7ae395d39  /opt/tf-patches/engine/0108-ergo-round23-rej-sampling-roce-exl3s4-q8evict-attn.patch
+2f4a3d21f2505f0559140eac9ca54bd68517d10727cf92be94fbc0891934e7b3  /opt/tf-patches/engine/0109-ergo-round24-dynamic-trees.patch
+2d46d187d7b72002b3f87cdf5a16e661ba9c49a329e563b367b807870e25c9a9  /opt/tf-patches/engine/0110-ergo-round25-deep-trees-qshare-cal.patch
+ce06225174ab13fcb967df05727c778474bb65cdf02e8e90c219af2face0a43a  /opt/tf-patches/engine/0111-ergo-round26-q8-fast-decode-fused-markov-sib.patch
+118179f26a2d186722a07dc832d64bfc01481f68c5f656b1c69c29470c50678e  /opt/tf-patches/engine/0112-ergo-round27-decode-c128opt-nuc-cal-tree.patch
+5284f8908c66c3c86a5c9d82ee51903fa11072c46281815f10b42942edb3d57f  /opt/tf-patches/engine/0113-ergo-round28-dist-nuc-fast-attn-c128-cal.patch
+eaf433c265672d0691fb710ca36c611ac16bfb27523a3e0487049d3205572a11  /opt/tf-patches/engine/0114-ergo-round30-moe-tp4-roce-rs.patch
+e66fddb421ffd4f1a223a18b04adab18847afd1054d14366a25431b9307b8f81  /opt/tf-patches/engine/0115-ergo-round31-tp4-fused-tail-exl3.patch
+3b995d58f8882c0b083df7593f7d1842c0b26ffdff1876200e8cb04a6b294e3c  /opt/tf-patches/engine/0116-ergo-round34-tp4-prefill.patch
+2bbde53abb66f764e5e5c919c89035beab72472c72bbe4ef949921de107d993d  /opt/tf-patches/engine-mul1/0001-ergo-mul1-exl3-support.patch
+1aa0ad70ef776e66c66e4858fc2ab8b573a35fa5225af606061f6584415395c1  /opt/tf-patches/engine-mul1/0002-ergo-round35-mul1-perf.patch
+5b5b9358e46d57f1c60a214878bd814d94b9837e696ab73cf8018e7c155a9f99  /opt/tf-patches/engine-mul1/0003-ergo-round35-mul1-decode-prefill-opt.patch
+da6eb68e95b88b9d93c69c28f07a9d27cef9933c5e18222e9b21459d4235c56c  /opt/tf-patches/engine-mul1/0004-ergo-round36-mul1-opt.patch
+e57e7351816ce68039e37e5a78cd6442a318676c9b7f892b981f871ea1ddf24a  /opt/tf-patches/engine-mul1/0005-ergo-round37-mul1-hstripe-opt.patch
+72df479043adb20e75b10862f36a26d4294bb903c3220a891cc9695b61ca3231  /opt/tf-patches/engine-mul1/0006-ergo-round38-mul1-opt.patch
+078c45fff93774bbe156bc32859696e216883f5fdccc53f9bdedf66fb9ea7362  /opt/tf-patches/engine-mul1/0007-ergo-round39-mul1-opt.patch
+55ad9ce1d686f041e7ce0b49d8802f6b9de029b99bbba4bb07e4c14f080360c9  /opt/tf-patches/engine-mul1/0008-ergo-mul1-k5-25bpw-support.patch
+862ac648c688a1291e4ea084e6c5e0e5bb090612818d34d5015acc5747be634c  /opt/tf-patches/engine-mul1/0009-ergo-round40-decode-t1-opt.patch
+b60f1cafe6b5a201d608da1c3f0edced75a1654eeedec23fa9d43cf99f6212ab  /opt/tf-patches/engine-mul1/0010-ergo-round41-decode-t1-opt.patch
+14963e08ace97248188f66acf99e6be4db7cc563aee50b3d2ea91faa5c144b9a  /opt/tf-patches/engine-mul1/0011-ergo-round42-decode-t1-opt.patch
+ebb51f3ef33c1418d09120c18658b729255b5e020df4424f0f269d8cb7d3cd52  /opt/tf-patches/engine-mul1/0012-ergo-round43-decode-t1-opt.patch
+7975f6e83134effb3f7c3db66e1985693d196799e54cd565b7ac7cce3b117a0a  /opt/tf-patches/engine-mul1/0013-ergo-round44-decode-t1-opt.patch
+783ed2ec41a6d3e482e1c4d47369d9075e015a25730e5101d48ec8dca00c3849  /opt/tf-patches/engine-mul1/0014-ergo-round45-decode-t1-opt.patch
+cbdab6adb3d44ed7ad408c64a4547d403c74b1f91a7dd9e3ecbab7aac256e684  /opt/tf-patches/engine-mul1/0015-ergo-round46-decode-t1-opt.patch
+9a8d6c7982e5485843aff43eccb23ff580ac477208b903174a7cc472b980e782  /opt/tf-patches/engine-mul1/0016-ergo-c1.patch
+5d7d6b0140005e9ce785522ebf5aac9a24365a9a8d3df83a57988583951965c8  /opt/tf-patches/engine-mul1/0017-ergo-c1-reach.patch
+BUILD DONE 09:27:49

@@ -1,0 +1,3 @@
+===== 12:22:04 d-dg-default-1 (bench,prefill,exact)
+Terminated                 RUN=d ~/research/ergo-sparks/mia-tf/compare3.sh dg:-:bench,prefill,exact
+dgpp SKIPPED 12:25: HawkBearPig/Ergo-EXL3-3.08bpw is no longer in any rank's HF cache (preflight: checkpoint missing on all 4 ranks); not restaged. COMPARE DONE 12:25:29

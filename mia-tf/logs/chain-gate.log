@@ -1,0 +1,88 @@
+gate start 12:01:22; tune md5 before cca2d429010a
+2026-12-13 12:01:23 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r0.pt on spark-dell3
+Traceback (most recent call last):
+  File "/ergo/src/gate_packs.py", line 241, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 154, in main
+    make_overlay(a.model, a.overlay, config.num_q_heads * config.head_dim, config.num_kv_heads * config.head_dim, file_of)
+  File "/ergo/src/gate_packs.py", line 54, in make_overlay
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+    ^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 54, in <genexpr>
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+safetensors._safetensors_rust.SafetensorError: File does not contain tensor layers.37.attention.wqkv.suh
+GATE-RUN DONE 2026-12-13 12:01:49 rc 1
+2026-12-13 12:01:49 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r1.pt on spark-dell3
+Traceback (most recent call last):
+  File "/ergo/src/gate_packs.py", line 241, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 154, in main
+    make_overlay(a.model, a.overlay, config.num_q_heads * config.head_dim, config.num_kv_heads * config.head_dim, file_of)
+  File "/ergo/src/gate_packs.py", line 54, in make_overlay
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+    ^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 54, in <genexpr>
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+safetensors._safetensors_rust.SafetensorError: File does not contain tensor layers.37.attention.wqkv.suh
+GATE-RUN DONE 2026-12-13 12:01:57 rc 1
+2026-12-13 12:01:57 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r2.pt on spark-dell3
+Traceback (most recent call last):
+  File "/ergo/src/gate_packs.py", line 241, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 154, in main
+    make_overlay(a.model, a.overlay, config.num_q_heads * config.head_dim, config.num_kv_heads * config.head_dim, file_of)
+  File "/ergo/src/gate_packs.py", line 54, in make_overlay
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+    ^^^^^^^^^^^^^^^^
+  File "/ergo/src/gate_packs.py", line 54, in <genexpr>
+    tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+safetensors._safetensors_rust.SafetensorError: File does not contain tensor layers.37.attention.wqkv.suh
+GATE-RUN DONE 2026-12-13 12:02:05 rc 1
+GATE-PAIR DONE 2026-12-13 12:02:07
+tune md5 after cca2d429010a
+===== 12:02:07 c-se-bi11bf16d-1 (bench,exact)
+12:05:50 healthy after 204 s
+=== 2026-12-13 12:05:50 c-se-bi11bf16d-1 bench
+decode T=0.0 prose x1:   26.74 tok/s total ( 26.74/stream, reps 26.7, 26.7, 26.7)
+decode T=0.0 prose x2:   41.52 tok/s total ( 20.76/stream, reps 41.5, 41.6, 41.0)
+decode T=0.0 prose x4:   65.90 tok/s total ( 16.48/stream, reps 66.3, 65.1, 65.9)
+decode T=0.0 code  x1:   30.82 tok/s total ( 30.82/stream, reps 30.9, 30.8, 30.8)
+decode T=0.0 code  x2:   45.36 tok/s total ( 22.68/stream, reps 46.1, 45.3, 45.4)
+decode T=0.0 code  x4:   66.49 tok/s total ( 16.62/stream, reps 66.5, 67.0, 66.2)
+decode T=0.0 count x1:   29.26 tok/s total ( 29.26/stream, reps 29.3, 29.5, 29.3)
+decode T=0.0 count x2:   47.01 tok/s total ( 23.51/stream, reps 47.2, 46.9, 47.0)
+decode T=0.0 count x4:   73.79 tok/s total ( 18.45/stream, reps 74.1, 73.3, 73.8)
+decode T=1.0 prose x1:   27.08 tok/s total ( 27.08/stream, reps 23.3, 27.1, 33.1)
+decode T=1.0 prose x2:   41.30 tok/s total ( 20.65/stream, reps 39.7, 42.5, 41.3)
+decode T=1.0 prose x4:   62.54 tok/s total ( 15.64/stream, reps 62.5, 62.4, 62.7)
+decode T=1.0 code  x1:   27.81 tok/s total ( 27.81/stream, reps 27.8, 27.8, 33.5)
+decode T=1.0 code  x2:   45.37 tok/s total ( 22.68/stream, reps 42.5, 45.4, 48.4)
+decode T=1.0 code  x4:   66.38 tok/s total ( 16.60/stream, reps 67.2, 66.4, 65.9)
+decode T=1.0 count x1:   29.69 tok/s total ( 29.69/stream, reps 29.5, 29.9, 29.7)
+decode T=1.0 count x2:   46.92 tok/s total ( 23.46/stream, reps 47.5, 46.9, 41.3)
+decode T=1.0 count x4:   66.41 tok/s total ( 16.60/stream, reps 72.5, 66.4, 66.4)
+rc=0
+=== 2026-12-13 12:18:15 c-se-bi11bf16d-1 exact
+serial2  10/10 equal to serial
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 52/52 replies equal to serial
+rc=0
+SUITE DONE c-se-bi11bf16d-1 2026-12-13 12:21:13
+12:21:48 c-se-bi11bf16d-1 stopped
+COMPARE DONE 12:21:48
+CHAIN DONE 12:21:48

@@ -1,0 +1,9 @@
+## exact_max b-mia-default-1 model=Ergo-1.1T tokens=160
+serial2  6/10 equal to serial; DIFF #0(prompt 0)@0 #3(prompt 3)@0 #5(prompt 5)@0 #8(prompt 8)@0
+serial-nodraft 0/10 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 8)@0 #9(prompt 9)@0
+conc8    1/8 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0
+same8    0/8 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 0)@0 #2(prompt 0)@0 #3(prompt 0)@0 #4(prompt 0)@0 #5(prompt 0)@0 #6(prompt 0)@0 #7(prompt 0)@0
+conc10   0/10 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 8)@0 #9(prompt 9)@0
+conc8x2  0/16 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 2)@0 #9(prompt 3)@0 #10(prompt 4)@0 #11(prompt 5)@0 #12(prompt 6)@0 #13(prompt 7)@0 #14(prompt 8)@0 #15(prompt 9)@0
+EXACT_MAX FAIL: 7/62 replies equal to serial
+rc=1

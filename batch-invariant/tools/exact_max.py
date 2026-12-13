@@ -17,9 +17,11 @@ from api_gates import EXACT_PROMPTS
 
 ap = argparse.ArgumentParser(); ap.add_argument("--url"); ap.add_argument("--api-key-file"); ap.add_argument("--tag")
 ap.add_argument("--out", default="~/research/ergo-sparks/batch-invariant/logs/gate"); ap.add_argument("--tokens", type=int, default=160)
+ap.add_argument("--no-logprobs", action="store_true", help="servers without logprobs: compare reply text + completion token count")
+ap.add_argument("--draft-off-field", default="", help='also run serial with {FIELD: false} (TensorFold: "draft")')
 a = ap.parse_args()
-KEY = open(a.api_key_file).read().strip().removeprefix("VLLM_API_KEY=")
-H = {"content-type": "application/json", "authorization": f"Bearer {KEY}"}
+KEY = open(a.api_key_file).read().strip().removeprefix("VLLM_API_KEY=") if a.api_key_file else ""
+H = {"content-type": "application/json"} | ({"authorization": f"Bearer {KEY}"} if KEY else {})
 MODEL = json.load(urllib.request.urlopen(urllib.request.Request(a.url + "/v1/models", headers=H), timeout=60))["data"][0]["id"]
 P = list(EXACT_PROMPTS) + [
     "Explain in four sentences why the sky looks blue at noon and red at sunset.",
@@ -29,10 +31,15 @@ P = list(EXACT_PROMPTS) + [
     "What are three differences between TCP and UDP? Answer as a short bulleted list."]
 
 
-def chat(i):
-    b = {"model": MODEL, "messages": [{"role": "user", "content": P[i]}], "max_tokens": a.tokens, "temperature": 0, "seed": 7,
-         "logprobs": True, "top_logprobs": 1, "return_tokens_as_token_ids": True}
+def chat(i, extra=None):
+    b = {"model": MODEL, "messages": [{"role": "user", "content": P[i]}], "max_tokens": a.tokens, "temperature": 0, "seed": 7}
+    if not a.no_logprobs:
+        b.update({"logprobs": True, "top_logprobs": 1, "return_tokens_as_token_ids": True})
+    b.update(extra or {})
     r = json.load(urllib.request.urlopen(urllib.request.Request(a.url + "/v1/chat/completions", json.dumps(b).encode(), H), timeout=3600))
+    if a.no_logprobs:
+        m = r["choices"][0]["message"]
+        return [(m.get("reasoning_content") or m.get("reasoning") or "") + "\x1e" + (m.get("content") or ""), r["usage"]["completion_tokens"]]
     lp = (r["choices"][0].get("logprobs") or {}).get("content") or []
     # token id and its logprob (the float's repr carries its bits), so equal argmax with different logits fails too
     return [(int(str(t["token"]).split(":", 1)[1]) if str(t["token"]).startswith("token_id:") else t["token"], repr(t["logprob"]))
@@ -51,7 +58,10 @@ def together(ids, stagger=None):
 
 
 ref = {i: chat(i) for i in range(len(P))}
-conds = {"conc8": together(list(range(8))), "same8": together([0] * 8), "conc10": together(list(range(10))),
+conds = {"serial2": [(i, chat(i)) for i in range(len(P))]}
+if a.draft_off_field:
+    conds["serial-nodraft"] = [(i, chat(i, {a.draft_off_field: False})) for i in range(len(P))]
+conds |= {"conc8": together(list(range(8))), "same8": together([0] * 8), "conc10": together(list(range(10))),
          "conc8x2": together(list(range(8)) + list(range(2, 10)), stagger=(8, 2.0))}
 bad = 0; n = 0
 print(f"## exact_max {a.tag} model={MODEL} tokens={a.tokens}")
@@ -60,7 +70,8 @@ for c, rows in conds.items():
     for k, (i, toks) in enumerate(rows):
         n += 1
         if toks != ref[i]:
-            j = next((q for q in range(min(len(toks), len(ref[i]))) if toks[q] != ref[i][q]), min(len(toks), len(ref[i])))
+            x, y = (toks[0], ref[i][0]) if a.no_logprobs else (toks, ref[i])  # text mode: first differing character
+            j = next((q for q in range(min(len(x), len(y))) if x[q] != y[q]), min(len(x), len(y)))
             diffs.append(f"#{k}(prompt {i})@{j}"); bad += 1
     print(f"{c:8s} {len(rows) - len(diffs)}/{len(rows)} equal to serial" + (f"; DIFF {' '.join(diffs)}" if diffs else ""))
 os.makedirs(a.out, exist_ok=True)

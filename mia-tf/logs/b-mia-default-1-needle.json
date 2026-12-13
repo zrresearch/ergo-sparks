@@ -1,0 +1,30 @@
+{
+ "form": "prose",
+ "haystack": "wikitext103-train-head.txt",
+ "code": "0d728f2305",
+ "sentence": "The secret passphrase for the archive is 0d728f2305.",
+ "target_size": 500000,
+ "depth": 0.5,
+ "paragraph": 2372,
+ "paragraphs": 4961,
+ "token_rate": 0.23371590400953943,
+ "overhead": 77.27276792368457,
+ "thinking": "off",
+ "max_tokens": 256,
+ "ttft_s": 495.1938226222992,
+ "found": true,
+ "found_in_reasoning": false,
+ "usage": {
+  "prompt_tokens": 477449,
+  "completion_tokens": 11,
+  "total_tokens": 477460,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "content": "0d728f2305",
+ "reasoning": ""
+}

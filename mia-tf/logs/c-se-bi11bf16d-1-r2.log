@@ -1,0 +1,76 @@
+2026-12-13T19:02:35.978602929Z [spark-ergo] SPARK_ERGO_DSPARK_CACHE_BACKED_BLOCKS=1: DFlashSlidingWindowManager.reachable_block_mask -> cache all backed Pool 1 blocks
+2026-12-13T19:02:35.982806843Z [spark-ergo] SPARK_ERGO_DSPARK_DIST_TOPK=1: DSparkSpeculator._sample_sequential_topk -> distributed local top-k
+2026-12-13T19:02:35.983682980Z [spark-ergo] SPARK_ERGO_BI_SOLO_PREFILL=1: solo prompt steps (batch-invariant scheduling)
+2026-12-13T19:02:35.983701012Z [spark-ergo] SPARK_ERGO_BI_PREFIX_ALIGN=8192: chunk-aligned prefix-cache hits
+2026-12-13T19:02:41.429729905Z (MainProcess pid=1) INFO 12-13 19:02:41 [model.py:770] Resolved architecture: ErgoForCausalLM
+2026-12-13T19:02:41.429751841Z (MainProcess pid=1) INFO 12-13 19:02:41 [model.py:821] Defaulting to tokenizer_mode='ergo' for ErgoForCausalLM
+2026-12-13T19:02:41.430517433Z (MainProcess pid=1) INFO 12-13 19:02:41 [model.py:2376] Using max model len 524288
+2026-12-13T19:02:41.611123857Z (MainProcess pid=1) INFO 12-13 19:02:41 [cache.py:528] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+2026-12-13T19:02:41.611149873Z (MainProcess pid=1) INFO 12-13 19:02:41 [arg_utils.py:2523] Inferred data_parallel_rank 0 from node_rank 2
+2026-12-13T19:02:46.921668490Z (MainProcess pid=1) INFO 12-13 19:02:46 [model.py:770] Resolved architecture: Qwen3DSparkModel
+2026-12-13T19:02:46.921686042Z (MainProcess pid=1) INFO 12-13 19:02:46 [model.py:2376] Using max model len 1048576
+2026-12-13T19:02:46.921687242Z (MainProcess pid=1) INFO 12-13 19:02:46 [speculative.py:1582] Overriding draft model max model len from 1048576 to 524288
+2026-12-13T19:02:46.923101480Z (MainProcess pid=1) INFO 12-13 19:02:46 [scheduler.py:388] Chunked prefill is enabled with max_num_batched_tokens=8192.
+2026-12-13T19:02:46.923549421Z (MainProcess pid=1) WARNING 12-13 19:02:46 [vllm.py:1866] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+2026-12-13T19:02:46.926037429Z (MainProcess pid=1) INFO 12-13 19:02:46 [kernel.py:578] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-13T19:02:47.090728084Z (MainProcess pid=1) WARNING 12-13 19:02:47 [registry.py:295] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+2026-12-13T19:02:47.406802573Z (MainProcess pid=1) INFO 12-13 19:02:47 [compilation.py:429] Enabled custom fusions: norm_quant, act_quant
+2026-12-13T19:02:47.406824125Z (MainProcess pid=1) INFO 12-13 19:02:47 [serve.py:224] Launching vLLM (v0.1.dev26190+g7fd7b0f93.d20261201) headless multiproc executor, with head node address 10.0.9.10:29500 for torch.distributed process group.
+2026-12-13T19:02:47.407833879Z (MainProcess pid=1) INFO 12-13 19:02:47 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+2026-12-13T19:02:51.371679306Z [spark-ergo] SPARK_ERGO_DSPARK_CACHE_BACKED_BLOCKS=1: DFlashSlidingWindowManager.reachable_block_mask -> cache all backed Pool 1 blocks
+2026-12-13T19:02:51.374896154Z [spark-ergo] SPARK_ERGO_DSPARK_DIST_TOPK=1: DSparkSpeculator._sample_sequential_topk -> distributed local top-k
+2026-12-13T19:02:51.375409247Z (VllmWorker-2 pid=75) INFO 12-13 19:02:51 [bi_scheduler.py:140] spark-ergo: SPARK_ERGO_BI_SOLO_PREFILL=1: a step with prompt rows holds one request's chunk only
+2026-12-13T19:02:51.375420879Z [spark-ergo] SPARK_ERGO_BI_SOLO_PREFILL=1: solo prompt steps (batch-invariant scheduling)
+2026-12-13T19:02:51.375955332Z (VllmWorker-2 pid=75) INFO 12-13 19:02:51 [bi_prefix_align.py:81] spark-ergo: SPARK_ERGO_BI_PREFIX_ALIGN=8192: prefix-cache hits rounded down to chunk boundaries
+2026-12-13T19:02:51.375973156Z [spark-ergo] SPARK_ERGO_BI_PREFIX_ALIGN=8192: chunk-aligned prefix-cache hits
+2026-12-13T19:02:51.375974196Z (VllmWorker-2 pid=75) INFO 12-13 19:02:51 [__init__.py:118] Registered model loader `<class 'spark_ergo.vllm_plugin.register.<locals>.DirectModelLoader'>` with load format `direct`
+2026-12-13T19:02:51.383511679Z (Worker pid=75) INFO 12-13 19:02:51 [parallel_state.py:1981] world_size=4 rank=2 local_rank=0 distributed_init_method=tcp://10.0.9.10:29500 backend=nccl
+2026-12-13T19:03:04.066835807Z (Worker pid=75) WARNING 12-13 19:03:04 [symm_mem.py:71] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+2026-12-13T19:03:04.075057407Z (Worker pid=75) WARNING 12-13 19:03:04 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=4.
+2026-12-13T19:03:04.125883709Z (Worker pid=75) WARNING 12-13 19:03:04 [custom_all_reduce.py:227] Custom collectives are disabled because this multi-node group does not share an NVLink fabric.
+2026-12-13T19:03:05.564076456Z (Worker pid=75) INFO 12-13 19:03:05 [sparknet_comm.py:122] spark-ergo: skipped EP device communicator for EXL3 TP MoE
+2026-12-13T19:03:05.569608541Z (Worker pid=75) INFO 12-13 19:03:05 [parallel_state.py:2461] rank 2 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 2, ETP rank 2, EP rank 2, EPLB rank N/A
+2026-12-13T19:03:06.065925500Z (Worker pid=75) INFO 12-13 19:03:06 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+2026-12-13T19:03:06.160245230Z (Worker_TP2 pid=75) INFO 12-13 19:03:06 [model_runner.py:419] Loading model from scratch...
+2026-12-13T19:03:06.258855994Z (Worker_TP2 pid=75) INFO 12-13 19:03:06 [deep_gemm.py:263] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+2026-12-13T19:03:06.261124768Z (Worker_TP2 pid=75) INFO 12-13 19:03:06 [deep_gemm.py:290] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+2026-12-13T19:03:06.261144528Z (Worker_TP2 pid=75) INFO 12-13 19:03:06 [deep_gemm.py:198] DeepGEMM E8M0 enabled on current platform.
+2026-12-13T19:03:09.203743120Z (Worker_TP2 pid=75) INFO 12-13 19:03:09 [base_loader.py:100] Initializing model took 3.042467 seconds
+2026-12-13T19:03:55.002062680Z [spark-ergo] fast-loaded 16/74 weight shards in 45.8s
+2026-12-13T19:04:09.983925515Z [spark-ergo] fast-loaded 32/74 weight shards in 60.8s
+2026-12-13T19:04:25.095991930Z [spark-ergo] fast-loaded 48/74 weight shards in 75.9s
+2026-12-13T19:04:40.024681568Z [spark-ergo] fast-loaded 64/74 weight shards in 90.8s
+2026-12-13T19:04:49.635429311Z [spark-ergo] fast-loaded 74/74 weight shards in 100.4s
+2026-12-13T19:04:49.662711597Z [spark-ergo] prefill_long_ctx: {'attn_prefill_mode': (['reverse', 'splitkv2'], True), 'layer0_wire_ar': 2, 'fused_residual_norm_all': True}
+2026-12-13T19:04:49.664477644Z [spark-ergo] flash_prefill_fp8_sm121 installed=True {'p_mode': 'fp8', 'stages': 3, 'splits': None, 'min_tokens': 256, 'max_splits': 2}
+2026-12-13T19:04:49.726983787Z [spark-ergo] installed target INT8 LM head: shape=(65536, 8192) (512.0 MiB, out_dtype=torch.float16, shared with DSpark, freed_bf16=True)
+2026-12-13T19:04:49.845074062Z (Worker_TP2 pid=75) INFO 12-13 19:04:49 [default_loader.py:570] Loading weights took 1195962.65 seconds
+2026-12-13T19:04:50.064514865Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [eagle3_utils.py:30] Using Eagle3 auxiliary layers from config: (2, 17, 32, 47, 62)
+2026-12-13T19:04:50.065457593Z (Worker_TP2 pid=75) WARNING 12-13 19:04:50 [vllm.py:1866] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+2026-12-13T19:04:50.065484601Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [kernel.py:578] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-13T19:04:50.065963885Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [kernel.py:578] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-13T19:04:50.066482546Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [kernel.py:578] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-13T19:04:50.350802279Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [base_loader.py:100] Initializing model took 0.283839 seconds
+2026-12-13T19:04:50.353925154Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [weight_utils.py:1082] Filesystem type for checkpoints: NFS4. Checkpoint size: 6.03 GiB. Available RAM: 18.48 GiB.
+2026-12-13T19:04:50.353945890Z (Worker_TP2 pid=75) INFO 12-13 19:04:50 [weight_utils.py:1043] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+2026-12-13T19:04:53.459724614Z (Worker_TP2 pid=75) INFO 12-13 19:04:53 [default_loader.py:570] Loading weights took 3.11 seconds
+2026-12-13T19:04:53.494863158Z [spark-ergo] draft FP8 LM head reusing shared target 8-bit LM head (0 extra MiB)
+2026-12-13T19:04:53.511248180Z (Worker_TP2 pid=75) INFO 12-13 19:04:53 [weight_utils.py:1015] Prefetching checkpoint files: 10% (1/1)
+2026-12-13T19:04:53.511663431Z (Worker_TP2 pid=75) INFO 12-13 19:04:53 [weight_utils.py:1038] Prefetching checkpoint files into page cache finished in 3.16s
+2026-12-13T19:04:53.530333817Z (Worker_TP2 pid=75) INFO 12-13 19:04:53 [model_runner.py:459] Model loading took 90.17 GiB memory and 107.374636 seconds
+2026-12-13T19:04:53.693344524Z (Worker_TP2 pid=75) WARNING 12-13 19:04:53 [registry.py:295] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+2026-12-13T19:04:55.128745356Z /usr/local/lib/python3.14/dist-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+2026-12-13T19:04:55.128831629Z   return func(*args, **kwargs)
+2026-12-13T19:05:00.173519203Z [spark-ergo] SPARK_ERGO_DSPARK_DIST_TOPK=1: distributed local top-k (tp=4, k=4096, shard_w=65536, vocab=262144, out=torch.float32, persistent -inf buffer=on)
+2026-12-13T19:05:00.557525400Z (Worker_TP2 pid=75) INFO 12-13 19:05:00 [gpu_worker.py:759] Initial free memory 112.99 GiB, reserved 8.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+2026-12-13T19:05:00.603719189Z [spark-ergo] post-profile_run cache flush: cuda free 1.73 GiB -> 5.26 GiB
+2026-12-13T19:05:01.965468424Z (Worker_TP2 pid=75) INFO 12-13 19:05:01 [kernel_warmup.py:298] JIT kernel warmup starting.
+2026-12-13T19:05:02.042130650Z (Worker_TP2 pid=75) INFO 12-13 19:05:02 [kernel_warmup.py:308] JIT kernel warmup finished in 0.08s.
+2026-12-13T19:05:02.168378853Z (Worker_TP2 pid=75) INFO 12-13 19:05:02 [kernel_warmup.py:401] Skipping FlashInfer autotune because it is disabled.
+2026-12-13T19:05:06.804490937Z (Worker_TP2 pid=75) INFO 12-13 19:05:06 [speculator.py:179] Capturing model for DSpark speculator...
+2026-12-13T19:05:19.683773747Z /usr/local/lib/python3.14/dist-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+2026-12-13T19:05:19.683859315Z   return func(*args, **kwargs)
+2026-12-13T19:05:22.221393591Z [spark-ergo] prefill Stage C N-chunk active (T=2048, chunks=[1024, 1024])
+2026-12-13T19:05:46.117346318Z (Worker_TP2 pid=75) INFO 12-13 19:05:46 [model_runner.py:1283] Graph capturing finished in 41 secs, took -1.99 GiB
+2026-12-13T19:05:46.124250519Z (Worker_TP2 pid=75) INFO 12-13 19:05:46 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+2026-12-13T19:05:50.630464070Z (Worker_TP2 pid=75) WARNING 12-13 19:05:50 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.

@@ -1,0 +1,8 @@
+## exact_max se-bi11-1 model=amazon-ergo-tp4-ring-exl3-250 tokens=160
+serial2  10/10 equal to serial
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 52/52 replies equal to serial
+rc=0

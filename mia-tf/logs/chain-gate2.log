@@ -1,0 +1,355 @@
+gate start 12:25:34; tune md5 before cca2d429010a
+2026-12-13 12:25:35 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r0.pt on spark-dell3
+overlay /ergo/overlay-ergo-11t-exl3-25bpw-mul1: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.03256 top-1 0.8848
+passage/ref-heldout.pt#1: n 512 KL 0.03903 top-1 0.8809
+passage/ref-heldout.pt#2: n 512 KL 0.04287 top-1 0.8750
+passage/ref-heldout.pt#3: n 512 KL 0.04574 top-1 0.8984
+passage/ref-heldout.pt#4: n 512 KL 0.03857 top-1 0.8828
+passage/ref-heldout.pt#5: n 512 KL 0.02832 top-1 0.9590
+passage/ref-heldout.pt#6: n 512 KL 0.02845 top-1 0.9199
+passage/ref-heldout.pt#7: n 512 KL 0.02882 top-1 0.8984
+chat/chat-1: n 512 KL 0.25617 top-1 0.8262
+chat/chat-2: n 512 KL 0.28403 top-1 0.8496
+chat/chat-3: n 512 KL 0.28279 top-1 0.8379
+chat/chat-4: n 244 KL 0.08227 top-1 0.9221
+chat/chat-5: n 512 KL 0.21041 top-1 0.8535
+chat/chat-6: n 512 KL 0.22180 top-1 0.8535
+code/code-1: n 512 KL 0.12129 top-1 0.8945
+code/code-2: n 512 KL 0.13497 top-1 0.9004
+code/code-3: n 512 KL 0.18768 top-1 0.8906
+code/code-4: n 512 KL 0.20064 top-1 0.8789
+code/code-5: n 512 KL 0.09841 top-1 0.9336
+code/code-6: n 512 KL 0.18670 top-1 0.8555
+code_edit/code_edit-1: n 512 KL 0.14279 top-1 0.8926
+code_edit/code_edit-2: n 512 KL 0.08775 top-1 0.9102
+code_edit/code_edit-3: n 512 KL 0.19309 top-1 0.8516
+math/math-1: n 512 KL 0.13507 top-1 0.9297
+math/math-2: n 448 KL 0.10942 top-1 0.9308
+math/math-3: n 512 KL 0.09231 top-1 0.9297
+math/math-4: n 512 KL 0.11909 top-1 0.9219
+math/math-5: n 512 KL 0.09510 top-1 0.9434
+tools/tools-1: n 124 KL 0.10441 top-1 0.9435
+tools/tools-2: n 72 KL 0.09303 top-1 0.9444
+tools/tools-3: n 451 KL 0.09571 top-1 0.9002
+tools/tools-4: n 330 KL 0.09399 top-1 0.9455
+tools/tools-5: n 111 KL 0.05434 top-1 0.9550
+tools/tools-6: n 157 KL 0.05958 top-1 0.9427
+writing/writing-1: n 512 KL 0.22778 top-1 0.8652
+writing/writing-2: n 512 KL 0.23478 top-1 0.8340
+writing/writing-3: n 512 KL 0.27017 top-1 0.8438
+writing/writing-4: n 512 KL 0.21361 top-1 0.8613
+          chat: n   2804 KL mean 0.23636 median 0.02746 p99 2.8265 top-1 0.8509 ppl ref 1.7369 pack 1.9348
+          code: n   3072 KL mean 0.15495 median 0.00230 p99 2.1733 top-1 0.8923 ppl ref 1.5676 pack 1.6959
+     code_edit: n   1536 KL mean 0.14121 median 0.01055 p99 1.8365 top-1 0.8848 ppl ref 1.6671 pack 1.8033
+          math: n   2496 KL mean 0.11021 median 0.00002 p99 1.8303 top-1 0.9311 ppl ref 1.3106 pack 1.3732
+       passage: n   4096 KL mean 0.03554 median 0.01583 p99 0.2486 top-1 0.8999 ppl ref 6.2871 pack 6.2716
+         tools: n   1245 KL mean 0.08772 median 0.00006 p99 1.1776 top-1 0.9293 ppl ref 1.5218 pack 1.6082
+       writing: n   2048 KL mean 0.23658 median 0.02740 p99 2.9312 top-1 0.8511 ppl ref 1.7197 pack 1.9642
+           ALL: n  17297 KL mean 0.13702 median 0.00863 p99 2.0733 top-1 0.8901 ppl ref 2.1892 pack 2.3346
+GATE-RUN DONE 2026-12-13 12:31:41 rc 0
+2026-12-13 12:31:42 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r1.pt on spark-dell3
+overlay /ergo/overlay-ergo-11t-exl3-25bpw-mul1: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.03256 top-1 0.8848
+passage/ref-heldout.pt#1: n 512 KL 0.03903 top-1 0.8809
+passage/ref-heldout.pt#2: n 512 KL 0.04287 top-1 0.8750
+passage/ref-heldout.pt#3: n 512 KL 0.04574 top-1 0.8984
+passage/ref-heldout.pt#4: n 512 KL 0.03857 top-1 0.8828
+passage/ref-heldout.pt#5: n 512 KL 0.02832 top-1 0.9590
+passage/ref-heldout.pt#6: n 512 KL 0.02845 top-1 0.9199
+passage/ref-heldout.pt#7: n 512 KL 0.02882 top-1 0.8984
+chat/chat-1: n 512 KL 0.25617 top-1 0.8262
+chat/chat-2: n 512 KL 0.28403 top-1 0.8496
+chat/chat-3: n 512 KL 0.28279 top-1 0.8379
+chat/chat-4: n 244 KL 0.08227 top-1 0.9221
+chat/chat-5: n 512 KL 0.21041 top-1 0.8535
+chat/chat-6: n 512 KL 0.22180 top-1 0.8535
+code/code-1: n 512 KL 0.12129 top-1 0.8945
+code/code-2: n 512 KL 0.13497 top-1 0.9004
+code/code-3: n 512 KL 0.18768 top-1 0.8906
+code/code-4: n 512 KL 0.20064 top-1 0.8789
+code/code-5: n 512 KL 0.09841 top-1 0.9336
+code/code-6: n 512 KL 0.18670 top-1 0.8555
+code_edit/code_edit-1: n 512 KL 0.14279 top-1 0.8926
+code_edit/code_edit-2: n 512 KL 0.08775 top-1 0.9102
+code_edit/code_edit-3: n 512 KL 0.19309 top-1 0.8516
+math/math-1: n 512 KL 0.13507 top-1 0.9297
+math/math-2: n 448 KL 0.10942 top-1 0.9308
+math/math-3: n 512 KL 0.09231 top-1 0.9297
+math/math-4: n 512 KL 0.11909 top-1 0.9219
+math/math-5: n 512 KL 0.09510 top-1 0.9434
+tools/tools-1: n 124 KL 0.10441 top-1 0.9435
+tools/tools-2: n 72 KL 0.09303 top-1 0.9444
+tools/tools-3: n 451 KL 0.09571 top-1 0.9002
+tools/tools-4: n 330 KL 0.09399 top-1 0.9455
+tools/tools-5: n 111 KL 0.05434 top-1 0.9550
+tools/tools-6: n 157 KL 0.05958 top-1 0.9427
+writing/writing-1: n 512 KL 0.22778 top-1 0.8652
+writing/writing-2: n 512 KL 0.23478 top-1 0.8340
+writing/writing-3: n 512 KL 0.27017 top-1 0.8438
+writing/writing-4: n 512 KL 0.21361 top-1 0.8613
+          chat: n   2804 KL mean 0.23636 median 0.02746 p99 2.8265 top-1 0.8509 ppl ref 1.7369 pack 1.9348
+          code: n   3072 KL mean 0.15495 median 0.00230 p99 2.1733 top-1 0.8923 ppl ref 1.5676 pack 1.6959
+     code_edit: n   1536 KL mean 0.14121 median 0.01055 p99 1.8365 top-1 0.8848 ppl ref 1.6671 pack 1.8033
+          math: n   2496 KL mean 0.11021 median 0.00002 p99 1.8303 top-1 0.9311 ppl ref 1.3106 pack 1.3732
+       passage: n   4096 KL mean 0.03554 median 0.01583 p99 0.2486 top-1 0.8999 ppl ref 6.2871 pack 6.2716
+         tools: n   1245 KL mean 0.08772 median 0.00006 p99 1.1776 top-1 0.9293 ppl ref 1.5218 pack 1.6082
+       writing: n   2048 KL mean 0.23658 median 0.02740 p99 2.9312 top-1 0.8511 ppl ref 1.7197 pack 1.9642
+           ALL: n  17297 KL mean 0.13702 median 0.00863 p99 2.0733 top-1 0.8901 ppl ref 2.1892 pack 2.3346
+GATE-RUN DONE 2026-12-13 12:37:45 rc 0
+2026-12-13 12:37:46 gate miav2 ergo-11t-exl3-25bpw-mul1 -> runs/gate-miav2-both-r2.pt on spark-dell3
+overlay /ergo/overlay-ergo-11t-exl3-25bpw-mul1: 64 files
+renamed 129280
+relu2(u/4) in 63 MoE blocks
+layer 0: nonfinite 0
+layer 1: nonfinite 0
+layer 2: nonfinite 0
+layer 3: nonfinite 0
+layer 4: nonfinite 0
+layer 5: nonfinite 0
+layer 6: nonfinite 0
+layer 7: nonfinite 0
+layer 8: nonfinite 0
+layer 9: nonfinite 0
+layer 10: nonfinite 0
+layer 11: nonfinite 0
+layer 12: nonfinite 0
+layer 13: nonfinite 0
+layer 14: nonfinite 0
+layer 15: nonfinite 0
+layer 16: nonfinite 0
+layer 17: nonfinite 0
+layer 18: nonfinite 0
+layer 19: nonfinite 0
+layer 20: nonfinite 0
+layer 21: nonfinite 0
+layer 22: nonfinite 0
+layer 23: nonfinite 0
+layer 24: nonfinite 0
+layer 25: nonfinite 0
+layer 26: nonfinite 0
+layer 27: nonfinite 0
+layer 28: nonfinite 0
+layer 29: nonfinite 0
+layer 30: nonfinite 0
+layer 31: nonfinite 0
+layer 32: nonfinite 0
+layer 33: nonfinite 0
+layer 34: nonfinite 0
+layer 35: nonfinite 0
+layer 36: nonfinite 0
+layer 37: nonfinite 0
+layer 38: nonfinite 0
+layer 39: nonfinite 0
+layer 40: nonfinite 0
+layer 41: nonfinite 0
+layer 42: nonfinite 0
+layer 43: nonfinite 0
+layer 44: nonfinite 0
+layer 45: nonfinite 0
+layer 46: nonfinite 0
+layer 47: nonfinite 0
+layer 48: nonfinite 0
+layer 49: nonfinite 0
+layer 50: nonfinite 0
+layer 51: nonfinite 0
+layer 52: nonfinite 0
+layer 53: nonfinite 0
+layer 54: nonfinite 0
+layer 55: nonfinite 0
+layer 56: nonfinite 0
+layer 57: nonfinite 0
+layer 58: nonfinite 0
+layer 59: nonfinite 0
+layer 60: nonfinite 0
+layer 61: nonfinite 0
+layer 62: nonfinite 0
+layer 63: nonfinite 0
+passage/ref-heldout.pt#0: n 512 KL 0.03256 top-1 0.8848
+passage/ref-heldout.pt#1: n 512 KL 0.03903 top-1 0.8809
+passage/ref-heldout.pt#2: n 512 KL 0.04287 top-1 0.8750
+passage/ref-heldout.pt#3: n 512 KL 0.04574 top-1 0.8984
+passage/ref-heldout.pt#4: n 512 KL 0.03857 top-1 0.8828
+passage/ref-heldout.pt#5: n 512 KL 0.02832 top-1 0.9590
+passage/ref-heldout.pt#6: n 512 KL 0.02845 top-1 0.9199
+passage/ref-heldout.pt#7: n 512 KL 0.02882 top-1 0.8984
+chat/chat-1: n 512 KL 0.25617 top-1 0.8262
+chat/chat-2: n 512 KL 0.28403 top-1 0.8496
+chat/chat-3: n 512 KL 0.28279 top-1 0.8379
+chat/chat-4: n 244 KL 0.08227 top-1 0.9221
+chat/chat-5: n 512 KL 0.21041 top-1 0.8535
+chat/chat-6: n 512 KL 0.22180 top-1 0.8535
+code/code-1: n 512 KL 0.12129 top-1 0.8945
+code/code-2: n 512 KL 0.13497 top-1 0.9004
+code/code-3: n 512 KL 0.18768 top-1 0.8906
+code/code-4: n 512 KL 0.20064 top-1 0.8789
+code/code-5: n 512 KL 0.09841 top-1 0.9336
+code/code-6: n 512 KL 0.18670 top-1 0.8555
+code_edit/code_edit-1: n 512 KL 0.14279 top-1 0.8926
+code_edit/code_edit-2: n 512 KL 0.08775 top-1 0.9102
+code_edit/code_edit-3: n 512 KL 0.19309 top-1 0.8516
+math/math-1: n 512 KL 0.13507 top-1 0.9297
+math/math-2: n 448 KL 0.10942 top-1 0.9308
+math/math-3: n 512 KL 0.09231 top-1 0.9297
+math/math-4: n 512 KL 0.11909 top-1 0.9219
+math/math-5: n 512 KL 0.09510 top-1 0.9434
+tools/tools-1: n 124 KL 0.10441 top-1 0.9435
+tools/tools-2: n 72 KL 0.09303 top-1 0.9444
+tools/tools-3: n 451 KL 0.09571 top-1 0.9002
+tools/tools-4: n 330 KL 0.09399 top-1 0.9455
+tools/tools-5: n 111 KL 0.05434 top-1 0.9550
+tools/tools-6: n 157 KL 0.05958 top-1 0.9427
+writing/writing-1: n 512 KL 0.22778 top-1 0.8652
+writing/writing-2: n 512 KL 0.23478 top-1 0.8340
+writing/writing-3: n 512 KL 0.27017 top-1 0.8438
+writing/writing-4: n 512 KL 0.21361 top-1 0.8613
+          chat: n   2804 KL mean 0.23636 median 0.02746 p99 2.8265 top-1 0.8509 ppl ref 1.7369 pack 1.9348
+          code: n   3072 KL mean 0.15495 median 0.00230 p99 2.1733 top-1 0.8923 ppl ref 1.5676 pack 1.6959
+     code_edit: n   1536 KL mean 0.14121 median 0.01055 p99 1.8365 top-1 0.8848 ppl ref 1.6671 pack 1.8033
+          math: n   2496 KL mean 0.11021 median 0.00002 p99 1.8303 top-1 0.9311 ppl ref 1.3106 pack 1.3732
+       passage: n   4096 KL mean 0.03554 median 0.01583 p99 0.2486 top-1 0.8999 ppl ref 6.2871 pack 6.2716
+         tools: n   1245 KL mean 0.08772 median 0.00006 p99 1.1776 top-1 0.9293 ppl ref 1.5218 pack 1.6082
+       writing: n   2048 KL mean 0.23658 median 0.02740 p99 2.9312 top-1 0.8511 ppl ref 1.7197 pack 1.9642
+           ALL: n  17297 KL mean 0.13702 median 0.00863 p99 2.0733 top-1 0.8901 ppl ref 2.1892 pack 2.3346
+GATE-RUN DONE 2026-12-13 12:43:52 rc 0
+kl: identical (17297 positions)
+top1: identical (17297 positions)
+nll_ref: identical (17297 positions)
+nll_model: identical (17297 positions)
+seq: identical (17297 positions)
+DETERMINISTIC: identical
+GATE-PAIR DONE 2026-12-13 12:43:55
+tune md5 after cca2d429010a
+GATE CHAIN DONE 12:43:55

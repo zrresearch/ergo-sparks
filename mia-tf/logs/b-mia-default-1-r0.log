@@ -1,0 +1,976 @@
+2026-12-13T17:23:43.815160625Z 
+2026-12-13T17:23:43.815204241Z ==========
+2026-12-13T17:23:43.815207265Z == CUDA ==
+2026-12-13T17:23:43.815209009Z ==========
+2026-12-13T17:23:43.819039027Z 
+2026-12-13T17:23:43.819057123Z CUDA Version 13.3.1
+2026-12-13T17:23:43.821159972Z 
+2026-12-13T17:23:43.821179940Z Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+2026-12-13T17:23:43.822070277Z 
+2026-12-13T17:23:43.822083189Z This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+2026-12-13T17:23:43.822084533Z By pulling and using the container, you accept the terms and conditions of this license:
+2026-12-13T17:23:43.822085605Z https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+2026-12-13T17:23:43.822086437Z 
+2026-12-13T17:23:43.822087237Z A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+2026-12-13T17:23:43.837344844Z 
+2026-12-13T17:23:44.249243102Z info: tp bootstrap: rank 0 listens on 10.0.9.10:29587 (TF_TP_LISTEN to change)
+2026-12-13T17:23:47.690081194Z info: p2p: rank 0 of 4: NCCL's init log is at /tmp/tf-p2p-FxU4nL/nccl.log until startup diagnostics finish; if this rank stops before then, that file holds NCCL's last lines
+2026-12-13T17:23:48.078095967Z info: [tensorfold] tp roce: rocep1s0f0 GID 5 (10.0.9.10), MTU enum 5, 3 queue pairs
+2026-12-13T17:23:48.088049284Z info: [tensorfold] tp roce: roceP2p1s0f0 GID 5 (10.0.9.10), MTU enum 5, 3 queue pairs
+2026-12-13T17:23:48.109045437Z info: [tensorfold] tp roce: rank 0 -> rank 1: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T17:23:48.111254670Z info: [tensorfold] tp roce: rank 0 -> rank 2: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T17:23:48.114086768Z info: [tensorfold] tp roce: rank 0 -> rank 3: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T17:23:48.114114496Z info: [tensorfold] tp roce: rank 0 registered region 0xf6d196bfe000 len 20979712; HCA 0 lkey 0x17d08a rkey 0x17d08a; HCA 1 lkey 0x19aaa6 rkey 0x19aaa6; rank 1 region 0xf91b5da44000 rkey 0x17f3b1/0x196f6e; rank 2 region 0xfd407e2fc000 rkey 0x181ad7/0x19a9a7; rank 3 region 0xfe80cf31c000 rkey 0x1822df/0x19dddb
+2026-12-13T17:23:48.257741299Z info: p2p: rank 0 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+2026-12-13T17:23:48.257763555Z info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+2026-12-13T17:23:48.257765987Z info: p2p: NCCL transport (this rank's connections): rank 3 NET/IB (4 connections); rank 1 NET/IB (4 connections)
+2026-12-13T17:23:48.257768003Z info: [tensorfold] tp: rank 0 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+2026-12-13T17:23:48.258163059Z info: [tensorfold] tp: plan link rank 0 pinned to CPU 15
+2026-12-13T17:23:48.382748893Z info: ergo load: shard 1/69 (0.00 GiB uploaded, dense=q8)
+2026-12-13T17:24:07.512985653Z info: ergo load: shard 10/69 (10.99 GiB uploaded, dense=q8)
+2026-12-13T17:25:00.178058210Z info: ergo load: shard 20/69 (23.49 GiB uploaded, dense=q8)
+2026-12-13T17:25:56.340180320Z info: ergo load: shard 30/69 (35.99 GiB uploaded, dense=q8)
+2026-12-13T17:26:51.668108174Z info: ergo load: shard 40/69 (48.49 GiB uploaded, dense=q8)
+2026-12-13T17:27:46.869264014Z info: ergo load: shard 50/69 (60.99 GiB uploaded, dense=q8)
+2026-12-13T17:28:41.867695268Z info: ergo load: shard 60/69 (73.49 GiB uploaded, dense=q8)
+2026-12-13T17:29:33.729266110Z info: ergo load: shard 69/69 (84.74 GiB uploaded, dense=q8)
+2026-12-13T17:29:41.524471669Z info: ergo load: rank 0/4 ready in 353.1s (86.36 GiB data, 86.75 GiB reserved, dense=q8, moe=tp4-hstripe, shared_in=0/63)
+2026-12-13T17:29:50.705947590Z info: ergo dspark: loaded /dspark in 6.57s (2.30 GiB total, q4+fcq8+lmq4+fused+tc, 0.69 GiB rotS8 KV, win=65536, ring=70656, draft_block=8, verify_block=9, causal=on, conf_head=on, tap_shift=0)
+2026-12-13T17:29:50.794261028Z info: ergo ready: TP=4, context=524288, slots=4, Q5 KV=11.29 GiB/rank, roce_max=1024 KiB, dspark=on
+2026-12-13T17:30:48.684128886Z info: ergo costs raw (direct): w1=43.01 w2=52.49 w3=60.11 w4=63.83 w5=69.79 w6=74.28 w7=79.01 w8=81.71 w9=84.52 ms
+2026-12-13T17:31:55.245404007Z info: ergo dspark causal K costs (S1, pos=256, raw): K3=5.76 K4=5.75 K6=5.92 K8=6.29 ms
+2026-12-13T17:31:55.545574564Z info: ergo dspark causal K costs (S2, pos=256, raw): K3=5.74 K4=5.97 K6=6.44 K8=6.69 ms
+2026-12-13T17:31:55.860653874Z info: ergo dspark causal K costs (S3, pos=256, raw): K3=6.10 K4=6.29 K6=6.61 K8=7.04 ms
+2026-12-13T17:31:56.223677508Z info: ergo dspark causal K costs (S4, pos=256, raw): K3=6.92 K4=7.14 K6=8.07 K8=9.32 ms
+2026-12-13T17:31:56.309609901Z info: ergo dspark causal K ref (S1, pos=1024): K4=5.95 K8=6.33 ms
+2026-12-13T17:31:56.401934133Z info: ergo dspark causal K ref (S2, pos=1024): K4=5.98 K8=6.97 ms
+2026-12-13T17:31:56.501890751Z info: ergo dspark causal K ref (S4, pos=1024): K4=6.62 K8=7.62 ms
+2026-12-13T17:32:21.061656733Z info: ergo shared S2 raw: w2=52.59 w4=64.54 w6=75.10 w8=80.95 w10=90.42 w12=96.29 w16=105.33 w18=117.13 ms
+2026-12-13T17:32:21.061710589Z info: ergo shared S2 smooth: w2=52.59 w4=64.54 w6=75.10 w8=82.76 w10=90.42 w12=97.10 w16=110.46 w18=117.13 ms
+2026-12-13T17:32:30.485235711Z info: ergo shared S3 raw: w3=59.12 w6=73.65 w9=85.21 w12=95.00 w16=108.55 w20=121.59 w24=129.58 ms
+2026-12-13T17:32:30.485273727Z info: ergo shared S4 smooth: w4=63.81 w8=82.47 w12=95.84 w16=108.66 w20=121.47 w24=132.49 w32=146.97 w36=154.22 ms
+2026-12-13T17:32:30.485276959Z info: ergo costs (measured, distinct tokens): w1=43.01 w2=52.49 w3=60.11 w4=64.95 w5=69.79 w6=74.40 w7=79.01 w8=82.27 w9=85.53 ms, draft=5.92 ms (S2=6.69 S3=7.04 S4=9.32)
+2026-12-13T17:32:30.485279663Z info: ergo shared costs: sh2=52.59 sh4=64.04 sh8=82.47 sh12=95.84 sh16=108.66 sh20=121.47 sh24=132.49 sh32=146.97 sh36=154.22 ms
+2026-12-13T17:32:30.504409825Z [tensorfold] chat template: the --chat-template file
+2026-12-13T17:32:30.722366098Z [tensorfold] prompt chunks of up to 4,096 tokens, cut at replies 1+ tokens apart
+2026-12-13T17:32:30.737766484Z [tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 102.31 GiB; 4 streams at once, 0.00 GiB each at a 524288-token window (fp8 caches), of 1.7 GiB left after a 6.5 GiB reserve; prompts in passes of up to 4096 rows, no prompt cache; own glue kernels
+2026-12-13T17:32:30.737975284Z [tensorfold] profile: stable; registered overrides: none
+2026-12-13T17:32:30.737977204Z [tensorfold] serving Ergo-1.1T at http://10.0.0.11:8000/v1 (sampling: temperature 1.0, top_p 0.99; drafts: MTP + copies, draft KV 746127360 bytes, fp8, per rank; context: 524288; loaded in 526.9s)
+2026-12-13T17:32:30.737978308Z [tensorfold] request limits: images none, videos none; context 524288 tokens; reply at most 524287 tokens (4096 without max_tokens); tools accepted, tool_choice "required" refused
+2026-12-13T17:32:30.737979332Z [tensorfold] thinking on (the chat template's default): replies reason in reasoning_content before the answer in content, and max_tokens counts both. --no-thinking turns it off; a request can send chat_template_kwargs {"enable_thinking": false}
+2026-12-13T17:32:34.649553384Z [tensorfold] 10.0.0.11 "GET /health HTTP/1.1" 200 - key=unauthenticated
+2026-12-13T17:32:37.026747904Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:32:37.030402016Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:32:40.511170506Z [tensorfold] 10.0.0.1 "GET /health HTTP/1.1" 200 - key=unauthenticated
+2026-12-13T17:32:40.562545406Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 200 - key=env-1
+2026-12-13T17:32:40.626889826Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:32:48.848922593Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:32:48.848941873Z [tensorfold] done chatcmpl-da5f82e2219230d7431e0029ef3ac1df prompt=65 cached=0 thinking=True effort=none tokens=256 sha=cb205a16969d finish=length rounds=110 accepted=145/289 ttft=0.517 decode=7.756 elapsed=8.273 queued=0.000 tok/s=32.9
+2026-12-13T17:32:48.893040116Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:32:52.034944020Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:32:52.038620965Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:32:55.937958694Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:32:55.938016502Z [tensorfold] done chatcmpl-14440a30cda7317468dfdb405e4f9c98 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=b474b63b2613 finish=length rounds=87 accepted=168/291 ttft=0.383 decode=6.703 elapsed=7.086 queued=0.000 tok/s=38.0
+2026-12-13T17:32:55.969873752Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:02.761978276Z [tensorfold] done chatcmpl-17f7e1d3cd18a78fda96a0ae333f5244 prompt=66 cached=0 thinking=True effort=none tokens=256 sha=2c142d2d6ecd finish=length rounds=78 accepted=177/341 ttft=0.326 decode=6.497 elapsed=6.823 queued=0.000 tok/s=39.3
+2026-12-13T17:33:02.779689301Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:07.019860300Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:07.023725980Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:10.417454293Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:10.417488245Z [tensorfold] done chatcmpl-fb9ce43a8efa32567760c3a4dabe4a0d prompt=70 cached=0 thinking=True effort=none tokens=256 sha=3991f20d8291 finish=length rounds=98 accepted=157/321 ttft=0.313 decode=7.341 elapsed=7.654 queued=0.000 tok/s=34.7
+2026-12-13T17:33:10.422359782Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:18.244801658Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:18.244835578Z [tensorfold] done chatcmpl-31284ca4ad518a613ad02b4ed394405b prompt=70 cached=0 thinking=True effort=none tokens=256 sha=9a3c7a9476de finish=length rounds=108 accepted=147/283 ttft=0.292 decode=7.534 elapsed=7.826 queued=0.000 tok/s=33.8
+2026-12-13T17:33:18.249062266Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:22.027763275Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:22.032653195Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:26.100073592Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:26.100103016Z [tensorfold] done chatcmpl-3abb8a118062b48209477a1e020bf13b prompt=70 cached=0 thinking=True effort=none tokens=256 sha=9a3c7a9476de finish=length rounds=108 accepted=147/283 ttft=0.298 decode=7.556 elapsed=7.854 queued=0.000 tok/s=33.8
+2026-12-13T17:33:26.102386568Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:26.102415528Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:36.198753879Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:36.198789735Z [tensorfold] done chatcmpl-067e26b8aa83867a783bb1939fa01a89 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=6cf5e5389274 finish=length rounds=100 accepted=155/271 ttft=0.301 decode=9.796 elapsed=10.097 queued=0.000 tok/s=26.0
+2026-12-13T17:33:36.375080833Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:36.375103937Z [tensorfold] done chatcmpl-df935bf9cd9cfd164cadb4342ed85a5c prompt=70 cached=0 thinking=True effort=none tokens=256 sha=ff438810a8a1 finish=length rounds=103 accepted=152/276 ttft=0.600 decode=9.673 elapsed=10.273 queued=0.000 tok/s=26.4
+2026-12-13T17:33:36.377611665Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:36.377636593Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:37.018869075Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:37.022744099Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:46.739259959Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:46.739292839Z [tensorfold] done chatcmpl-2ac71cf6a67c9642b1b689a91f28715b prompt=70 cached=0 thinking=True effort=none tokens=256 sha=30b7f18cf881 finish=length rounds=102 accepted=153/303 ttft=0.596 decode=9.766 elapsed=10.361 queued=0.000 tok/s=26.1
+2026-12-13T17:33:47.532076654Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:47.532100270Z [tensorfold] done chatcmpl-fa012d044944429939d06d3612827af2 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=e4c007b24766 finish=length rounds=114 accepted=141/288 ttft=0.288 decode=10.866 elapsed=11.155 queued=0.000 tok/s=23.5
+2026-12-13T17:33:47.534467246Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:47.534492494Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:52.026726264Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:52.030625304Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:33:57.485464279Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:57.485495767Z [tensorfold] done chatcmpl-c179135bdd0c2e07ee3b2dfd0eced6bd prompt=70 cached=0 thinking=True effort=none tokens=256 sha=034934bb2698 finish=length rounds=111 accepted=144/256 ttft=0.309 decode=9.642 elapsed=9.951 queued=0.000 tok/s=26.4
+2026-12-13T17:33:58.273809051Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:33:58.273838555Z [tensorfold] done chatcmpl-5698bebdfa5111086a5a4e035bcf762e prompt=70 cached=0 thinking=True effort=none tokens=256 sha=71102e2e277c finish=length rounds=124 accepted=131/198 ttft=0.607 decode=10.132 elapsed=10.739 queued=0.000 tok/s=25.2
+2026-12-13T17:33:58.276109035Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:58.276130955Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:58.277492635Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:33:58.277516939Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:07.019946251Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:07.023715723Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:11.117278230Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:11.117312790Z [tensorfold] done chatcmpl-5825b9f6e7cf59ea8886f144e1e733f4 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=97f8299660dd finish=length rounds=93 accepted=162/250 ttft=0.893 decode=11.948 elapsed=12.841 queued=0.296 tok/s=21.3
+2026-12-13T17:34:11.790454273Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:11.790478961Z [tensorfold] done chatcmpl-dea4ede964efe91e32ed93c3a41bb5ed prompt=70 cached=0 thinking=True effort=none tokens=256 sha=b978e11e862c finish=length rounds=100 accepted=155/263 ttft=0.297 decode=13.217 elapsed=13.515 queued=0.001 tok/s=19.3
+2026-12-13T17:34:11.883787301Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:11.883810581Z [tensorfold] done chatcmpl-b16953af7796756355ea3fcedd72f63e prompt=70 cached=0 thinking=True effort=none tokens=256 sha=2a729e5c4f37 finish=length rounds=101 accepted=154/278 ttft=1.194 decode=12.413 elapsed=13.607 queued=0.295 tok/s=20.5
+2026-12-13T17:34:13.031992211Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:13.032022931Z [tensorfold] done chatcmpl-ebe44be7cadcfe4df7e84bbca38d0829 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=54264fbd6723 finish=length rounds=119 accepted=136/239 ttft=0.595 decode=14.161 elapsed=14.756 queued=0.000 tok/s=18.0
+2026-12-13T17:34:13.034162579Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:13.034193315Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:13.035096387Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:13.035124195Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:21.605743088Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:21.609476992Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:22.002529166Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:22.005457950Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:25.347693705Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:25.347724969Z [tensorfold] done chatcmpl-782a5a2407cb9cd8aa63c8e91784665c prompt=70 cached=0 thinking=True effort=none tokens=256 sha=f38f013b3654 finish=length rounds=88 accepted=167/266 ttft=0.894 decode=11.420 elapsed=12.313 queued=0.000 tok/s=22.3
+2026-12-13T17:34:26.728316346Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:26.728388778Z [tensorfold] done chatcmpl-72f336a8a7c0f5482201e37c399ca5e1 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=faec7f4fa930 finish=length rounds=100 accepted=155/273 ttft=0.298 decode=13.396 elapsed=13.694 queued=0.001 tok/s=19.0
+2026-12-13T17:34:27.451867156Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:27.451899972Z [tensorfold] done chatcmpl-cb2d685419491ef001d7c277f7d77205 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=2a991cfbbdbe finish=length rounds=109 accepted=146/249 ttft=1.190 decode=13.227 elapsed=14.417 queued=0.000 tok/s=19.3
+2026-12-13T17:34:28.024194424Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:28.024224920Z [tensorfold] done chatcmpl-ebbad7524f4cc7fdc5f51b06741d47c3 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=f5af88d0f036 finish=length rounds=118 accepted=137/238 ttft=0.596 decode=14.393 elapsed=14.990 queued=0.001 tok/s=17.7
+2026-12-13T17:34:28.026066088Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:28.026094120Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:28.026505496Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:28.026764264Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:37.029762934Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:37.035429222Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:40.788948636Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:40.788998717Z [tensorfold] done chatcmpl-98ac38479333da23b3b14eb57723ba9c prompt=70 cached=0 thinking=True effort=none tokens=256 sha=5952f5d3b155 finish=length rounds=92 accepted=163/258 ttft=0.302 decode=12.461 elapsed=12.763 queued=0.001 tok/s=20.5
+2026-12-13T17:34:41.295972140Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:41.295999820Z [tensorfold] done chatcmpl-534edb0410136870de8575dceaccba54 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=316f94c11c32 finish=length rounds=97 accepted=158/239 ttft=1.200 decode=12.068 elapsed=13.269 queued=0.000 tok/s=21.1
+2026-12-13T17:34:42.033962371Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:42.034054771Z [tensorfold] done chatcmpl-c2455de668a701967f7937f1bed96cde prompt=70 cached=0 thinking=True effort=none tokens=256 sha=563c3ce7a99b finish=length rounds=106 accepted=149/271 ttft=0.902 decode=13.106 elapsed=14.008 queued=0.000 tok/s=19.5
+2026-12-13T17:34:42.480261248Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:42.480298160Z [tensorfold] done chatcmpl-71f10381484822886272c2745d4b74a1 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=3d9f48c75336 finish=length rounds=113 accepted=142/228 ttft=0.602 decode=13.852 elapsed=14.454 queued=0.001 tok/s=18.4
+2026-12-13T17:34:42.485948368Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:49.106987442Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:49.107023906Z [tensorfold] done chatcmpl-c0df40cb513878e35e9f21555423e5c7 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=681dd2fb542e finish=length rounds=79 accepted=176/294 ttft=0.306 decode=6.319 elapsed=6.625 queued=0.000 tok/s=40.4
+2026-12-13T17:34:49.111621714Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:34:52.026738354Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:52.030690291Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:34:55.735519781Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:34:55.735552629Z [tensorfold] done chatcmpl-e29c3f7f5444ab7ec9a0050b714ecf4c prompt=76 cached=0 thinking=True effort=none tokens=256 sha=681dd2fb542e finish=length rounds=79 accepted=176/294 ttft=0.307 decode=6.319 elapsed=6.626 queued=0.000 tok/s=40.4
+2026-12-13T17:34:55.740824901Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:02.379009579Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:02.379036523Z [tensorfold] done chatcmpl-d45f486e17e3eacd4b37401c45d674a7 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=e35cb2d459f1 finish=length rounds=79 accepted=176/301 ttft=0.305 decode=6.336 elapsed=6.641 queued=0.000 tok/s=40.2
+2026-12-13T17:35:02.382725019Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:02.382941339Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:07.022855542Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:07.026698614Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:11.256774402Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:11.256800290Z [tensorfold] done chatcmpl-3d6e1f3f5396e531de722493c99e4b20 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=00b843c51200 finish=length rounds=78 accepted=177/278 ttft=0.318 decode=8.559 elapsed=8.877 queued=0.000 tok/s=29.8
+2026-12-13T17:35:12.403449498Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:12.403476314Z [tensorfold] done chatcmpl-7bea9300a50281256dd6f30cfd570439 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=f8708d9121ee finish=length rounds=92 accepted=163/321 ttft=0.628 decode=9.392 elapsed=10.020 queued=0.314 tok/s=27.2
+2026-12-13T17:35:12.405785930Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:12.405816714Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:22.017727971Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:22.021638771Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:22.286517320Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:22.286567976Z [tensorfold] done chatcmpl-373382928f7ed62debb4b9a72e53de17 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=44854e84f1d0 finish=length rounds=89 accepted=166/275 ttft=0.311 decode=9.571 elapsed=9.881 queued=0.000 tok/s=26.6
+2026-12-13T17:35:22.500976300Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:22.501015516Z [tensorfold] done chatcmpl-b59388750b25525b7ca6a5c6eaf59e74 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=9c61ff507b8c finish=length rounds=92 accepted=163/307 ttft=0.626 decode=9.468 elapsed=10.095 queued=0.000 tok/s=26.9
+2026-12-13T17:35:22.501832028Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:22.502115708Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:31.373131708Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:31.373175180Z [tensorfold] done chatcmpl-c0c5bca59a401a3c7d02eaba8fad12cd prompt=76 cached=0 thinking=True effort=none tokens=256 sha=00b843c51200 finish=length rounds=78 accepted=177/278 ttft=0.311 decode=8.561 elapsed=8.871 queued=0.000 tok/s=29.8
+2026-12-13T17:35:32.511566733Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:32.511595373Z [tensorfold] done chatcmpl-fea71780041744c3ec944732c7918bcf prompt=76 cached=0 thinking=True effort=none tokens=256 sha=f8708d9121ee finish=length rounds=92 accepted=163/321 ttft=0.622 decode=9.388 elapsed=10.009 queued=0.000 tok/s=27.2
+2026-12-13T17:35:32.513149133Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:32.513344941Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:32.514106765Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:32.514127949Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:37.031079372Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:37.035744828Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:46.126619417Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:46.126680121Z [tensorfold] done chatcmpl-de63f73c9d70767f9df24d784f36cfa1 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=4110cbb39c81 finish=length rounds=91 accepted=164/281 ttft=0.319 decode=13.294 elapsed=13.613 queued=0.001 tok/s=19.2
+2026-12-13T17:35:46.248479114Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:46.248553802Z [tensorfold] done chatcmpl-dde7413d4772204b2c1614c43247ea78 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=e113a1e803e5 finish=length rounds=92 accepted=163/273 ttft=0.948 decode=12.786 elapsed=13.734 queued=0.000 tok/s=19.9
+2026-12-13T17:35:46.665621567Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:46.665653679Z [tensorfold] done chatcmpl-c15c05aac5630308c4a2454723d8a637 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=9ae155a94a31 finish=length rounds=96 accepted=159/293 ttft=0.633 decode=13.519 elapsed=14.152 queued=0.001 tok/s=18.9
+2026-12-13T17:35:47.368344326Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:35:47.368429110Z [tensorfold] done chatcmpl-3d7f75ee1283346774b8b06a5ffbec50 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=3763e072fbba finish=length rounds=105 accepted=150/277 ttft=1.268 decode=13.586 elapsed=14.854 queued=0.000 tok/s=18.8
+2026-12-13T17:35:47.370405350Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:47.370453718Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:47.370533238Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:47.370899702Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:35:52.031727523Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:35:52.036485715Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:00.815032486Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:00.815096438Z [tensorfold] done chatcmpl-5bf135ef073be1175a274b836257e876 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=beab5088e7d9 finish=length rounds=88 accepted=167/273 ttft=0.629 decode=12.815 elapsed=13.444 queued=0.001 tok/s=19.9
+2026-12-13T17:36:01.465985626Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:01.466021834Z [tensorfold] done chatcmpl-c5e9cd00611f451ca1db308ab043eb0e prompt=76 cached=0 thinking=True effort=none tokens=256 sha=8dbb823f0a43 finish=length rounds=94 accepted=161/269 ttft=0.320 decode=13.775 elapsed=14.095 queued=0.001 tok/s=18.5
+2026-12-13T17:36:01.466025194Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:01.466027914Z [tensorfold] done chatcmpl-a654a719f214e9280f942861c342202b prompt=76 cached=0 thinking=True effort=none tokens=256 sha=506902fadfd0 finish=length rounds=94 accepted=161/279 ttft=0.942 decode=13.152 elapsed=14.094 queued=0.000 tok/s=19.4
+2026-12-13T17:36:01.466030426Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:01.466050074Z [tensorfold] done chatcmpl-43428c7392dbfa4faa41c6f36a610a8a prompt=76 cached=0 thinking=True effort=none tokens=256 sha=c4e77d3d54fb finish=length rounds=94 accepted=161/282 ttft=1.260 decode=12.834 elapsed=14.094 queued=0.000 tok/s=19.9
+2026-12-13T17:36:01.466629178Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:01.466836666Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:01.467226826Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:01.467408826Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:07.034798201Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:07.038478681Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:14.933121189Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:14.933224437Z [tensorfold] done chatcmpl-61ca3963cee3f4d3893aba82c23a97d7 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=0c4ebf9563d7 finish=length rounds=89 accepted=166/253 ttft=0.314 decode=13.152 elapsed=13.466 queued=0.001 tok/s=19.4
+2026-12-13T17:36:14.933228901Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:14.933231653Z [tensorfold] done chatcmpl-ec02e77301cf2e7c8c271971315442a7 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=cc1e414ab7ff finish=length rounds=89 accepted=166/273 ttft=1.252 decode=12.214 elapsed=13.466 queued=0.000 tok/s=20.9
+2026-12-13T17:36:15.010865302Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:15.010895222Z [tensorfold] done chatcmpl-4dfc01bac2a699bc89089bdd786e2699 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=fbd44c2e5c28 finish=length rounds=90 accepted=165/271 ttft=0.622 decode=12.921 elapsed=13.544 queued=0.001 tok/s=19.7
+2026-12-13T17:36:15.362858486Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:15.362908358Z [tensorfold] done chatcmpl-3f011e8f5d4d2ea26901892fb89ca4b1 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=2ef6a1351e3a finish=length rounds=95 accepted=160/274 ttft=0.931 decode=12.965 elapsed=13.895 queued=0.000 tok/s=19.7
+2026-12-13T17:36:15.364656934Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:22.030825936Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:22.035625840Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:22.587899504Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:22.587943312Z [tensorfold] done chatcmpl-ce52e76a334004952f7b5cc843135f38 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=0274280d98c6 finish=length rounds=85 accepted=170/339 ttft=0.301 decode=6.923 elapsed=7.224 queued=0.000 tok/s=36.8
+2026-12-13T17:36:22.590590624Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:28.949643470Z [tensorfold] done chatcmpl-ef6691f6a040b7264705d5f437fb913d prompt=71 cached=0 thinking=True effort=none tokens=256 sha=ba0fc1c1e1ff finish=length rounds=71 accepted=184/342 ttft=0.299 decode=6.061 elapsed=6.360 queued=0.000 tok/s=42.1
+2026-12-13T17:36:28.954231918Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:36.553863228Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:36.553930124Z [tensorfold] done chatcmpl-ce6e4269811751ec3d8cf009b540c20e prompt=71 cached=0 thinking=True effort=none tokens=256 sha=d948991fc1c1 finish=length rounds=89 accepted=166/367 ttft=0.299 decode=7.303 elapsed=7.602 queued=0.000 tok/s=34.9
+2026-12-13T17:36:36.556112028Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:36.556381004Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:37.029666443Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:37.034606859Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:46.197019856Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:46.197081808Z [tensorfold] done chatcmpl-824bed576623e444b643a471b2b5b432 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=db6e90bbb344 finish=length rounds=88 accepted=167/306 ttft=0.616 decode=9.024 elapsed=9.640 queued=0.000 tok/s=28.3
+2026-12-13T17:36:46.243210336Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:46.243265120Z [tensorfold] done chatcmpl-691183e39888573429b8e7682d9977d2 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=b220032ef50f finish=length rounds=89 accepted=166/317 ttft=0.310 decode=9.377 elapsed=9.687 queued=0.000 tok/s=27.2
+2026-12-13T17:36:46.246775392Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:46.246878384Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:52.030666266Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:52.035451946Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:36:54.050731547Z [tensorfold] done chatcmpl-b099369f5bf50e65a34d25c4980aeccd prompt=71 cached=0 thinking=True effort=none tokens=256 sha=a3e3a4c1b808 finish=length rounds=69 accepted=186/292 ttft=0.596 decode=7.208 elapsed=7.804 queued=0.297 tok/s=35.4
+2026-12-13T17:36:55.773748781Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:36:55.773798845Z [tensorfold] done chatcmpl-ae6f20f14c4f108134c3252fe84ce54a prompt=71 cached=0 thinking=True effort=none tokens=256 sha=4bb0f835cd84 finish=length rounds=90 accepted=165/319 ttft=0.300 decode=9.229 elapsed=9.530 queued=0.000 tok/s=27.6
+2026-12-13T17:36:55.775436765Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:36:55.775469901Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:05.266926579Z [tensorfold] done chatcmpl-89de05682f262567d4112abc29273474 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=c519f139977c finish=length rounds=85 accepted=170/323 ttft=0.306 decode=9.186 elapsed=9.492 queued=0.000 tok/s=27.8
+2026-12-13T17:37:05.718153854Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:05.718183870Z [tensorfold] done chatcmpl-f8c72a0af254a22bf285d3073ea16656 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=58775d3619f0 finish=length rounds=91 accepted=164/324 ttft=0.614 decode=9.328 elapsed=9.943 queued=0.000 tok/s=27.3
+2026-12-13T17:37:05.720210638Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:05.720496414Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:05.720762190Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:05.721384398Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:07.030757008Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:07.036403488Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:17.281358930Z [tensorfold] done chatcmpl-5f0f30d6ed4105163a8cfdb7403164a1 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=890f3e27ffca finish=length rounds=76 accepted=179/280 ttft=0.901 decode=10.660 elapsed=11.560 queued=0.000 tok/s=23.9
+2026-12-13T17:37:18.726292734Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:18.726425774Z [tensorfold] done chatcmpl-ea2a2f80f3978ef6a281b494be44b9d1 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=080fc3c15fae finish=length rounds=88 accepted=167/284 ttft=1.208 decode=11.797 elapsed=13.005 queued=0.000 tok/s=21.6
+2026-12-13T17:37:18.833673148Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:18.833702460Z [tensorfold] done chatcmpl-866058ed5793b0ca0f91ecf3c7039d75 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=7cb31fbbd513 finish=length rounds=89 accepted=166/282 ttft=0.295 decode=12.818 elapsed=13.113 queued=0.001 tok/s=19.9
+2026-12-13T17:37:18.990348090Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:18.990428298Z [tensorfold] done chatcmpl-527b399b390302f1ad4fccc2a468ec2e prompt=71 cached=0 thinking=True effort=none tokens=256 sha=e6c3d510a800 finish=length rounds=91 accepted=164/296 ttft=0.593 decode=12.677 elapsed=13.270 queued=0.001 tok/s=20.1
+2026-12-13T17:37:18.991907562Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:18.992160058Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:18.992702330Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:18.992901802Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:22.030901055Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:22.035694638Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:29.391456172Z [tensorfold] done chatcmpl-efce7cceab91aa254e0eb8f603bc9790 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=7dfee7a5c19e finish=length rounds=66 accepted=189/268 ttft=0.309 decode=10.091 elapsed=10.399 queued=0.001 tok/s=25.3
+2026-12-13T17:37:30.508955721Z [tensorfold] done chatcmpl-1d7ef2a60b0fdf84bc29a9aadd9985ba prompt=71 cached=0 thinking=True effort=none tokens=256 sha=2105b6a971fd finish=length rounds=74 accepted=181/281 ttft=1.220 decode=10.296 elapsed=11.516 queued=0.000 tok/s=24.8
+2026-12-13T17:37:31.402862506Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:31.402912730Z [tensorfold] done chatcmpl-98a8b7b194120524f413eb48684bf8b3 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=1235e779b781 finish=length rounds=83 accepted=172/280 ttft=0.916 decode=11.494 elapsed=12.410 queued=0.000 tok/s=22.2
+2026-12-13T17:37:32.406686937Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:32.406740201Z [tensorfold] done chatcmpl-0e1104e180559b06504f9ec19eff7ed6 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=062bd7694ab5 finish=length rounds=96 accepted=159/300 ttft=0.607 decode=12.808 elapsed=13.414 queued=0.001 tok/s=19.9
+2026-12-13T17:37:32.410849721Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:32.411103353Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:32.411876585Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:32.412396745Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:37.029807879Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:37.034552375Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:43.447959997Z [tensorfold] done chatcmpl-fabadc4c865dc05acd50c93d874c6b65 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=b117e7854e2e finish=length rounds=70 accepted=185/268 ttft=0.896 decode=10.140 elapsed=11.036 queued=0.296 tok/s=25.1
+2026-12-13T17:37:45.048345997Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:45.048383869Z [tensorfold] done chatcmpl-dd62348137100d1b8f45f6bcca64c0fc prompt=71 cached=0 thinking=True effort=none tokens=256 sha=9fc1135dbac3 finish=length rounds=83 accepted=172/310 ttft=0.300 decode=12.341 elapsed=12.640 queued=0.000 tok/s=20.7
+2026-12-13T17:37:45.490335060Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:45.490357284Z [tensorfold] done chatcmpl-71bb8ced161872156c840a39e761fc06 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=de26a254a5f5 finish=length rounds=87 accepted=168/303 ttft=1.203 decode=11.875 elapsed=13.078 queued=0.295 tok/s=21.5
+2026-12-13T17:37:46.535618335Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:46.535644159Z [tensorfold] done chatcmpl-0d5740e83d786a56d0d7ed8d004b381d prompt=71 cached=0 thinking=True effort=none tokens=256 sha=eccd2fb6e61c finish=length rounds=100 accepted=155/319 ttft=0.598 decode=13.526 elapsed=14.124 queued=0.296 tok/s=18.9
+2026-12-13T17:37:46.539730734Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:37:52.028856187Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:52.032544987Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:37:55.912891812Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:37:55.912922132Z [tensorfold] done chatcmpl-ea30b3f059044de9bc8b3973b607bd65 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=905f17cc276e finish=length rounds=108 accepted=147/382 ttft=0.293 decode=9.083 elapsed=9.376 queued=0.000 tok/s=28.1 seed=0
+2026-12-13T17:37:55.918197332Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:03.737985021Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:03.738017933Z [tensorfold] done chatcmpl-961c0070f116023a9dfe86d9362bd880 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=3ee7ed2f2dfd finish=length rounds=102 accepted=153/331 ttft=0.300 decode=7.523 elapsed=7.823 queued=0.000 tok/s=33.9 seed=100
+2026-12-13T17:38:03.742929357Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:07.034916923Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:07.038756971Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:12.479619983Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:12.479658815Z [tensorfold] done chatcmpl-7aa4022f62049d30bac9aef65c3b07d9 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=8d64e6f6d673 finish=length rounds=106 accepted=149/432 ttft=0.294 decode=8.445 elapsed=8.739 queued=0.000 tok/s=30.2 seed=200
+2026-12-13T17:38:12.484064127Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:12.484141359Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:22.030947915Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:22.035667770Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:25.280070237Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:25.280132013Z [tensorfold] done chatcmpl-e1cf0b49fcbd2256b94835f5fa2c1fd4 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=2199a2ddf47a finish=length rounds=90 accepted=165/442 ttft=0.591 decode=12.205 elapsed=12.796 queued=0.298 tok/s=20.9 seed=1
+2026-12-13T17:38:25.595790916Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:25.595821828Z [tensorfold] done chatcmpl-782585186801be36b5cdc2432c00ffb2 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=4e9cd6efbbd9 finish=length rounds=95 accepted=160/449 ttft=0.295 decode=12.819 elapsed=13.115 queued=0.000 tok/s=19.9 seed=0
+2026-12-13T17:38:25.598002788Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:25.598060676Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:35.201134131Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:35.201170051Z [tensorfold] done chatcmpl-7f148ed79f44409c0da202f082401da6 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=4c2f1f17ef12 finish=length rounds=92 accepted=163/294 ttft=0.610 decode=8.993 elapsed=9.603 queued=0.000 tok/s=28.4 seed=101
+2026-12-13T17:38:36.703057764Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:36.703085220Z [tensorfold] done chatcmpl-efe175b7d7939c9bf23bdb49cee2be2e prompt=70 cached=0 thinking=True effort=none tokens=256 sha=e66c477e8651 finish=length rounds=115 accepted=140/277 ttft=0.308 decode=10.797 elapsed=11.105 queued=0.000 tok/s=23.6 seed=100
+2026-12-13T17:38:36.705503316Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:36.705565412Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:37.027499498Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:37.038283193Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:47.611838625Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:47.611864545Z [tensorfold] done chatcmpl-df1599ed235d318bf1fea1a440253ed4 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=db3297087b46 finish=length rounds=116 accepted=139/251 ttft=0.595 decode=10.311 elapsed=10.906 queued=0.000 tok/s=24.7 seed=200
+2026-12-13T17:38:47.665469759Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:38:47.665488607Z [tensorfold] done chatcmpl-fdfe1fe77ebb0cb65e842306ffecddbd prompt=70 cached=0 thinking=True effort=none tokens=256 sha=debb53f3cb09 finish=length rounds=117 accepted=138/246 ttft=0.299 decode=10.662 elapsed=10.960 queued=0.000 tok/s=23.9 seed=201
+2026-12-13T17:38:47.668129839Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:47.668151951Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:47.668364079Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:47.668745615Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:38:52.029983722Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:38:52.034585722Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:04.664716501Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:04.664784885Z [tensorfold] done chatcmpl-6041b0c4b4c880711db46364a339744e prompt=70 cached=0 thinking=True effort=none tokens=256 sha=0bcd9e11bc78 finish=length rounds=116 accepted=139/262 ttft=0.299 decode=16.698 elapsed=16.997 queued=0.001 tok/s=15.3 seed=0
+2026-12-13T17:39:04.664788517Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:04.664791221Z [tensorfold] done chatcmpl-de2f4a44f23e5682fe897512aa8fe8e5 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=0ed83c9909b1 finish=length rounds=116 accepted=139/265 ttft=0.904 decode=16.093 elapsed=16.996 queued=0.000 tok/s=15.8 seed=3
+2026-12-13T17:39:05.477678199Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:05.477708071Z [tensorfold] done chatcmpl-d2996076da51be4e8de94dd30d0efbe2 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=7aee54f0753f finish=length rounds=127 accepted=128/293 ttft=0.599 decode=17.211 elapsed=17.809 queued=0.001 tok/s=14.8 seed=1
+2026-12-13T17:39:05.581627987Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:05.581659715Z [tensorfold] done chatcmpl-40a12648ade72c351b6d9bd7bb0588bc prompt=70 cached=0 thinking=True effort=none tokens=256 sha=c77a65b6e6a8 finish=length rounds=129 accepted=126/247 ttft=1.207 decode=16.705 elapsed=17.913 queued=0.000 tok/s=15.3 seed=2
+2026-12-13T17:39:05.583492051Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:05.583690915Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:05.583916451Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:05.584301507Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:07.024814797Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:07.028619501Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:19.586301174Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:19.586341110Z [tensorfold] done chatcmpl-8820317067440fefa778d70ea707b096 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=a13ffd49001d finish=length rounds=102 accepted=153/239 ttft=0.591 decode=13.411 elapsed=14.002 queued=0.001 tok/s=19.0 seed=101
+2026-12-13T17:39:19.586344310Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:19.586393318Z [tensorfold] done chatcmpl-7401b4478ea0774cd0dbb7b1d57e7a1a prompt=70 cached=0 thinking=True effort=none tokens=256 sha=0e483ca87cc9 finish=length rounds=102 accepted=153/253 ttft=1.196 decode=12.806 elapsed=14.002 queued=0.000 tok/s=19.9 seed=102
+2026-12-13T17:39:21.783773758Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:21.783805662Z [tensorfold] done chatcmpl-44aea38f9da7cfe748a2c1c46b775d51 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=1b6502df8370 finish=length rounds=129 accepted=126/225 ttft=0.892 decode=15.307 elapsed=16.199 queued=0.000 tok/s=16.7 seed=103
+2026-12-13T17:39:22.028959476Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:22.032622532Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:22.169045358Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:22.169073022Z [tensorfold] done chatcmpl-b848af9067baf677be0bc18e8d02b063 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=9b8665ca0f52 finish=length rounds=135 accepted=120/208 ttft=0.297 decode=16.289 elapsed=16.586 queued=0.001 tok/s=15.7 seed=100
+2026-12-13T17:39:22.171803774Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:22.171837246Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:22.171839886Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:22.172666846Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:36.470317400Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:36.470415144Z [tensorfold] done chatcmpl-644d84132fdf05b9633f984752a02bb4 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=058bf9dc2a9f finish=length rounds=103 accepted=152/279 ttft=0.912 decode=13.386 elapsed=14.298 queued=0.000 tok/s=19.0 seed=202
+2026-12-13T17:39:37.028889680Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:37.032669392Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:37.950157880Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:37.950210408Z [tensorfold] done chatcmpl-28b09848d1d0ae0cc11e3af0f0f1806e prompt=70 cached=0 thinking=True effort=none tokens=256 sha=0b60d0ef94d8 finish=length rounds=116 accepted=139/260 ttft=0.311 decode=15.468 elapsed=15.779 queued=0.001 tok/s=16.5 seed=203
+2026-12-13T17:39:38.616234732Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:38.616258828Z [tensorfold] done chatcmpl-8e283ee85961338ae69b068b12cff1bb prompt=70 cached=0 thinking=True effort=none tokens=256 sha=3b2cdc86bf3f finish=length rounds=123 accepted=132/256 ttft=1.215 decode=15.229 elapsed=16.444 queued=0.000 tok/s=16.7 seed=200
+2026-12-13T17:39:38.894269183Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:38.894292015Z [tensorfold] done chatcmpl-07cf4e64457648a71065b3b6cc3b4719 prompt=70 cached=0 thinking=True effort=none tokens=256 sha=04d169129a27 finish=length rounds=127 accepted=128/227 ttft=0.614 decode=16.109 elapsed=16.723 queued=0.001 tok/s=15.8 seed=201
+2026-12-13T17:39:38.898812895Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:46.521908430Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:46.521946254Z [tensorfold] done chatcmpl-c6e732b8a3b3947359ae249c08144962 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=045bfabf3dac finish=length rounds=88 accepted=167/377 ttft=0.310 decode=7.316 elapsed=7.626 queued=0.000 tok/s=34.9 seed=0
+2026-12-13T17:39:46.523365997Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:39:52.026696323Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:52.030496131Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:39:53.990659272Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:39:53.990690200Z [tensorfold] done chatcmpl-dd02f1b837c578115bd2242c7952a4a0 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=6e082229715b finish=length rounds=87 accepted=168/359 ttft=0.311 decode=7.156 elapsed=7.468 queued=0.000 tok/s=35.6 seed=100
+2026-12-13T17:39:53.994711496Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:01.415557900Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:01.415597580Z [tensorfold] done chatcmpl-8e772ef8dc4dbed43c4942a05835b53e prompt=76 cached=0 thinking=True effort=none tokens=256 sha=44c7f3a8975a finish=length rounds=85 accepted=170/371 ttft=0.307 decode=7.117 elapsed=7.424 queued=0.000 tok/s=35.8 seed=200
+2026-12-13T17:40:01.417574475Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:01.417898555Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:07.033800557Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:07.038525229Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:11.288283853Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:11.288318397Z [tensorfold] done chatcmpl-55adbfaa597204717cecced7e2151958 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=436a6b0a52c4 finish=length rounds=95 accepted=160/256 ttft=0.630 decode=9.240 elapsed=9.870 queued=0.000 tok/s=27.6 seed=0
+2026-12-13T17:40:12.125790803Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:12.125822259Z [tensorfold] done chatcmpl-685a4c7fb4568f5e10e8cc4399994ea3 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=08dbc7c15e61 finish=length rounds=106 accepted=149/273 ttft=0.306 decode=10.402 elapsed=10.708 queued=0.000 tok/s=24.5 seed=1
+2026-12-13T17:40:12.127684163Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:12.127719923Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:22.031694032Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:22.036432016Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:22.140233419Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:22.140269883Z [tensorfold] done chatcmpl-03a025f7e40c73ad763552b300dd8f9b prompt=76 cached=0 thinking=True effort=none tokens=256 sha=6a24a6fc1e71 finish=length rounds=98 accepted=157/273 ttft=0.628 decode=9.384 elapsed=10.013 queued=0.000 tok/s=27.2 seed=100
+2026-12-13T17:40:23.242277042Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:23.242324786Z [tensorfold] done chatcmpl-fad5083da1195cbb24a5d904699774a9 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=f4f4247b17d9 finish=length rounds=113 accepted=142/257 ttft=0.313 decode=10.802 elapsed=11.114 queued=0.000 tok/s=23.6 seed=101
+2026-12-13T17:40:23.246473186Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:23.248795154Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:33.086085264Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:33.086142944Z [tensorfold] done chatcmpl-97791dae1826930bf4ce2b229eaf9fd1 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=d0bf9cd09647 finish=length rounds=94 accepted=161/254 ttft=0.317 decode=9.525 elapsed=9.842 queued=0.000 tok/s=26.8 seed=200
+2026-12-13T17:40:35.032215400Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:35.032271752Z [tensorfold] done chatcmpl-27f77d4e26d4d680f55b3feed1e1a08f prompt=76 cached=0 thinking=True effort=none tokens=256 sha=26acb1e306f1 finish=length rounds=119 accepted=136/307 ttft=0.637 decode=11.147 elapsed=11.784 queued=0.317 tok/s=22.9 seed=201
+2026-12-13T17:40:35.033929624Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:35.033977512Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:35.033980504Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:35.034505384Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:37.042929661Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:37.046570877Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:48.684166465Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:48.684202977Z [tensorfold] done chatcmpl-42c786c47435d2d49fe5cf63d71ae381 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=58cfa0c5422e finish=length rounds=87 accepted=168/265 ttft=0.635 decode=13.016 elapsed=13.650 queued=0.001 tok/s=19.6 seed=2
+2026-12-13T17:40:49.834487905Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:49.834512913Z [tensorfold] done chatcmpl-6d721a5709fe527ea7fe653832741afd prompt=76 cached=0 thinking=True effort=none tokens=256 sha=f785dc08b3e3 finish=length rounds=97 accepted=158/264 ttft=0.947 decode=13.853 elapsed=14.800 queued=0.000 tok/s=18.4 seed=3
+2026-12-13T17:40:49.913310780Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:49.913333996Z [tensorfold] done chatcmpl-e1dda25c68855fb5fa5d8597c017864a prompt=76 cached=0 thinking=True effort=none tokens=256 sha=37a03d506362 finish=length rounds=98 accepted=157/266 ttft=0.311 decode=14.569 elapsed=14.880 queued=0.001 tok/s=17.5 seed=1
+2026-12-13T17:40:50.399160161Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:40:50.399204817Z [tensorfold] done chatcmpl-230fa0878908be7cae6245c8ee95aa8d prompt=76 cached=0 thinking=True effort=none tokens=256 sha=a46fa83402d1 finish=length rounds=105 accepted=150/261 ttft=1.263 decode=14.102 elapsed=15.365 queued=0.000 tok/s=18.1 seed=0
+2026-12-13T17:40:50.400809809Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:50.400833361Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:50.401112993Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:50.401428993Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:40:52.034944693Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:40:52.038668981Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:05.048365214Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:05.048414974Z [tensorfold] done chatcmpl-c9a69da93f1de83e3256aef5bb3d1271 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=998fc89c0b8b finish=length rounds=98 accepted=157/314 ttft=0.944 decode=13.704 elapsed=14.647 queued=0.000 tok/s=18.6 seed=102
+2026-12-13T17:41:05.557770160Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:05.557797840Z [tensorfold] done chatcmpl-d5eea9a708453fe0d3a301b055f55106 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=83a13f1e49b4 finish=length rounds=103 accepted=152/247 ttft=0.313 decode=14.844 elapsed=15.157 queued=0.001 tok/s=17.2 seed=100
+2026-12-13T17:41:05.810786657Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:05.810814145Z [tensorfold] done chatcmpl-9f6cf739ec4069d9ea68b41c2fa00b02 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=11271ef90b76 finish=length rounds=106 accepted=149/259 ttft=1.260 decode=14.149 elapsed=15.409 queued=0.000 tok/s=18.0 seed=103
+2026-12-13T17:41:05.884859581Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:05.884882989Z [tensorfold] done chatcmpl-0d517aaceaf6a8ecf990cafe6d065aa3 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=a85845bfe3f1 finish=length rounds=107 accepted=148/279 ttft=0.625 decode=14.859 elapsed=15.484 queued=0.001 tok/s=17.2 seed=101
+2026-12-13T17:41:05.886922253Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:05.886946029Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:05.887171757Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:05.887588285Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:07.038978025Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:07.043740825Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:20.159536605Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:20.159580333Z [tensorfold] done chatcmpl-ac233812a0197f1b86998f79641faf92 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=6bacc91e1462 finish=length rounds=94 accepted=161/284 ttft=0.310 decode=13.963 elapsed=14.273 queued=0.001 tok/s=18.3 seed=202
+2026-12-13T17:41:21.226230844Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:21.226338236Z [tensorfold] done chatcmpl-52f296ac01e1554d70825db22d0dc0bf prompt=76 cached=0 thinking=True effort=none tokens=256 sha=2b5fb2c0b8f6 finish=length rounds=103 accepted=152/272 ttft=0.951 decode=14.388 elapsed=15.339 queued=0.000 tok/s=17.7 seed=203
+2026-12-13T17:41:21.306623159Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:21.306686263Z [tensorfold] done chatcmpl-cb58a1991599a3bc92fe27f7531094f0 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=af6610b2c7b5 finish=length rounds=104 accepted=151/265 ttft=0.633 decode=14.787 elapsed=15.419 queued=0.001 tok/s=17.2 seed=200
+2026-12-13T17:41:21.743313069Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:21.743346093Z [tensorfold] done chatcmpl-0e8206a090dae8372f76397dd12c9b30 prompt=76 cached=0 thinking=True effort=none tokens=256 sha=c5f6e000c7e6 finish=length rounds=110 accepted=145/289 ttft=1.264 decode=14.592 elapsed=15.855 queued=0.000 tok/s=17.5 seed=201
+2026-12-13T17:41:21.748575276Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:22.036674619Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:22.040716107Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:29.570735821Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:29.570799373Z [tensorfold] done chatcmpl-9fa821343c9d51d7fcaafd30a7c15725 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=b7776ffbb89f finish=length rounds=88 accepted=167/427 ttft=0.296 decode=7.529 elapsed=7.825 queued=0.000 tok/s=33.9 seed=0
+2026-12-13T17:41:29.575384204Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:37.036645194Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:37.042429050Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:37.967951616Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:37.967981856Z [tensorfold] done chatcmpl-77714540f20c3ce59aa8cfb0f9670b26 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=c28633e83e8e finish=length rounds=94 accepted=161/452 ttft=0.308 decode=8.087 elapsed=8.396 queued=0.000 tok/s=31.5 seed=100
+2026-12-13T17:41:37.970641216Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:45.147809447Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:45.148407767Z [tensorfold] done chatcmpl-3a3d8dca7b9309363973ba364f1b4a89 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=7c5b8d5ca4df finish=length rounds=77 accepted=178/419 ttft=0.307 decode=6.871 elapsed=7.178 queued=0.000 tok/s=37.1 seed=200
+2026-12-13T17:41:45.149748551Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:45.149777095Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:52.032902697Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:52.036714697Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:41:55.277992357Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:55.278024261Z [tensorfold] done chatcmpl-abafcb7f3a5120153d0afeb519d5617d prompt=71 cached=0 thinking=True effort=none tokens=256 sha=b972b52afc33 finish=length rounds=93 accepted=162/289 ttft=0.606 decode=9.522 elapsed=10.128 queued=0.000 tok/s=26.8 seed=1
+2026-12-13T17:41:55.650327229Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:41:55.650353469Z [tensorfold] done chatcmpl-fae09d0d83b1b93905a5b5afd81b6c2d prompt=71 cached=0 thinking=True effort=none tokens=256 sha=271426683e1b finish=length rounds=98 accepted=157/323 ttft=0.301 decode=10.200 elapsed=10.501 queued=0.000 tok/s=25.0 seed=0
+2026-12-13T17:41:55.652062877Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:41:55.652255245Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:03.589312127Z [tensorfold] done chatcmpl-69cd6a556779b9674f88d8454cd8fd13 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=486860925163 finish=length rounds=69 accepted=186/291 ttft=0.298 decode=7.639 elapsed=7.937 queued=0.000 tok/s=33.4 seed=100
+2026-12-13T17:42:05.169753925Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:05.169779605Z [tensorfold] done chatcmpl-82f26daeaffdf0f4a3689a76f9ec29dd prompt=71 cached=0 thinking=True effort=none tokens=256 sha=f4c95be38665 finish=length rounds=88 accepted=167/322 ttft=0.602 decode=8.915 elapsed=9.517 queued=0.000 tok/s=28.6 seed=101
+2026-12-13T17:42:05.171587445Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:05.171903205Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:07.041756744Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:07.046642599Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:15.026953562Z [tensorfold] done chatcmpl-225cc2d2ecc3c6e48e3d0c34677694ab prompt=71 cached=0 thinking=True effort=none tokens=256 sha=a6bd03ac3179 finish=length rounds=88 accepted=167/298 ttft=0.310 decode=9.545 elapsed=9.855 queued=0.000 tok/s=26.7 seed=201
+2026-12-13T17:42:15.366114419Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:15.366144451Z [tensorfold] done chatcmpl-c812da38e624b42899c1321af8a84dde prompt=71 cached=0 thinking=True effort=none tokens=256 sha=9a212e1f8928 finish=length rounds=93 accepted=162/313 ttft=0.611 decode=9.584 elapsed=10.194 queued=0.000 tok/s=26.6 seed=200
+2026-12-13T17:42:15.368128499Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:15.368152451Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:15.368701267Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:15.368779539Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:22.046812887Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:22.050570423Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:26.121679244Z [tensorfold] done chatcmpl-f8467331686f3115d9bae3703822d5c9 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=21ec9ba88500 finish=length rounds=65 accepted=190/271 ttft=0.603 decode=10.150 elapsed=10.753 queued=0.001 tok/s=25.1 seed=1
+2026-12-13T17:42:29.350294809Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:29.350320681Z [tensorfold] done chatcmpl-cd97b8a8b2baccda10b71f79736971b8 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=c8dc5e2280c9 finish=length rounds=93 accepted=162/281 ttft=1.208 decode=12.773 elapsed=13.981 queued=0.000 tok/s=20.0 seed=2
+2026-12-13T17:42:29.589438809Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:29.589460233Z [tensorfold] done chatcmpl-5aab89e0231249bdfa0e5b925fc137cf prompt=71 cached=0 thinking=True effort=none tokens=256 sha=e263892d9410 finish=length rounds=95 accepted=160/297 ttft=0.908 decode=13.312 elapsed=14.221 queued=0.000 tok/s=19.2 seed=3
+2026-12-13T17:42:29.829150696Z [tensorfold] done chatcmpl-175f108bc0e5af98172c17e9f80d0f39 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=9daa8fe5ef9c finish=length rounds=98 accepted=157/320 ttft=0.297 decode=14.164 elapsed=14.461 queued=0.001 tok/s=18.0 seed=0
+2026-12-13T17:42:29.831695144Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:29.831923128Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:29.832346968Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:29.832608248Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:37.035926186Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:37.039760201Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:42.391212335Z [tensorfold] done chatcmpl-50250f2277cf43d3f89f7f3faa920912 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=a29c72dd4ae0 finish=length rounds=84 accepted=171/261 ttft=0.909 decode=11.650 elapsed=12.559 queued=0.000 tok/s=21.9 seed=100
+2026-12-13T17:42:43.860048346Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:43.860105435Z [tensorfold] done chatcmpl-b0f5922957f1593a8a1d9531095fc037 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=62fd13f3659a finish=length rounds=97 accepted=158/276 ttft=0.609 decode=13.419 elapsed=14.028 queued=0.001 tok/s=19.0 seed=101
+2026-12-13T17:42:44.055048605Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:44.055074989Z [tensorfold] done chatcmpl-9fe6b8eb957108c94055b28b967c16f2 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=cec52804015b finish=length rounds=99 accepted=156/306 ttft=1.214 decode=13.008 elapsed=14.222 queued=0.000 tok/s=19.6 seed=103
+2026-12-13T17:42:44.322602034Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:44.322628626Z [tensorfold] done chatcmpl-3d5fa1a2a2092687af947827160f0ef7 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=65bb4cef6349 finish=length rounds=103 accepted=152/269 ttft=0.300 decode=14.191 elapsed=14.491 queued=0.001 tok/s=18.0 seed=102
+2026-12-13T17:42:44.324589317Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:44.324616213Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:44.324880392Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:44.325343852Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:52.040870506Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:52.045484454Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:42:58.016384141Z [tensorfold] done chatcmpl-222c1ea1a7e2d1bbd655f2b5fbafece5 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=c5410917a5c6 finish=length rounds=92 accepted=163/280 ttft=0.917 decode=12.775 elapsed=13.692 queued=0.000 tok/s=20.0 seed=203
+2026-12-13T17:42:58.133872941Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:58.133936909Z [tensorfold] done chatcmpl-6ab684fa40608ea8bde8b19ad98046d6 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=a5c09ccf6a91 finish=length rounds=93 accepted=162/269 ttft=0.308 decode=13.501 elapsed=13.809 queued=0.001 tok/s=18.9 seed=200
+2026-12-13T17:42:59.017679426Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:59.017731714Z [tensorfold] done chatcmpl-bb9cb88f472c92be3bb409bc573475b3 prompt=71 cached=0 thinking=True effort=none tokens=256 sha=f1cb45cfddcd finish=length rounds=102 accepted=153/273 ttft=0.615 decode=14.078 elapsed=14.693 queued=0.001 tok/s=18.1 seed=201
+2026-12-13T17:42:59.017735954Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:59.017739010Z [tensorfold] done chatcmpl-7ff2c3a5ccc5c998dc1ac4a6b7b3b84b prompt=71 cached=0 thinking=True effort=none tokens=256 sha=5779955fba34 finish=length rounds=102 accepted=153/311 ttft=1.221 decode=13.472 elapsed=14.693 queued=0.000 tok/s=18.9 seed=202
+2026-12-13T17:42:59.074426733Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:59.078610949Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:59.518708127Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:59.518727903Z [tensorfold] done chatcmpl-6ae8383d58288c037580db216ec26c54 prompt=65 cached=0 thinking=True effort=none tokens=8 sha=d556019fb425 finish=length rounds=2 accepted=5/5 ttft=0.288 decode=0.155 elapsed=0.443 queued=0.000 tok/s=45.2
+2026-12-13T17:42:59.520260334Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:42:59.970891244Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:42:59.970913100Z [tensorfold] done chatcmpl-762a0305e72db2bd7e4d413468f1d314 prompt=71 cached=0 thinking=True effort=none tokens=8 sha=7b1755b576a6 finish=length rounds=2 accepted=5/6 ttft=0.295 decode=0.156 elapsed=0.451 queued=0.000 tok/s=44.9
+2026-12-13T17:42:59.974792465Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:00.490575667Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:00.490599283Z [tensorfold] done chatcmpl-44c10a3f053fee888ce2aba99c74daba prompt=66 cached=0 thinking=True effort=none tokens=8 sha=4b79d0149b90 finish=length rounds=3 accepted=4/9 ttft=0.298 decode=0.220 elapsed=0.518 queued=0.000 tok/s=31.8
+2026-12-13T17:43:00.494926460Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:00.932168675Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:00.932190212Z [tensorfold] done chatcmpl-6bf21c631053f97a6c5cc76b32b9ccb3 prompt=70 cached=0 thinking=True effort=none tokens=8 sha=a2a45a4051d2 finish=length rounds=2 accepted=5/5 ttft=0.291 decode=0.148 elapsed=0.440 queued=0.000 tok/s=47.1
+2026-12-13T17:43:00.936474540Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:01.380577951Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:01.380597839Z [tensorfold] done chatcmpl-0f96ddf294311ead5f713cb5997ef176 prompt=70 cached=0 thinking=True effort=none tokens=8 sha=a2a45a4051d2 finish=length rounds=2 accepted=5/5 ttft=0.300 decode=0.146 elapsed=0.446 queued=0.000 tok/s=47.9
+2026-12-13T17:43:01.384203041Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:01.862535271Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:01.862559607Z [tensorfold] done chatcmpl-1a2ef9707ba628d49772d4dbf2f5be38 prompt=76 cached=0 thinking=True effort=none tokens=8 sha=7b1755b576a6 finish=length rounds=2 accepted=5/7 ttft=0.319 decode=0.161 elapsed=0.481 queued=0.000 tok/s=43.4
+2026-12-13T17:43:01.866129033Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:02.328832005Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:02.328868709Z [tensorfold] done chatcmpl-9f45ba6ee281896c84372fbffbbfc986 prompt=76 cached=0 thinking=True effort=none tokens=8 sha=7b1755b576a6 finish=length rounds=2 accepted=5/7 ttft=0.307 decode=0.158 elapsed=0.465 queued=0.000 tok/s=44.2
+2026-12-13T17:43:02.332914715Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:02.847829971Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:02.847850723Z [tensorfold] done chatcmpl-f9f33f434dc4a9a466a27a4dda2e3291 prompt=71 cached=0 thinking=True effort=none tokens=8 sha=4b79d0149b90 finish=length rounds=3 accepted=4/9 ttft=0.294 decode=0.223 elapsed=0.517 queued=0.000 tok/s=31.4
+2026-12-13T17:43:02.851025858Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:03.373106247Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:03.373130839Z [tensorfold] done chatcmpl-e718d8c1a95c9425dc7e100cbeb876c8 prompt=71 cached=0 thinking=True effort=none tokens=8 sha=4b79d0149b90 finish=length rounds=3 accepted=4/9 ttft=0.296 decode=0.228 elapsed=0.524 queued=0.000 tok/s=30.7
+2026-12-13T17:43:03.447535206Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:06.670048215Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:06.670670765Z [tensorfold] done chatcmpl-c4325a49993372eb9ca0fe04307b4c85 prompt=4170 cached=0 thinking=True effort=none tokens=16 sha=9ac2bb0a431a finish=length rounds=6 accepted=9/20 ttft=2.837 decode=0.457 elapsed=3.294 queued=0.000 tok/s=32.8
+2026-12-13T17:43:06.689562175Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:07.038811567Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:07.042205695Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:09.231339547Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:09.231380107Z [tensorfold] done chatcmpl-8994dcce7312cfe5ae074963aedc140b prompt=4170 cached=0 thinking=True effort=none tokens=16 sha=6c6b7d731f2b finish=length rounds=4 accepted=11/14 ttft=2.245 decode=0.315 elapsed=2.559 queued=0.000 tok/s=47.7
+2026-12-13T17:43:09.270003444Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:13.632983634Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:13.633036034Z [tensorfold] done chatcmpl-9c799d8a4e93b61286a2efe29da36783 prompt=8266 cached=0 thinking=True effort=none tokens=16 sha=386e51698fc4 finish=length rounds=3 accepted=12/12 ttft=4.149 decode=0.250 elapsed=4.399 queued=0.000 tok/s=60.1
+2026-12-13T17:43:13.670681888Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:18.033540246Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:18.033575239Z [tensorfold] done chatcmpl-cdeb3b074b7bf45109919131cfb57dff prompt=8267 cached=0 thinking=True effort=none tokens=16 sha=6b02e9cdfd57 finish=length rounds=3 accepted=12/12 ttft=4.153 decode=0.244 elapsed=4.397 queued=0.000 tok/s=61.4
+2026-12-13T17:43:18.197145288Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:22.041812384Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:22.046091671Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:34.677154103Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:34.677192807Z [tensorfold] done chatcmpl-7125ccbdf18b8d89496fd4b32f3801d0 prompt=32843 cached=0 thinking=True effort=none tokens=16 sha=5a71c83941ff finish=length rounds=5 accepted=10/14 ttft=16.270 decode=0.368 elapsed=16.637 queued=0.000 tok/s=40.8
+2026-12-13T17:43:34.837222015Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:43:37.050497688Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:37.053359969Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:52.044931966Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:52.049696951Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:43:52.141505123Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:43:52.141530291Z [tensorfold] done chatcmpl-369ce7e4073b066f76600c00733dace9 prompt=32843 cached=0 thinking=True effort=none tokens=16 sha=6c6b7d731f2b finish=length rounds=4 accepted=11/15 ttft=17.130 decode=0.328 elapsed=17.458 queued=0.000 tok/s=45.8
+2026-12-13T17:43:52.470211414Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:44:07.039697884Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:07.043217146Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:22.041406076Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:22.045033626Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:27.129196659Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:44:27.129234915Z [tensorfold] done chatcmpl-963fd52af60e1f1dfac3f9f076df7a4e prompt=65609 cached=0 thinking=True effort=none tokens=16 sha=6c6b7d731f2b finish=length rounds=6 accepted=9/19 ttft=34.494 decode=0.484 elapsed=34.978 queued=0.000 tok/s=31.0
+2026-12-13T17:44:27.456116911Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:44:37.040025014Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:37.043413585Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:52.044897153Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:44:52.048055898Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:02.132998170Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:02.133036746Z [tensorfold] done chatcmpl-45061b1d9f53c32ec19e3d3f525b4633 prompt=65612 cached=0 thinking=True effort=none tokens=16 sha=52390b80d75c finish=length rounds=7 accepted=8/19 ttft=34.461 decode=0.533 elapsed=34.994 queued=0.000 tok/s=28.1
+2026-12-13T17:45:02.188743126Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:02.192350178Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:02.619012962Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:02.619037282Z [tensorfold] done chatcmpl-68d900e0e1d3c5be474af0a06ce4c917 prompt=65 cached=0 thinking=True effort=none tokens=8 sha=d556019fb425 finish=length rounds=2 accepted=5/5 ttft=0.285 decode=0.144 elapsed=0.429 queued=0.000 tok/s=48.6
+2026-12-13T17:45:02.621450404Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:03.084116744Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:03.084144968Z [tensorfold] done chatcmpl-349e9de3acaaa1c77ff691524f09cb01 prompt=71 cached=0 thinking=True effort=none tokens=8 sha=7b1755b576a6 finish=length rounds=2 accepted=5/7 ttft=0.300 decode=0.164 elapsed=0.463 queued=0.000 tok/s=42.8
+2026-12-13T17:45:03.087439233Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:03.600652787Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:03.600676979Z [tensorfold] done chatcmpl-fb149cb9afdd9d42b44cddab1e354baf prompt=66 cached=0 thinking=True effort=none tokens=8 sha=4b79d0149b90 finish=length rounds=3 accepted=4/9 ttft=0.293 decode=0.223 elapsed=0.516 queued=0.000 tok/s=31.4
+2026-12-13T17:45:03.604848323Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:04.048109564Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:04.048132188Z [tensorfold] done chatcmpl-0c1206e0a7460784bf9db4bb4486cad5 prompt=70 cached=0 thinking=True effort=none tokens=8 sha=a2a45a4051d2 finish=length rounds=2 accepted=5/5 ttft=0.295 decode=0.151 elapsed=0.446 queued=0.000 tok/s=46.4
+2026-12-13T17:45:04.052855361Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:04.515057285Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:04.515080373Z [tensorfold] done chatcmpl-019fa08e01f53e7f87dc5308ad4bb6c1 prompt=76 cached=0 thinking=True effort=none tokens=8 sha=7b1755b576a6 finish=length rounds=2 accepted=5/7 ttft=0.304 decode=0.160 elapsed=0.465 queued=0.000 tok/s=43.7
+2026-12-13T17:45:04.519598600Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:05.036955139Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:45:05.036981683Z [tensorfold] done chatcmpl-494ac2956605aeb8cebf3f67587148bb prompt=71 cached=0 thinking=True effort=none tokens=8 sha=4b79d0149b90 finish=length rounds=3 accepted=4/9 ttft=0.294 decode=0.226 elapsed=0.520 queued=0.000 tok/s=31.0
+2026-12-13T17:45:05.741244253Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:45:07.034061645Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:07.037641337Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:22.039146053Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:22.042995234Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:37.038903082Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:37.042211986Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:52.041344458Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:45:52.044779202Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:07.040553547Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:07.044455221Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:22.042441266Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:22.046159003Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:23.405735680Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:46:23.405763168Z [tensorfold] done chatcmpl-3049d33083e14c1200a03d98bdb7c3a9 prompt=131147 cached=0 thinking=True effort=none tokens=16 sha=1ef88fdc6080 finish=length rounds=5 accepted=10/16 ttft=77.937 decode=0.412 elapsed=78.349 queued=0.000 tok/s=36.4
+2026-12-13T17:46:25.109118413Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:46:37.042739312Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:37.046246567Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:52.048636234Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:46:52.052465875Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:07.027717932Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:07.030373725Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:22.045869623Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:22.049558878Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:37.048972780Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:37.052615697Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:52.044985760Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:47:52.048214274Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:07.048863865Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:07.053093393Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:22.048756961Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:22.052251492Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:37.055067820Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:37.058424270Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:52.052145424Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:48:52.055556450Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:07.057464562Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:07.060736003Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:22.061445477Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:22.064929927Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:36.489037628Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:36.489074541Z [tensorfold] done chatcmpl-56a07698d2f4f149a5a0574af7a2eb52 prompt=262219 cached=0 thinking=True effort=none tokens=16 sha=a6ccb784bb07 finish=length rounds=6 accepted=9/17 ttft=192.540 decode=0.511 elapsed=193.051 queued=0.000 tok/s=29.4
+2026-12-13T17:49:36.544132267Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:37.059920587Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:37.063764430Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:40.585009134Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:40.585038862Z [tensorfold] done chatcmpl-13b00cbcb13588b5310ac1adf5b109a1 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=0072329616c2 finish=length rounds=44 accepted=115/196 ttft=0.313 decode=3.727 elapsed=4.040 queued=0.000 tok/s=42.7
+2026-12-13T17:49:40.585042174Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:44.515413023Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:44.515445551Z [tensorfold] done chatcmpl-863b1a5711fdf7f34a8bbf9604fdc74e prompt=65 cached=0 thinking=True effort=none tokens=160 sha=35392960cf17 finish=length rounds=46 accepted=113/188 ttft=0.306 decode=3.623 elapsed=3.929 queued=0.000 tok/s=43.9
+2026-12-13T17:49:44.515448895Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:47.375829065Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:47.375859930Z [tensorfold] done chatcmpl-d80406c308244c99d4727ef323f8abc4 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=3f6755212d48 finish=length rounds=27 accepted=132/179 ttft=0.307 decode=2.552 elapsed=2.858 queued=0.000 tok/s=62.3
+2026-12-13T17:49:47.375878298Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:50.578789970Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:50.578821138Z [tensorfold] done chatcmpl-c6b4490766b6c5f81b6a203e2a7df1d3 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=5ea5074a0a4b finish=length rounds=32 accepted=127/189 ttft=0.315 decode=2.887 elapsed=3.202 queued=0.000 tok/s=55.1
+2026-12-13T17:49:50.578823826Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:52.057888240Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:52.061300737Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:49:54.516625438Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:54.516657790Z [tensorfold] done chatcmpl-11218f8deec40fbbf4d0603492f38ce6 prompt=68 cached=0 thinking=True effort=none tokens=160 sha=969f2526ac7b finish=length rounds=43 accepted=116/195 ttft=0.311 decode=3.626 elapsed=3.937 queued=0.000 tok/s=43.9
+2026-12-13T17:49:54.516661054Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:49:58.578530276Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:49:58.578563060Z [tensorfold] done chatcmpl-9a28642591dc1f80099bf5aa3de6fdf6 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=84c677605974 finish=length rounds=50 accepted=109/167 ttft=0.283 decode=3.777 elapsed=4.060 queued=0.000 tok/s=42.1
+2026-12-13T17:49:58.578566276Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:02.076270304Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:02.076297440Z [tensorfold] done chatcmpl-f4622363e6957a0840bab16ca2a4581e prompt=67 cached=0 thinking=True effort=none tokens=160 sha=a6df8a16b897 finish=length rounds=36 accepted=123/188 ttft=0.300 decode=3.197 elapsed=3.497 queued=0.000 tok/s=49.7
+2026-12-13T17:50:02.076300768Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:04.532700702Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:04.532731182Z [tensorfold] done chatcmpl-47503fcbc9b2c05aa33de5db6544ea02 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=73acb54a965d finish=length rounds=23 accepted=136/156 ttft=0.274 decode=2.182 elapsed=2.456 queued=0.000 tok/s=72.9
+2026-12-13T17:50:04.532750510Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:07.056976767Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:07.060765712Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:09.205759003Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:09.205780235Z [tensorfold] done chatcmpl-fa724876501923bdaa4b271943819c92 prompt=71 cached=0 thinking=True effort=none tokens=160 sha=e5271231dde1 finish=length rounds=55 accepted=104/208 ttft=0.302 decode=4.370 elapsed=4.672 queued=0.000 tok/s=36.4
+2026-12-13T17:50:09.205781451Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:13.496336241Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:13.496358337Z [tensorfold] done chatcmpl-3f9ffa7c2272f27a348d3cbec0ee3275 prompt=65 cached=0 thinking=True effort=none tokens=160 sha=209f2a634657 finish=length rounds=50 accepted=109/191 ttft=0.298 decode=3.991 elapsed=4.289 queued=0.000 tok/s=39.8
+2026-12-13T17:50:13.496359633Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:17.312969215Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:17.312994671Z [tensorfold] done chatcmpl-2d7955055c571dcdf0d37381bfa4a8a5 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=de5ae9fc7230 finish=length rounds=39 accepted=120/211 ttft=0.292 decode=3.523 elapsed=3.815 queued=0.000 tok/s=45.1
+2026-12-13T17:50:17.312995951Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:21.222059165Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:21.222082733Z [tensorfold] done chatcmpl-7a4b0342312ee7138c3efd0f5d1eab38 prompt=65 cached=0 thinking=True effort=none tokens=160 sha=35392960cf17 finish=length rounds=46 accepted=113/188 ttft=0.296 decode=3.612 elapsed=3.908 queued=0.000 tok/s=44.0
+2026-12-13T17:50:21.222084029Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:22.057808585Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:22.061736699Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:24.072821392Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:24.072854448Z [tensorfold] done chatcmpl-6d3f2f5c12a0dec467d47f97e4b08409 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=3f6755212d48 finish=length rounds=27 accepted=132/179 ttft=0.292 decode=2.558 elapsed=2.849 queued=0.000 tok/s=62.2
+2026-12-13T17:50:24.072855760Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:27.727838069Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:27.727865781Z [tensorfold] done chatcmpl-f3e9beb7923395882c6393f701db87cb prompt=67 cached=0 thinking=True effort=none tokens=160 sha=f3c1fc4bba46 finish=length rounds=38 accepted=121/212 ttft=0.290 decode=3.363 elapsed=3.654 queued=0.000 tok/s=47.3
+2026-12-13T17:50:27.727867333Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:31.647179268Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:31.647200964Z [tensorfold] done chatcmpl-6e2a551c7f07ba4e8aeeecb32accf72d prompt=68 cached=0 thinking=True effort=none tokens=160 sha=969f2526ac7b finish=length rounds=43 accepted=116/195 ttft=0.300 decode=3.618 elapsed=3.918 queued=0.000 tok/s=43.9
+2026-12-13T17:50:31.647202516Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:35.761701203Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:35.761725379Z [tensorfold] done chatcmpl-943dc383537ca2a79762a4aec3931644 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=bf69a8d957a1 finish=length rounds=51 accepted=108/167 ttft=0.282 decode=3.831 elapsed=4.113 queued=0.000 tok/s=41.5
+2026-12-13T17:50:35.761726995Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:37.053800305Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:37.057730243Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:39.262726405Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:39.262755141Z [tensorfold] done chatcmpl-98acb044caab858f37c283daa358ec35 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=a6df8a16b897 finish=length rounds=36 accepted=123/189 ttft=0.288 decode=3.212 elapsed=3.500 queued=0.000 tok/s=49.5
+2026-12-13T17:50:39.262757237Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:41.708793092Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:41.708845188Z [tensorfold] done chatcmpl-5271aa8139031a7b160b0724d61f6460 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=73acb54a965d finish=length rounds=23 accepted=136/156 ttft=0.272 decode=2.173 elapsed=2.445 queued=0.000 tok/s=73.2
+2026-12-13T17:50:41.708848260Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:46.201170841Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:46.201201769Z [tensorfold] done chatcmpl-516251ec189e9f0fb84e14bc8d117e3f prompt=71 cached=0 thinking=True effort=none tokens=160 sha=ff47fc8032cb finish=length rounds=56 accepted=103/184 ttft=0.299 decode=4.192 elapsed=4.491 queued=0.000 tok/s=37.9
+2026-12-13T17:50:46.201204553Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:50.469427282Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:50.469459922Z [tensorfold] done chatcmpl-c634f9f1e3b9a91ece9b5d0a62fabbf2 prompt=65 cached=0 thinking=True effort=none tokens=160 sha=209f2a634657 finish=length rounds=50 accepted=109/191 ttft=0.286 decode=3.981 elapsed=4.267 queued=0.000 tok/s=39.9
+2026-12-13T17:50:50.469462546Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:50:52.066780293Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:52.070732582Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:50:57.704025760Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:50:57.704056512Z [tensorfold] done chatcmpl-e6d55b898e1e5f1eb74c0ec544748975 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=277763ba2db0 finish=length rounds=159 accepted=0/0 ttft=0.291 decode=6.942 elapsed=7.233 queued=0.000 tok/s=22.9
+2026-12-13T17:50:57.704059392Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:04.908996344Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:04.909030185Z [tensorfold] done chatcmpl-fa114f0a21fdf76568af125c0ce53b3d prompt=65 cached=0 thinking=True effort=none tokens=160 sha=9a9fbbc4df73 finish=length rounds=159 accepted=0/0 ttft=0.293 decode=6.911 elapsed=7.204 queued=0.000 tok/s=23.0
+2026-12-13T17:51:04.909033577Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:07.055795004Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:07.059704205Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:12.144802900Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:12.144836660Z [tensorfold] done chatcmpl-19502e788afea7f3add73e21db61abf3 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=831cfe7aa704 finish=length rounds=159 accepted=0/0 ttft=0.286 decode=6.949 elapsed=7.235 queued=0.000 tok/s=22.9
+2026-12-13T17:51:12.144839348Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:19.386347577Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:19.386392025Z [tensorfold] done chatcmpl-b730c65e46573a2123cac64a878bb299 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=c537d6c663fd finish=length rounds=159 accepted=0/0 ttft=0.300 decode=6.940 elapsed=7.240 queued=0.000 tok/s=22.9
+2026-12-13T17:51:19.386395849Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:22.060797569Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:22.064662737Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:26.608761254Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:26.608790790Z [tensorfold] done chatcmpl-7f721c6860bbe9c60ed281f92826fab6 prompt=68 cached=0 thinking=True effort=none tokens=160 sha=0ae1ca0bd781 finish=length rounds=159 accepted=0/0 ttft=0.294 decode=6.927 elapsed=7.221 queued=0.000 tok/s=23.0
+2026-12-13T17:51:26.608793526Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:33.829165256Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:33.829194440Z [tensorfold] done chatcmpl-18d3713079ca622f4a33638bc63ccff2 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=b8e8c327169f finish=length rounds=159 accepted=0/0 ttft=0.287 decode=6.933 elapsed=7.219 queued=0.000 tok/s=22.9
+2026-12-13T17:51:33.829197144Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:37.058847051Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:37.062744666Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:41.048756537Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:41.048801353Z [tensorfold] done chatcmpl-f30b0c59e320b03ec3fbfe7b91142afb prompt=67 cached=0 thinking=True effort=none tokens=160 sha=ffb6d5152511 finish=length rounds=159 accepted=0/0 ttft=0.299 decode=6.920 elapsed=7.219 queued=0.000 tok/s=23.0
+2026-12-13T17:51:41.048802937Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:48.282355447Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:48.282443719Z [tensorfold] done chatcmpl-efaf6e5c79805a3f77ea7162e0ef2d75 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=6ea43b9e28e9 finish=length rounds=159 accepted=0/0 ttft=0.277 decode=6.954 elapsed=7.231 queued=0.000 tok/s=22.9
+2026-12-13T17:51:48.282448007Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:51:52.060667934Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:52.064466765Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:51:55.507649326Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:51:55.507679550Z [tensorfold] done chatcmpl-ef7031d2accc2824dcccfbe64c3c8b5a prompt=71 cached=0 thinking=True effort=none tokens=160 sha=b62a1e834759 finish=length rounds=159 accepted=0/0 ttft=0.298 decode=6.926 elapsed=7.224 queued=0.000 tok/s=23.0
+2026-12-13T17:51:55.507681134Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:02.726350265Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:02.726381673Z [tensorfold] done chatcmpl-507f491e3db838e34ec6b5c6652c42bf prompt=65 cached=0 thinking=True effort=none tokens=160 sha=35e21a4ee263 finish=length rounds=159 accepted=0/0 ttft=0.304 decode=6.913 elapsed=7.217 queued=0.000 tok/s=23.0
+2026-12-13T17:52:02.726383401Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:07.064085577Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:07.067666423Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:10.523165901Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:10.523210717Z [tensorfold] done chatcmpl-4e68ddfaa88e3308b55fc4bb0d869dce prompt=66 cached=0 thinking=True effort=none tokens=160 sha=70f409f13698 finish=length rounds=38 accepted=121/166 ttft=0.594 decode=7.200 elapsed=7.793 queued=0.002 tok/s=22.1
+2026-12-13T17:52:10.523214157Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:11.130354097Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:11.130404689Z [tensorfold] done chatcmpl-187a9eb1523763ee59f5674abe15afa8 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=3d65a6b523c7 finish=length rounds=40 accepted=119/195 ttft=0.894 decode=7.506 elapsed=8.399 queued=0.001 tok/s=21.2
+2026-12-13T17:52:11.130408865Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:11.924962728Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:11.924988393Z [tensorfold] done chatcmpl-4f66be98d42cd92c9fd624801ab99f9f prompt=68 cached=0 thinking=True effort=none tokens=160 sha=dd248a635b93 finish=length rounds=43 accepted=116/168 ttft=1.191 decode=8.003 elapsed=9.194 queued=0.001 tok/s=19.9
+2026-12-13T17:52:11.924991017Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:14.670773294Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:14.670817470Z [tensorfold] done chatcmpl-71c9616ca9921c4eef9829cc1172c35c prompt=65 cached=0 thinking=True effort=none tokens=160 sha=0c0c31fd145e finish=length rounds=57 accepted=102/183 ttft=0.291 decode=11.649 elapsed=11.940 queued=0.002 tok/s=13.6
+2026-12-13T17:52:14.670820094Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:16.494364224Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:16.494401712Z [tensorfold] done chatcmpl-2e41ace6a5479edbeaa2364588e56abb prompt=64 cached=0 thinking=True effort=none tokens=160 sha=e11ae8427847 finish=length rounds=26 accepted=133/165 ttft=8.676 decode=5.087 elapsed=13.762 queued=8.398 tok/s=31.3
+2026-12-13T17:52:16.494404432Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:18.778471846Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:18.778501238Z [tensorfold] done chatcmpl-ceca1631ec64bdf8ec1fa0cd3995061f prompt=67 cached=0 thinking=True effort=none tokens=160 sha=8ab27cfe7189 finish=length rounds=37 accepted=122/163 ttft=9.481 decode=6.565 elapsed=16.046 queued=9.192 tok/s=24.2
+2026-12-13T17:52:18.778503926Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:18.778506006Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:18.778522086Z [tensorfold] done chatcmpl-12fe65150414a837a4096707a20dbd50 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=73acb54a965d finish=length rounds=23 accepted=136/158 ttft=12.226 decode=3.820 elapsed=16.046 queued=11.937 tok/s=41.6
+2026-12-13T17:52:18.778524134Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:19.497153080Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:19.497180344Z [tensorfold] done chatcmpl-1559a23db11dcbc18fb40abdd8aeabf2 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=28010824e7c6 finish=length rounds=51 accepted=108/175 ttft=8.080 decode=8.685 elapsed=16.765 queued=7.792 tok/s=18.3
+2026-12-13T17:52:19.497183080Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:22.058243545Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:22.062695578Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:24.440873118Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:24.440898334Z [tensorfold] done chatcmpl-8fa96c222ef314d89bd17d1f832b5773 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=44135b2d274d finish=length rounds=40 accepted=119/160 ttft=0.291 decode=4.650 elapsed=4.941 queued=0.001 tok/s=34.2
+2026-12-13T17:52:24.440899566Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:24.440900654Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:24.440901646Z [tensorfold] done chatcmpl-4c84764296e0b0e10b490608b84265a5 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=44135b2d274d finish=length rounds=40 accepted=119/160 ttft=0.588 decode=4.353 elapsed=4.940 queued=0.001 tok/s=36.5
+2026-12-13T17:52:24.440903038Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:24.440903870Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:24.440904942Z [tensorfold] done chatcmpl-f1532f7b6b044e926c2ac801447307f0 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=44135b2d274d finish=length rounds=40 accepted=119/160 ttft=0.902 decode=4.038 elapsed=4.940 queued=0.000 tok/s=39.4
+2026-12-13T17:52:24.440905870Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:24.440906926Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:24.440924494Z [tensorfold] done chatcmpl-d974d7d695e91c35ad4826ec38abc759 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=44135b2d274d finish=length rounds=40 accepted=119/160 ttft=1.201 decode=3.739 elapsed=4.940 queued=0.000 tok/s=42.5
+2026-12-13T17:52:24.440925582Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:30.706199479Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:30.706225351Z [tensorfold] done chatcmpl-48dd219b8dc1c96396d8e59dc8b7b0c4 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=a44f9b61ffe1 finish=length rounds=42 accepted=117/165 ttft=5.233 decode=5.969 elapsed=11.202 queued=4.937 tok/s=26.6
+2026-12-13T17:52:30.706226743Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:30.949676429Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:30.949695037Z [tensorfold] done chatcmpl-b8739ccff2b9f0827063a8f1c2d2b117 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=078e5b218fda finish=length rounds=44 accepted=115/176 ttft=5.829 decode=5.615 elapsed=11.444 queued=4.935 tok/s=28.3
+2026-12-13T17:52:30.949696317Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:30.949697453Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:30.949698509Z [tensorfold] done chatcmpl-508f770db10ab9b426d06bfd4ed14830 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=078e5b218fda finish=length rounds=44 accepted=115/176 ttft=6.133 decode=5.311 elapsed=11.444 queued=4.935 tok/s=29.9
+2026-12-13T17:52:30.949699501Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:31.119203836Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:31.119224044Z [tensorfold] done chatcmpl-dabee36a4bbf9738eaeb71588f62382b prompt=66 cached=0 thinking=True effort=none tokens=160 sha=09fb70dc5981 finish=length rounds=46 accepted=113/172 ttft=5.533 decode=6.081 elapsed=11.614 queued=4.936 tok/s=26.1
+2026-12-13T17:52:31.119225468Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:37.056070006Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:37.059791268Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:38.335388730Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:38.335428986Z [tensorfold] done chatcmpl-12aa755f6a9eaa37a5ffed63977260a4 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=20cf38c7bc57 finish=length rounds=33 accepted=126/167 ttft=0.581 decode=6.633 elapsed=7.214 queued=0.003 tok/s=24.0
+2026-12-13T17:52:38.335430602Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:39.601504757Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:39.601530341Z [tensorfold] done chatcmpl-10d6f7d62a5312d742afa42592795328 prompt=68 cached=0 thinking=True effort=none tokens=160 sha=9f6539e230a6 finish=length rounds=39 accepted=120/176 ttft=1.186 decode=7.293 elapsed=8.479 queued=0.002 tok/s=21.8
+2026-12-13T17:52:39.601532053Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:40.419351382Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:40.419386055Z [tensorfold] done chatcmpl-e6b884744258e15430213df70fa1920a prompt=67 cached=0 thinking=True effort=none tokens=160 sha=85f506b78507 finish=length rounds=42 accepted=117/225 ttft=0.885 decode=8.412 elapsed=9.297 queued=0.003 tok/s=18.9
+2026-12-13T17:52:40.419387767Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:43.175597445Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:43.175639477Z [tensorfold] done chatcmpl-ca8a12e373d0cf49e19df009fa5605b5 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=b29cafdcbe66 finish=length rounds=56 accepted=103/166 ttft=0.284 decode=11.768 elapsed=12.053 queued=0.002 tok/s=13.5
+2026-12-13T17:52:43.175642613Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:45.245405335Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:45.245439863Z [tensorfold] done chatcmpl-293d5b07463d0000b102b1ae3aa8ca1f prompt=64 cached=0 thinking=True effort=none tokens=160 sha=d159ff87356d finish=length rounds=27 accepted=132/158 ttft=8.775 decode=5.347 elapsed=14.122 queued=8.477 tok/s=29.7
+2026-12-13T17:52:45.245443079Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:45.712326210Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:45.712356930Z [tensorfold] done chatcmpl-ab8f538e36a5ed05383463c27bc1cadf prompt=60 cached=0 thinking=True effort=none tokens=160 sha=f29760c16ea2 finish=length rounds=25 accepted=134/157 ttft=9.573 decode=5.015 elapsed=14.588 queued=9.295 tok/s=31.7
+2026-12-13T17:52:45.712418978Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:48.468562819Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:48.468595731Z [tensorfold] done chatcmpl-2a0bfba2992f94417167a8596bd1aca5 prompt=65 cached=0 thinking=True effort=none tokens=160 sha=ee42c4b59408 finish=length rounds=49 accepted=110/207 ttft=7.508 decode=9.838 elapsed=17.345 queued=7.211 tok/s=16.2
+2026-12-13T17:52:48.468598371Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:50.374636675Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:50.374715075Z [tensorfold] done chatcmpl-1fc530cc08987e5c2121198caf82ead7 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=7052119b5da4 finish=length rounds=40 accepted=119/167 ttft=12.339 decode=6.912 elapsed=19.250 queued=12.051 tok/s=23.0
+2026-12-13T17:52:50.374718707Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:52.063792568Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:52.067460758Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:52:52.840748686Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:52.840765950Z [tensorfold] done chatcmpl-1c2c67cc7f63ec37a75a6f1d693d4eac prompt=65 cached=0 thinking=True effort=none tokens=160 sha=06983beb7b6a finish=length rounds=53 accepted=106/169 ttft=14.407 decode=7.309 elapsed=21.716 queued=14.121 tok/s=21.8
+2026-12-13T17:52:52.840768510Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:53.394762819Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:53.394783379Z [tensorfold] done chatcmpl-3647864f6fbe471df976ff7f7d1fe503 prompt=71 cached=0 thinking=True effort=none tokens=160 sha=d97e9d753143 finish=length rounds=61 accepted=98/182 ttft=14.886 decode=7.384 elapsed=22.270 queued=14.587 tok/s=21.5
+2026-12-13T17:52:53.394786019Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:52:59.127486845Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:52:59.127526045Z [tensorfold] done chatcmpl-e4936e6b699ed63529f82119d2e4f6e5 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=011c2815c605 finish=length rounds=28 accepted=131/180 ttft=0.286 decode=5.443 elapsed=5.729 queued=0.000 tok/s=29.2
+2026-12-13T17:52:59.127550141Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:01.814731412Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:01.814769492Z [tensorfold] done chatcmpl-d12222fb5488213eb4bb4cb36dc41c24 prompt=66 cached=0 thinking=True effort=none tokens=160 sha=5527b5e9bb26 finish=length rounds=42 accepted=117/171 ttft=1.162 decode=7.255 elapsed=8.417 queued=0.001 tok/s=21.9
+2026-12-13T17:53:01.814772084Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:03.442092454Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:03.442122774Z [tensorfold] done chatcmpl-0df52e86ba8ead13fd0f9d0c25eb548d prompt=65 cached=0 thinking=True effort=none tokens=160 sha=60e795bcf0d8 finish=length rounds=50 accepted=109/176 ttft=0.865 decode=9.179 elapsed=10.044 queued=0.001 tok/s=17.3
+2026-12-13T17:53:03.442125446Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:04.724022083Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:04.724062419Z [tensorfold] done chatcmpl-c687f0f03de2fa23a34d64d95ac63a23 prompt=64 cached=0 thinking=True effort=none tokens=160 sha=5cf0e4dcd0a7 finish=length rounds=55 accepted=104/160 ttft=0.570 decode=10.756 elapsed=11.326 queued=0.000 tok/s=14.8
+2026-12-13T17:53:04.724065363Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:07.071858527Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:07.075641021Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:07.145990889Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:07.146019017Z [tensorfold] done chatcmpl-930402fecf581b022eeb7bd21f6daee8 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=38d4de55e3a1 finish=length rounds=24 accepted=135/162 ttft=8.692 decode=5.052 elapsed=13.744 queued=8.412 tok/s=31.5
+2026-12-13T17:53:07.146021993Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:07.943292507Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:07.943322827Z [tensorfold] done chatcmpl-8d53734710c54274ded166f07e4a24d2 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=4a2572b09fe7 finish=length rounds=41 accepted=118/168 ttft=6.015 decode=8.527 elapsed=14.542 queued=5.726 tok/s=18.6
+2026-12-13T17:53:07.943341051Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:12.683516329Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:12.683560633Z [tensorfold] done chatcmpl-0ec0c88e577fc1e7c2e0d529559d3f0b prompt=68 cached=0 thinking=True effort=none tokens=160 sha=d7c3fe510f54 finish=length rounds=45 accepted=114/198 ttft=10.341 decode=8.940 elapsed=19.281 queued=10.039 tok/s=17.8
+2026-12-13T17:53:12.683563513Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:13.461418863Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:13.461451504Z [tensorfold] done chatcmpl-76625c113b62e28adb4e449ab9a31f34 prompt=67 cached=0 thinking=True effort=none tokens=160 sha=e231b825691a finish=length rounds=43 accepted=116/205 ttft=11.611 decode=8.447 elapsed=20.058 queued=11.320 tok/s=18.8
+2026-12-13T17:53:13.461454192Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:15.994455475Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:15.994490163Z [tensorfold] done chatcmpl-2613b2ac17d971dfa3116d3408c3986b prompt=67 cached=0 thinking=True effort=none tokens=160 sha=899f61023395 finish=length rounds=41 accepted=118/185 ttft=12.858 decode=7.734 elapsed=20.592 queued=12.541 tok/s=20.6
+2026-12-13T17:53:15.994492131Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:17.391312195Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:17.391345715Z [tensorfold] done chatcmpl-e6669f1be7a73892f8eaee68a6d51fc1 prompt=68 cached=0 thinking=True effort=none tokens=160 sha=2d3c837bc625 finish=length rounds=50 accepted=109/192 ttft=12.038 decode=9.952 elapsed=21.990 queued=11.744 tok/s=16.0
+2026-12-13T17:53:17.391347907Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:18.357457535Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:18.357483391Z [tensorfold] done chatcmpl-e9b49894b5dfed46d9a3bd7512c0568b prompt=64 cached=0 thinking=True effort=none tokens=160 sha=bebd60b71b36 finish=length rounds=25 accepted=134/148 ttft=17.564 decode=5.390 elapsed=22.955 queued=17.279 tok/s=29.5
+2026-12-13T17:53:18.357485599Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:22.016658703Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:22.016685199Z [tensorfold] done chatcmpl-a7c7ea0f9930e38a3feafcefc9a6d0cc prompt=67 cached=0 thinking=True effort=none tokens=160 sha=84e97a79327c finish=length rounds=40 accepted=119/181 ttft=18.348 decode=8.265 elapsed=26.614 queued=18.057 tok/s=19.2
+2026-12-13T17:53:22.016686543Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:22.068817862Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:22.074352009Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:22.982582804Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:22.982606004Z [tensorfold] done chatcmpl-9d685d1ebab9a4231b9ba3f56a1e39d5 prompt=60 cached=0 thinking=True effort=none tokens=160 sha=8a793644cc17 finish=length rounds=26 accepted=133/175 ttft=22.257 decode=5.321 elapsed=27.578 queued=21.986 tok/s=29.9
+2026-12-13T17:53:22.982607412Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:25.793310262Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:25.793336246Z [tensorfold] done chatcmpl-e9680d78526004e2a7112b8c563f570d prompt=64 cached=0 thinking=True effort=none tokens=160 sha=172b09a97d4f finish=length rounds=53 accepted=106/184 ttft=20.871 decode=9.518 elapsed=30.389 queued=20.590 tok/s=16.7
+2026-12-13T17:53:25.793337766Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:25.793342790Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:25.793344166Z [tensorfold] done chatcmpl-707ec60ef5e5c3a2efcaec7cb4835d7f prompt=71 cached=0 thinking=True effort=none tokens=160 sha=a296501148f3 finish=length rounds=43 accepted=116/176 ttft=23.239 decode=7.149 elapsed=30.388 queued=22.952 tok/s=22.2
+2026-12-13T17:53:25.793345222Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:27.548321360Z [tensorfold] warning: a reply reached max_tokens while still thinking, so its content is empty and its text is all in reasoning_content; raise max_tokens, or send chat_template_kwargs {"enable_thinking": false} (server: --no-thinking)
+2026-12-13T17:53:27.548346256Z [tensorfold] done chatcmpl-241629f5806265d1fd1a7da429327a91 prompt=65 cached=0 thinking=True effort=none tokens=160 sha=450d912cf061 finish=length rounds=49 accepted=110/159 ttft=26.900 decode=5.243 elapsed=32.143 queued=26.611 tok/s=30.3
+2026-12-13T17:53:27.548347840Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:27.605781768Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:28.159895741Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:32.957020340Z [tensorfold] done chatcmpl-77edcafca733e94e8d51338c8326f1fc prompt=8219 cached=0 thinking=False effort=none tokens=1 sha=9ac3d96b5b48 finish=length rounds=0 accepted=0/0 ttft=5.343 decode=0.000 elapsed=5.343 queued=0.000 tok/s=0.0
+2026-12-13T17:53:32.964423053Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:34.199314220Z [tensorfold] done chatcmpl-fd5b23c766eba11a023f3466d00f3087 prompt=1947 cached=0 thinking=False effort=none tokens=1 sha=9ac3d96b5b48 finish=length rounds=0 accepted=0/0 ttft=1.241 decode=0.000 elapsed=1.241 queued=0.000 tok/s=0.0
+2026-12-13T17:53:36.961661424Z [tensorfold] 10.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 - key=env-1
+2026-12-13T17:53:37.065356867Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:37.069073488Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:52.066068327Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:53:52.069414691Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:07.074148011Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:07.077551814Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:22.071133967Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:22.075106988Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:37.073494760Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:37.076735939Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:52.066623780Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:54:52.070053887Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:07.071970865Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:07.075398636Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:22.076361265Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:22.080643310Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:37.069917922Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:37.072993931Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:52.073085497Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:55:52.076153153Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:07.072762248Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:07.076055329Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:22.071016046Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:22.074509064Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:37.074673301Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:37.077842477Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:52.074209769Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:56:52.077885443Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:07.079638843Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:07.082826227Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:22.071781486Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:22.075543271Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:30.608615427Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:30.611233722Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:37.082815289Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:37.086498467Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:52.083512855Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:57:52.086891312Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:07.077214580Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:07.080799229Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:22.073033034Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:22.077064003Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:37.049122727Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:37.051776461Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:52.072412827Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:58:52.076259251Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:07.086856656Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:07.091222890Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:22.076085767Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:22.079423534Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:37.076005599Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:37.079502279Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:52.073882621Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T17:59:52.076949684Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:07.073501448Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:07.076654879Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:22.075238416Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:22.078405414Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:37.083610348Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:37.087134803Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:52.080654325Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:00:52.083982732Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:07.086408947Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:07.090651116Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:22.083293695Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:22.086733926Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:37.084559009Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:37.087902647Z [tensorfold] 10.0.0.1 "GET /v1/models HTTP/1.1" 401 - key=unauthenticated
+2026-12-13T18:01:50.080089336Z [tensorfold] done chatcmpl-bf71285ea6e360f86b8a25e3ed4a6813 prompt=477449 cached=0 thinking=False effort=none tokens=11 sha=633af7ec60b6 finish=stop rounds=3 accepted=7/11 ttft=495.182 decode=0.414 elapsed=495.596 queued=0.000 tok/s=24.1
+2026-12-13T18:01:50.101817265Z [tensorfold] 10.0.0.1 "GET /health HTTP/1.1" 200 - key=unauthenticated

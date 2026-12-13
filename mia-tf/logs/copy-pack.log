@@ -1,0 +1,7 @@
+09:48:11 pass done; library done=0; spark-max files 33 127G; dirty 141032 kB
+10:04:15 pass done; library done=0; spark-max files 56 242G; dirty 448532 kB
+10:17:40 pass done; library done=0; spark-max files 78 337G; dirty 1269844 kB
+10:19:42 pass done; library done=1; spark-max files 78 337G; dirty 1332 kB
+checking 74 LFS files on spark-max
+rc=0
+COPY DONE 10:23:07

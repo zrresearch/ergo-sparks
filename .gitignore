@@ -2,3 +2,6 @@ exllamav3/
 third_party/
 __pycache__/
 reference/needle/*.txt
+mia-tf/recipe/
+mia-tf/tensorfold/
+mia-tf/tf-patched/

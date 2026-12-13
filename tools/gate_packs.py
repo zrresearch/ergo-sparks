@@ -4,7 +4,7 @@ only, mcg, BF16 rest), scored with our ExLlamaV3 `ergo` fork against our MXFP8 r
 
 The reference is Amazon's MXFP8 release run through ergo_ref.py, NOT BF16.
 
-  gate_packs.py --model DIR --layout ours|ergoq1|mia --ref REF.pt [--ref REF2.pt ...] --out OUT.pt [--overlay DIR]
+  gate_packs.py --model DIR --layout ours|ergoq1|mia|miav2 --ref REF.pt [--ref REF2.pt ...] --out OUT.pt [--overlay DIR]
 
 Layouts (tensor names are mapped in the loader's tables; no weight is changed):
   ours    zrresearch-Ergo-exl3-2.5bpw as converted (routed up carries the 1/4 fold, router stored (out, in) in FP16)
@@ -13,7 +13,10 @@ Layouts (tensor names are mapped in the loader's tables; no weight is changed):
           Hadamard on the output side is untouched; suh is shared): written once to --overlay (exact slices)
   mia     Mia-AiLab/Ergo-1.1T-EXL3-4x-DGX-Sparks: experts as model.layers.N.mlp.experts.E.*, everything else BF16 in
           Amazon's names and orientation (router and shared expert stored (in, out))
-For ergoq1 and mia the routed up projection has no 1/4 fold, so relu2(u) of layer 5 would overflow the FP16 input of
+  miav2   Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw (2026-12-13, ExLlamaV3 1.7.1, mul1, out_scales always): everything EXL3
+          except embeddings/norms/router (Ergo names, attention as one wqkv: split by the same overlay as ergoq1, from
+          whichever shard holds it), experts as model.layers.N.mlp.experts.E.* (renamed as for mia), router (in, out)
+For ergoq1, mia and miav2 the routed up projection has no 1/4 fold, so relu2(u) of layer 5 would overflow the FP16 input of
 the down projection (76,300 > 65,504 on our reference). The harness computes relu2(u / 4) = relu2(u) / 16 instead:
 a power-of-two scale ahead of the per-expert output RMSNorm, which removes it (eps 1e-12).
 
@@ -35,20 +38,24 @@ HBP_EXPERT = re.compile(r"^layers\.(\d+)\.feed_forward\.(up_proj|down_proj)\.(\d
 MIA_EXPERT = re.compile(r"^model\.layers\.(\d+)\.mlp\.experts\.(\d+)\.(up_proj|down_proj)\.(trellis|suh|svh|mcg|mul1)$")
 
 
-def make_overlay(model_dir, out_dir, q_rows, kv_rows):
-    """Split every layer's EXL3 wqkv into q_proj/k_proj/v_proj (output tile ranges; exact)."""
+def make_overlay(model_dir, out_dir, q_rows, kv_rows, file_of=None):
+    """Split every layer's EXL3 wqkv into q_proj/k_proj/v_proj (output tile ranges; exact).
+    file_of: optional {layer: shard file} (miav2: wqkv lives in ordinary shards, not layer-N files)"""
     os.makedirs(out_dir, exist_ok=True)
-    for fn in sorted(os.listdir(model_dir)):
-        m = re.match(r"layer-(\d+)\.safetensors$", fn)
-        if not m:
-            continue
-        dst = os.path.join(out_dir, f"qkv-{m.group(1)}.safetensors")
+    if file_of is None:
+        file_of = {int(m.group(1)): fn for fn in sorted(os.listdir(model_dir))
+                   if (m := re.match(r"layer-(\d+)\.safetensors$", fn))}
+    for i, fn in sorted(file_of.items()):
+        dst = os.path.join(out_dir, f"qkv-{i}.safetensors")
         if os.path.exists(dst):
             continue
-        i = int(m.group(1))
         p = f"layers.{i}.attention.wqkv"
-        with safe_open(os.path.join(model_dir, fn), framework="pt") as f:
-            tr, suh, svh, mk = (f.get_tensor(f"{p}.{s}") for s in ("trellis", "suh", "svh", "mul1"))
+        parts = []
+        for s in ("trellis", "suh", "svh", "mul1"):  # miav2: a tensor's parts can sit in different shards
+            f_s = fn[s] if isinstance(fn, dict) else fn
+            with safe_open(os.path.join(model_dir, f_s), framework="pt") as f:
+                parts.append(f.get_tensor(f"{p}.{s}"))
+        tr, suh, svh, mk = parts
         assert tr.shape[1] * 16 == q_rows + 2 * kv_rows and svh.numel() == q_rows + 2 * kv_rows, (tr.shape, svh.shape)
         out, r0 = {}, 0
         for name, n in (("q_proj", q_rows), ("k_proj", kv_rows), ("v_proj", kv_rows)):
@@ -96,6 +103,15 @@ def mia_name(k):
     return k
 
 
+def miav2_name(k):
+    m = MIA_EXPERT.match(k)
+    if m:
+        return f"layers.{m.group(1)}.feed_forward.experts.{m.group(2)}.{m.group(3)}.{m.group(4)}"
+    if ".attention.wqkv." in k:
+        return "_unused." + k  # replaced by the overlay's q/k/v
+    return k
+
+
 def load_refs(paths):
     seqs = []
     for p in paths:
@@ -116,7 +132,7 @@ def main():
     torch.use_deterministic_algorithms(True, warn_only=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--layout", required=True, choices=("ours", "ergoq1", "mia"))
+    ap.add_argument("--layout", required=True, choices=("ours", "ergoq1", "mia", "miav2"))
     ap.add_argument("--ref", required=True, action="append")
     ap.add_argument("--out", required=True)
     ap.add_argument("--overlay", help="ergoq1: directory for the split q/k/v tensors (made on first use)")
@@ -132,6 +148,19 @@ def main():
         assert a.overlay, "--overlay is required for ergoq1"
         make_overlay(a.model, a.overlay, config.num_q_heads * config.head_dim, config.num_kv_heads * config.head_dim)
         print("renamed", remap(stc, hbp_name))
+        stc.add_tensor_files(a.overlay)
+        stc.__dict__.pop("_get_tensor_file_map_trie", None)
+        stc.tensor_transposes = ("feed_forward.gate_kernel.weight",)
+    elif a.layout == "miav2":
+        assert a.overlay, "--overlay is required for miav2"
+        idx = json.load(open(os.path.join(a.model, "model.safetensors.index.json")))["weight_map"]
+        file_of = {}
+        for k, f in idx.items():
+            m = re.match(r"^layers\.(\d+)\.attention\.wqkv\.(trellis|suh|svh|mul1)$", k)
+            if m:
+                file_of.setdefault(int(m.group(1)), {})[m.group(2)] = f
+        make_overlay(a.model, a.overlay, config.num_q_heads * config.head_dim, config.num_kv_heads * config.head_dim, file_of)
+        print("renamed", remap(stc, miav2_name))
         stc.add_tensor_files(a.overlay)
         stc.__dict__.pop("_get_tensor_file_map_trie", None)
         stc.tensor_transposes = ("feed_forward.gate_kernel.weight",)

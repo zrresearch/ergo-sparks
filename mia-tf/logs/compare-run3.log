@@ -1,0 +1,149 @@
+===== 10:23:20 b-mia-default-1 (bench,prefill,exact,needle)
+10:32:40 healthy after 540 s
+=== 2026-12-13 10:32:40 b-mia-default-1 bench
+decode T=0.0 prose x1:   33.85 tok/s total ( 33.85/stream, reps 34.7, 33.8, 33.8)
+decode T=0.0 prose x2:   51.61 tok/s total ( 25.81/stream, reps 52.4, 49.6, 51.6)
+decode T=0.0 prose x4:   79.19 tok/s total ( 19.80/stream, reps 79.2, 78.4, 79.5)
+decode T=0.0 code  x1:   40.35 tok/s total ( 40.35/stream, reps 40.4, 40.4, 40.2)
+decode T=0.0 code  x2:   56.94 tok/s total ( 28.47/stream, reps 56.9, 53.6, 57.0)
+decode T=0.0 code  x4:   77.67 tok/s total ( 19.42/stream, reps 76.8, 77.7, 79.7)
+decode T=0.0 count x1:   36.83 tok/s total ( 36.83/stream, reps 36.8, 42.1, 34.9)
+decode T=0.0 count x2:   55.45 tok/s total ( 27.73/stream, reps 55.5, 63.0, 55.1)
+decode T=0.0 count x4:   86.14 tok/s total ( 21.53/stream, reps 85.5, 92.1, 86.1)
+decode T=1.0 prose x1:   30.19 tok/s total ( 30.19/stream, reps 28.1, 33.9, 30.2)
+decode T=1.0 prose x2:   48.65 tok/s total ( 24.32/stream, reps 40.8, 52.0, 48.6)
+decode T=1.0 prose x4:   68.11 tok/s total ( 17.03/stream, reps 61.3, 71.2, 68.1)
+decode T=1.0 code  x1:   35.63 tok/s total ( 35.63/stream, reps 34.9, 35.6, 35.8)
+decode T=1.0 code  x2:   50.78 tok/s total ( 25.39/stream, reps 52.1, 50.8, 49.6)
+decode T=1.0 code  x4:   70.97 tok/s total ( 17.74/stream, reps 73.6, 71.0, 70.7)
+decode T=1.0 count x1:   33.87 tok/s total ( 33.87/stream, reps 33.9, 31.5, 37.1)
+decode T=1.0 count x2:   53.32 tok/s total ( 26.66/stream, reps 51.8, 62.0, 53.3)
+decode T=1.0 count x4:   78.47 tok/s total ( 19.62/stream, reps 82.2, 78.5, 75.9)
+rc=0
+=== 2026-12-13 10:42:59 b-mia-default-1 prefillA
+decode T=0.0 prose x1:   47.64 tok/s total ( 47.64/stream, reps 47.3, 48.0)
+decode T=0.0 code  x1:   43.79 tok/s total ( 43.79/stream, reps 43.5, 44.1)
+decode T=0.0 count x1:   31.06 tok/s total ( 31.06/stream, reps 31.4, 30.7)
+prefill 5120:   1662.9 tok/s, ttft 2.54 s (prompt 4170, cached 0)
+prefill 10240:   1990.5 tok/s, ttft 4.15 s (prompt 8266, cached 0)
+prefill 40960:   1967.6 tok/s, ttft 16.70 s (prompt 32843, cached 0)
+prefill 81920:   1902.9 tok/s, ttft 34.48 s (prompt 65609, cached 0)
+rc=0
+=== 2026-12-13 10:45:02 b-mia-default-1 prefillB
+decode T=0.0 prose x1:   46.37 tok/s total ( 46.37/stream, reps 46.4)
+decode T=0.0 code  x1:   43.54 tok/s total ( 43.54/stream, reps 43.5)
+decode T=0.0 count x1:   30.99 tok/s total ( 30.99/stream, reps 31.0)
+prefill 163840:   1682.6 tok/s, ttft 77.94 s (prompt 131147, cached 0)
+prefill 327680:   1361.8 tok/s, ttft 192.55 s (prompt 262219, cached 0)
+rc=0
+=== 2026-12-13 10:49:36 b-mia-default-1 exact
+serial2  6/10 equal to serial; DIFF #0(prompt 0)@0 #3(prompt 3)@0 #5(prompt 5)@0 #8(prompt 8)@0
+serial-nodraft 0/10 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 8)@0 #9(prompt 9)@0
+conc8    1/8 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0
+same8    0/8 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 0)@0 #2(prompt 0)@0 #3(prompt 0)@0 #4(prompt 0)@0 #5(prompt 0)@0 #6(prompt 0)@0 #7(prompt 0)@0
+conc10   0/10 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 8)@0 #9(prompt 9)@0
+conc8x2  0/16 equal to serial; DIFF #0(prompt 0)@0 #1(prompt 1)@0 #2(prompt 2)@0 #3(prompt 3)@0 #4(prompt 4)@0 #5(prompt 5)@0 #6(prompt 6)@0 #7(prompt 7)@0 #8(prompt 2)@0 #9(prompt 3)@0 #10(prompt 4)@0 #11(prompt 5)@0 #12(prompt 6)@0 #13(prompt 7)@0 #14(prompt 8)@0 #15(prompt 9)@0
+EXACT_MAX FAIL: 7/62 replies equal to serial
+rc=1
+=== 2026-12-13 10:53:27 b-mia-default-1 needle
+needle size 477449 (target 500000) depth 0.5 (paragraph 2372 of 4961): ttft 495.2 s, found True (thinking off, max_tokens 256, 11 tokens out; in reasoning False; reply '0d728f2305')
+rc=0
+SUITE DONE b-mia-default-1 2026-12-13 11:01:50
+11:02:25 b-mia-default-1 stopped
+===== 11:02:25 b-se-bi11-1 (bench)
+11:05:55 healthy after 192 s
+=== 2026-12-13 11:05:55 b-se-bi11-1 bench
+decode T=0.0 prose x1:   28.74 tok/s total ( 28.74/stream, reps 28.7, 28.8, 28.7)
+decode T=0.0 prose x2:   44.92 tok/s total ( 22.46/stream, reps 44.9, 44.9, 45.0)
+decode T=0.0 prose x4:   69.53 tok/s total ( 17.38/stream, reps 69.7, 69.3, 69.5)
+decode T=0.0 code  x1:   33.80 tok/s total ( 33.80/stream, reps 33.8, 33.8, 33.8)
+decode T=0.0 code  x2:   49.81 tok/s total ( 24.90/stream, reps 49.8, 49.8, 49.4)
+decode T=0.0 code  x4:   70.38 tok/s total ( 17.59/stream, reps 70.4, 71.1, 69.9)
+decode T=0.0 count x1:   29.93 tok/s total ( 29.93/stream, reps 29.9, 30.0, 29.8)
+decode T=0.0 count x2:   50.10 tok/s total ( 25.05/stream, reps 51.4, 50.1, 49.8)
+decode T=0.0 count x4:   78.13 tok/s total ( 19.53/stream, reps 78.2, 78.1, 77.1)
+decode T=1.0 prose x1:   28.20 tok/s total ( 28.20/stream, reps 28.0, 30.2, 28.2)
+decode T=1.0 prose x2:   42.35 tok/s total ( 21.17/stream, reps 42.2, 42.3, 45.5)
+decode T=1.0 prose x4:   66.95 tok/s total ( 16.74/stream, reps 66.9, 67.5, 65.7)
+decode T=1.0 code  x1:   32.18 tok/s total ( 32.18/stream, reps 26.6, 32.6, 32.2)
+decode T=1.0 code  x2:   47.33 tok/s total ( 23.66/stream, reps 44.4, 48.7, 47.3)
+decode T=1.0 code  x4:   69.49 tok/s total ( 17.37/stream, reps 69.9, 68.9, 69.5)
+decode T=1.0 count x1:   30.44 tok/s total ( 30.44/stream, reps 30.4, 35.0, 27.8)
+decode T=1.0 count x2:   47.43 tok/s total ( 23.71/stream, reps 44.5, 55.6, 47.4)
+decode T=1.0 count x4:   73.43 tok/s total ( 18.36/stream, reps 75.1, 65.1, 73.4)
+rc=0
+SUITE DONE b-se-bi11-1 2026-12-13 11:17:40
+11:18:15 b-se-bi11-1 stopped
+===== 11:18:15 b-se-default-1 (bench,prefill,exact)
+11:21:57 healthy after 203 s
+=== 2026-12-13 11:21:57 b-se-default-1 bench
+decode T=0.0 prose x1:   33.62 tok/s total ( 33.62/stream, reps 30.6, 33.6, 33.7)
+decode T=0.0 prose x2:   47.21 tok/s total ( 23.61/stream, reps 47.2, 55.4, 46.7)
+decode T=0.0 prose x4:   69.79 tok/s total ( 17.45/stream, reps 68.4, 70.3, 69.8)
+decode T=0.0 code  x1:   30.88 tok/s total ( 30.88/stream, reps 30.9, 30.9, 30.9)
+decode T=0.0 code  x2:   60.86 tok/s total ( 30.43/stream, reps 60.9, 60.9, 55.2)
+decode T=0.0 code  x4:   76.57 tok/s total ( 19.14/stream, reps 74.6, 80.3, 76.6)
+decode T=0.0 count x1:   31.07 tok/s total ( 31.07/stream, reps 30.8, 31.1, 31.1)
+decode T=0.0 count x2:   54.98 tok/s total ( 27.49/stream, reps 55.0, 54.9, 60.5)
+decode T=0.0 count x4:   80.18 tok/s total ( 20.04/stream, reps 82.6, 80.2, 76.2)
+decode T=1.0 prose x1:   27.20 tok/s total ( 27.20/stream, reps 27.2, 29.1, 26.6)
+decode T=1.0 prose x2:   50.55 tok/s total ( 25.27/stream, reps 50.5, 48.1, 51.5)
+decode T=1.0 prose x4:   69.05 tok/s total ( 17.26/stream, reps 69.1, 69.2, 68.7)
+decode T=1.0 code  x1:   35.09 tok/s total ( 35.09/stream, reps 28.7, 36.7, 35.1)
+decode T=1.0 code  x2:   51.96 tok/s total ( 25.98/stream, reps 52.0, 51.3, 57.1)
+decode T=1.0 code  x4:   71.77 tok/s total ( 17.94/stream, reps 70.9, 71.8, 74.1)
+decode T=1.0 count x1:   34.64 tok/s total ( 34.64/stream, reps 55.8, 34.6, 29.9)
+decode T=1.0 count x2:   61.77 tok/s total ( 30.88/stream, reps 61.8, 59.3, 62.3)
+decode T=1.0 count x4:   76.31 tok/s total ( 19.08/stream, reps 81.2, 76.3, 75.4)
+rc=0
+=== 2026-12-13 11:32:20 b-se-default-1 prefillA
+decode T=0.0 prose x1:   68.66 tok/s total ( 68.66/stream, reps 67.6, 69.8)
+decode T=0.0 code  x1:   69.54 tok/s total ( 69.54/stream, reps 69.6, 69.5)
+decode T=0.0 count x1:   22.96 tok/s total ( 22.96/stream, reps 23.1, 22.9)
+prefill 5120:   2011.8 tok/s, ttft 2.07 s (prompt 4169, cached 0)
+prefill 10240:   1995.1 tok/s, ttft 4.14 s (prompt 8268, cached 0)
+prefill 40960:   2169.5 tok/s, ttft 15.14 s (prompt 32844, cached 0)
+prefill 81920:   2181.3 tok/s, ttft 30.08 s (prompt 65611, cached 0)
+rc=0
+=== 2026-12-13 11:34:11 b-se-default-1 prefillB
+decode T=0.0 prose x1:   68.28 tok/s total ( 68.28/stream, reps 68.3)
+decode T=0.0 code  x1:   69.22 tok/s total ( 69.22/stream, reps 69.2)
+decode T=0.0 count x1:   22.67 tok/s total ( 22.67/stream, reps 22.7)
+prefill 163840:   2056.6 tok/s, ttft 63.77 s (prompt 131146, cached 0)
+prefill 327680:   1824.1 tok/s, ttft 143.75 s (prompt 262218, cached 0)
+rc=0
+=== 2026-12-13 11:37:42 b-se-default-1 exact
+serial2  3/10 equal to serial; DIFF #0(prompt 0)@13 #1(prompt 1)@97 #3(prompt 3)@17 #4(prompt 4)@166 #6(prompt 6)@27 #8(prompt 8)@127 #9(prompt 9)@105
+conc8    0/8 equal to serial; DIFF #0(prompt 0)@13 #1(prompt 1)@97 #2(prompt 2)@89 #3(prompt 3)@41 #4(prompt 4)@24 #5(prompt 5)@90 #6(prompt 6)@27 #7(prompt 7)@18
+same8    0/8 equal to serial; DIFF #0(prompt 0)@13 #1(prompt 0)@55 #2(prompt 0)@13 #3(prompt 0)@13 #4(prompt 0)@13 #5(prompt 0)@13 #6(prompt 0)@13 #7(prompt 0)@13
+conc10   0/10 equal to serial; DIFF #0(prompt 0)@13 #1(prompt 1)@97 #2(prompt 2)@109 #3(prompt 3)@46 #4(prompt 4)@166 #5(prompt 5)@90 #6(prompt 6)@27 #7(prompt 7)@18 #8(prompt 8)@127 #9(prompt 9)@105
+conc8x2  0/16 equal to serial; DIFF #0(prompt 0)@13 #1(prompt 1)@97 #2(prompt 2)@87 #3(prompt 3)@41 #4(prompt 4)@225 #5(prompt 5)@13 #6(prompt 6)@13 #7(prompt 7)@18 #8(prompt 2)@18 #9(prompt 3)@46 #10(prompt 4)@166 #11(prompt 5)@90 #12(prompt 6)@13 #13(prompt 7)@18 #14(prompt 8)@24 #15(prompt 9)@135
+EXACT_MAX FAIL: 3/52 replies equal to serial
+rc=1
+SUITE DONE b-se-default-1 2026-12-13 11:40:04
+11:40:39 b-se-default-1 stopped
+===== 11:40:39 b-mia-default-2 (bench)
+11:50:21 healthy after 564 s
+=== 2026-12-13 11:50:21 b-mia-default-2 bench
+decode T=0.0 prose x1:   32.78 tok/s total ( 32.78/stream, reps 32.8, 36.4, 32.7)
+decode T=0.0 prose x2:   51.73 tok/s total ( 25.87/stream, reps 50.9, 51.7, 53.5)
+decode T=0.0 prose x4:   76.94 tok/s total ( 19.23/stream, reps 79.3, 76.0, 76.9)
+decode T=0.0 code  x1:   40.38 tok/s total ( 40.38/stream, reps 40.6, 38.2, 40.4)
+decode T=0.0 code  x2:   54.16 tok/s total ( 27.08/stream, reps 53.7, 56.4, 54.2)
+decode T=0.0 code  x4:   79.80 tok/s total ( 19.95/stream, reps 77.3, 79.8, 82.4)
+decode T=0.0 count x1:   38.38 tok/s total ( 38.38/stream, reps 42.0, 38.4, 37.5)
+decode T=0.0 count x2:   73.11 tok/s total ( 36.55/stream, reps 73.0, 73.1, 73.4)
+decode T=0.0 count x4:   78.24 tok/s total ( 19.56/stream, reps 78.2, 93.5, 78.2)
+decode T=1.0 prose x1:   33.87 tok/s total ( 33.87/stream, reps 29.2, 33.9, 36.6)
+decode T=1.0 prose x2:   47.63 tok/s total ( 23.81/stream, reps 38.3, 52.8, 47.6)
+decode T=1.0 prose x4:   65.71 tok/s total ( 16.43/stream, reps 65.7, 64.7, 69.1)
+decode T=1.0 code  x1:   33.59 tok/s total ( 33.59/stream, reps 33.5, 33.6, 33.6)
+decode T=1.0 code  x2:   52.06 tok/s total ( 26.03/stream, reps 52.1, 50.2, 53.9)
+decode T=1.0 code  x4:   70.70 tok/s total ( 17.67/stream, reps 68.8, 71.5, 70.7)
+decode T=1.0 count x1:   35.61 tok/s total ( 35.61/stream, reps 35.6, 33.1, 43.6)
+decode T=1.0 count x2:   58.60 tok/s total ( 29.30/stream, reps 58.6, 63.0, 51.6)
+decode T=1.0 count x4:   76.01 tok/s total ( 19.00/stream, reps 69.7, 80.5, 76.0)
+rc=0
+SUITE DONE b-mia-default-2 2026-12-13 12:00:32
+12:01:08 b-mia-default-2 stopped
+COMPARE DONE 12:01:08

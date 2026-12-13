@@ -1,0 +1,27 @@
+2026-12-13T18:41:03.645596623Z 
+2026-12-13T18:41:03.645642495Z ==========
+2026-12-13T18:41:03.645651231Z == CUDA ==
+2026-12-13T18:41:03.645709856Z ==========
+2026-12-13T18:41:03.649449134Z 
+2026-12-13T18:41:03.649469694Z CUDA Version 13.3.1
+2026-12-13T18:41:03.651122459Z 
+2026-12-13T18:41:03.651129051Z Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+2026-12-13T18:41:03.652355861Z 
+2026-12-13T18:41:03.652362293Z This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+2026-12-13T18:41:03.652363493Z By pulling and using the container, you accept the terms and conditions of this license:
+2026-12-13T18:41:03.652364613Z https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+2026-12-13T18:41:03.652365685Z 
+2026-12-13T18:41:03.652366629Z A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+2026-12-13T18:41:03.665312860Z 
+2026-12-13T18:41:04.085189713Z info: p2p: rank 3 of 4: NCCL's init log is at /tmp/tf-p2p-akpLtk/nccl.log until startup diagnostics finish; if this rank stops before then, that file holds NCCL's last lines
+2026-12-13T18:41:04.502116895Z info: [tensorfold] tp roce: rocep1s0f0 GID 5 (10.0.9.13), MTU enum 5, 3 queue pairs
+2026-12-13T18:41:04.510350512Z info: [tensorfold] tp roce: roceP2p1s0f0 GID 5 (10.0.9.13), MTU enum 5, 3 queue pairs
+2026-12-13T18:41:04.539176853Z info: [tensorfold] tp roce: rank 3 -> rank 0: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T18:41:04.540489695Z info: [tensorfold] tp roce: rank 3 -> rank 1: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T18:41:04.541902267Z info: [tensorfold] tp roce: rank 3 -> rank 2: HCA pairs { 0, 1 } from ours { 0, 1 }
+2026-12-13T18:41:04.541904251Z info: [tensorfold] tp roce: rank 3 registered region 0xf3addd234000 len 20979712; HCA 0 lkey 0x1822df rkey 0x1822df; HCA 1 lkey 0x19dddb rkey 0x19dddb; rank 0 region 0xfe9eecb9d000 rkey 0x17e7a4/0x198e8e; rank 1 region 0xeb29c5f8a000 rkey 0x17833e/0x198a87; rank 2 region 0xf00e9d234000 rkey 0x181ad7/0x19a9a7
+2026-12-13T18:41:04.680803401Z info: p2p: rank 3 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+2026-12-13T18:41:04.680821002Z info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+2026-12-13T18:41:04.680822138Z info: p2p: NCCL transport (this rank's connections): rank 2 NET/IB (4 connections); rank 0 NET/IB (4 connections)
+2026-12-13T18:41:04.680823050Z info: [tensorfold] tp: rank 3 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+2026-12-13T18:41:04.681002907Z info: [tensorfold] tp: plan link rank 3 pinned to CPU 15

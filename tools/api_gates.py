@@ -45,6 +45,7 @@ def chat(a, content, max_tokens, temperature=0.0, seed=7, extra=None, parts=None
     parts: optional dict, filled with the reply's "content" and "reasoning" separately"""
     body = {"model": a.model, "messages": [{"role": "user", "content": content}], "max_tokens": max_tokens,
             "temperature": temperature, "seed": seed, "stream": True, "stream_options": {"include_usage": True}}
+    body.update(getattr(a, "extra_json", None) or {})  # --extra: e.g. {"top_k": 20} for a recipe's sampling setting
     body.update(extra or {})
     t0 = time.time(); first = last = None; text = []; usage = {}
     with post(a.url + "/v1/chat/completions", body, True) as r:
@@ -278,6 +279,7 @@ def main():
     ap.add_argument("--size", type=int, help="reuse/longdecode: filler tokens (default 30000 / 32768); needle: target "
                     "prompt tokens (default 24000; --legacy-needle: nominal filler size, default 200000)")
     ap.add_argument("--turns", type=int, default=4)
+    ap.add_argument("--extra", default="", help='JSON merged into every request body, e.g. \'{"top_k": 20}\'')
     ap.add_argument("--min-reuse", type=float, default=0.9); ap.add_argument("--depth", type=float, default=0.6)
     ap.add_argument("--needle-tokens", type=int, help="needle max_tokens (default 256 thinking off, 2048 low, 64 legacy)")
     ap.add_argument("--reasoning-effort", default="", help="--legacy-needle only")
@@ -288,6 +290,7 @@ def main():
     ap.add_argument("--save", help="needle: write the phrase, usage and full reply to this JSON file")
     a = ap.parse_args()
     a.url = a.url.rstrip("/").removesuffix("/v1")
+    a.extra_json = json.loads(a.extra) if a.extra else {}
     global API_KEY
     API_KEY = a.api_key or (open(a.api_key_file).read().strip().removeprefix("VLLM_API_KEY=") if a.api_key_file else "")
     try:

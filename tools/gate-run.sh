@@ -8,7 +8,7 @@
 set -uo pipefail
 H=$1; M=$2; LAY=$3; OUT=$4; shift 4
 refs=""; for r in "$@"; do refs+=" --ref /ergo/runs/$r"; done
-ov=""; [ "$LAY" = ergoq1 ] && ov="--overlay /ergo/overlay-$(basename $M)"
+ov=""; [ "$LAY" = ergoq1 ] || [ "$LAY" = miav2 ] && ov="--overlay /ergo/overlay-$(basename $M)"
 scp -q ~/research/ergo-sparks/tools/gate_packs.py user@$H:ergo/src/ || exit 1
 ssh user@$H "mkdir -p ~/ergo/tune"
 F='^(=+|== PyTorch ==|NVIDIA Release|PyTorch Version|Container image|Copyright|All rights|Various files|GOVERNING|\(found|and the Product|NOTE: |   insufficient|   docker run|W1.*_pytree|  Using CUDA|  See https|WARNING: The NVIDIA)|^\s*$'
