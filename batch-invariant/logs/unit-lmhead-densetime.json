@@ -1,0 +1,9 @@
+[
+ {
+  "name": "lm_head int8_mm for all M (candidate)",
+  "repeatable": true,
+  "fails": [],
+  "checked": 177,
+  "ok": true
+ }
+]

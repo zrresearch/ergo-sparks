@@ -1,0 +1,6 @@
+prompt 0: serial a525d37aa5a1  nodraft -             conc a525d37aa5a1
+prompt 1: serial 925062b7b6f6  nodraft -             conc 925062b7b6f6
+prompt 2: serial 32d66c2b3e4a  nodraft -             conc 32d66c2b3e4a
+prompt 3: serial 64a9201d05a4  nodraft -             conc 64a9201d05a4
+prompt 4: serial c56e067a974e  nodraft -             conc c56e067a974e
+PASS (concurrency); drafting check UNCHECKED: no --no-draft-field

@@ -1,0 +1,66 @@
+From 19c46d4200b38cf6f41e3377eaff543afc3e4f8f Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 15:41:10 -0700
+Subject: [PATCH 09/10] BI 9: attention 3D scratch sized for the scheduler's
+ maximum; fail closed on the target (SPARK_ERGO_BI_ATTN)
+
+Mechanism: vLLM sizes the Triton 3D split-K scratch as max_num_seqs x the spec query length. Without drafts that
+is 8 rows, so a launch of 8 sequences x 2 rows (seen at the no-draft warm-up, graph capture of T=16) did not fit
+and fell back to the 2D kernel, whose KV walk is not the 3D form: such a launch is not batch-invariant. With the
+flag the scratch is allocated for max_num_seqs x MAX_3D_QUERY_LEN (8 x 8 = 64) rows, and a target (FP8 KV) decode
+launch that still cannot take 3D raises instead of falling back. Drafter layers (BF16 KV) keep the logged warning.
+With drafts (K=7) the scratch was already 64 rows; serving steps never exceeded it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/triton_attn_sm121.py | 25 ++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/spark_ergo/vllm_plugin/triton_attn_sm121.py b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+index cb1d19f..0d6f13e 100644
+--- a/spark_ergo/vllm_plugin/triton_attn_sm121.py
++++ b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+@@ -218,10 +218,17 @@ def _sm121_fast_unified_attention(orig_fn: Any, *args: Any, **kwargs: Any) -> An
+     if bi_attn:
+         if sliding_window_val > 0:
+             use_3d = False
++        elif not use_3d and k_is_fp8:
++            # Fail closed on the target model (FP8 KV): the 2D fallback is not batch-invariant. patched_init sizes the
++            # segment buffers for max_num_seqs x MAX_3D_QUERY_LEN rows under this flag, so a decode/verify launch
++            # within the scheduler's limits always fits.
++            raise RuntimeError(
++                "SPARK_ERGO_BI_ATTN: a target decode launch on a global layer could not take the 3D split "
++                f"(seqs={num_seqs}, q rows={int(q_in.shape[0])}, segment buffer rows={int(softmax_segm_max.shape[0])}, "
++                f"threshold={seq_threshold_3D})"
++            )
+         elif not use_3d and len(_BI_ATTN_WARNED) < 20:
+-            # Seen only in the no-draft warm-up (8 seqs x 2 rows > segment buffers sized for 8 rows); a serving step
+-            # has at most max_num_seqs * (1 + K) rows, within the buffers. Logged each time (first 20) so a gate run
+-            # can check none happens while serving.
++            # drafter layers (BF16 KV): drafts do not change greedy output; logged (first 20)
+             _BI_ATTN_WARNED.append(1)
+             logging.getLogger("vllm.spark_ergo.triton_attn_sm121").warning(
+                 "SPARK_ERGO_BI_ATTN: a decode launch on a global layer could not take the 3D split "
+@@ -421,8 +428,16 @@ def install_sm121_triton_attn_patch() -> None:
+             orig_init(self, *args, **kwargs)
+             if self.headdim == 128 and self.num_heads_q // max(1, self.num_heads_kv) == 8:
+                 target_segs = sm121_attn_segments()
+-                if self.num_par_softmax_segments < target_segs:
+-                    max_toks = int(self.softmax_segm_max.shape[0])
++                max_toks = int(self.softmax_segm_max.shape[0])
++                bi_rows = 0
++                if os.environ.get("SPARK_ERGO_BI_ATTN", "0") == "1":
++                    # batch-invariant: every decode/verify launch the scheduler can form must fit the 3D scratch
++                    # (vLLM sizes it max_num_seqs x the spec query length: 8 rows without drafts, so the no-draft
++                    # warm-up's 8 seqs x 2 rows fell back to 2D)
++                    bi_rows = int(self.vllm_config.scheduler_config.max_num_seqs) * int(getattr(tua, "MAX_3D_QUERY_LEN", 8))
++                if self.num_par_softmax_segments < target_segs or max_toks < bi_rows:
++                    max_toks = max(max_toks, bi_rows)
++                    target_segs = max(target_segs, self.num_par_softmax_segments)
+                     dev = self.softmax_segm_max.device
+                     self.num_par_softmax_segments = target_segs
+                     self.softmax_segm_output = torch.empty(
+-- 
+2.53.0
+

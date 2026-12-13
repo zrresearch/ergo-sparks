@@ -1,0 +1,38 @@
+From 1462d19d7ea99fa4641d084fd2b44ca5f36e37a7 Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 14:09:00 -0700
+Subject: [PATCH 06/10] BI 6: batch-invariant router only on steps of <= 64
+ rows (SPARK_ERGO_BI_ROUTER_MAX_ROWS, default 64)
+
+Mechanism: with solo prompt steps (BI 4/5) a prompt chunk's rows never share a step with other requests, so
+its router need not be batch-invariant; only decode/verify steps (<= 64 rows, the decode graph limit) need
+the persistent matmul. Prompt chunks of 65-255 rows go back to cuBLAS (>= 256 already take the FP8 router).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/ergo_exl3_model.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/spark_ergo/vllm_plugin/ergo_exl3_model.py b/spark_ergo/vllm_plugin/ergo_exl3_model.py
+index bca655a..6e53f15 100644
+--- a/spark_ergo/vllm_plugin/ergo_exl3_model.py
++++ b/spark_ergo/vllm_plugin/ergo_exl3_model.py
+@@ -897,7 +897,13 @@ class ErgoExl3TPMoEFeedForward(ErgoMoEFeedForward):
+             return ergo_route(
+                 router_logits, self.router_bias, self.top_k, self.routed_scaling_factor
+             )
+-        if os.environ.get("SPARK_ERGO_BI_ROUTER", "0") == "1" and x.is_cuda:
++        if (
++            os.environ.get("SPARK_ERGO_BI_ROUTER", "0") == "1"
++            and x.is_cuda
++            # decode/verify steps only: prompt chunks run solo (SPARK_ERGO_BI_SOLO_PREFILL), so their rows do not
++            # depend on other requests and keep the faster cuBLAS router
++            and x.shape[0] <= int(os.environ.get("SPARK_ERGO_BI_ROUTER_MAX_ROWS", "64") or 64)
++        ):
+             # Batch-invariant router (default off): vLLM's persistent Triton matmul uses one tile shape and one
+             # K order for every M (cuBLAS picks its algorithm by M). BF16 products, FP32 accumulation and output,
+             # as torch.mm(out_dtype=float32).
+-- 
+2.53.0
+

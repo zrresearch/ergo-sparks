@@ -1,0 +1,67 @@
+From 05389ff21498e35c38a921a338d7e48b3d46c269 Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 13:55:21 -0700
+Subject: [PATCH 01/10] BI 1/5: dense FP8 linears in fixed 16-row W8A16 GEMV
+ slices (SPARK_ERGO_BI_DENSE_GEMV_ROWS, default 0)
+
+Mechanism: at <= gemv_max_m (8) rows the dense FP8 linears ran the W8A16 GEMV; above it, W8A8 per-token
+FP8 activations + CUTLASS, so a row's bits changed when the batch crossed 8 rows. With R > 0 every batch of
+at most R rows runs the GEMV in 16-row slices; the GEMV's per-row K order does not depend on M.
+Unit test (row_invariance.py dense_fp8, 5 shapes, M 1..64, 3 positions): byte-equal to the lone row.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/ergo_exl3_quant.py | 29 +++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/spark_ergo/vllm_plugin/ergo_exl3_quant.py b/spark_ergo/vllm_plugin/ergo_exl3_quant.py
+index 3fe1003..9102ab9 100644
+--- a/spark_ergo/vllm_plugin/ergo_exl3_quant.py
++++ b/spark_ergo/vllm_plugin/ergo_exl3_quant.py
+@@ -99,6 +99,14 @@ def use_torch_scaled_mm(mode: str, m: int, k: int, n: int) -> bool:
+     return mode == "1" or (k >= 8192 and n == 2560)
+ 
+ 
++def _bi_dense_gemv_rows() -> int:
++    """SPARK_ERGO_BI_DENSE_GEMV_ROWS (0 = off): batches up to this many rows run the W8A16 GEMV in 16-row slices."""
++    try:
++        return max(0, int(os.environ.get("SPARK_ERGO_BI_DENSE_GEMV_ROWS", "0") or 0))
++    except ValueError:
++        return 0
++
++
+ @functools.cache
+ def fp8_per_token_linear_method_cls() -> type:
+     """Build `ErgoFp8PerTokenLinearMethod` on first use.
+@@ -158,6 +166,27 @@ def fp8_per_token_linear_method_cls() -> type:
+             x_2d = x.reshape(-1, x.shape[-1]).contiguous()
+             m, k = x_2d.shape
+             n = w_t.shape[1]
++            # Batch-invariant decode (SPARK_ERGO_BI_DENSE_GEMV_ROWS=R, default 0 = off): every batch of at most
++            # R rows takes the W8A16 GEMV in fixed 16-row slices, so a row gets the same bits at any batch size
++            # (the GEMV's per-row K order does not depend on M; the W8A8 CUTLASS path quantizes activations).
++            bi_rows = _bi_dense_gemv_rows()
++            if bi_rows and m <= bi_rows and fp8_gemv_sm121.supports(
++                x_2d[: min(m, fp8_gemv_sm121.MAX_M)], w_t, w_scale, bias, fp8_gemv_sm121.MAX_M
++            ):
++                dest = (
++                    out
++                    if (out is not None and out.dtype == x.dtype and out.is_contiguous() and out.numel() == m * n)
++                    else torch.empty((m, n), dtype=x.dtype, device=x.device)
++                )
++                dv = dest.view(m, n)
++                step = fp8_gemv_sm121.MAX_M
++                for i in range(0, m, step):
++                    j = min(i + step, m)
++                    fp8_gemv_sm121.fp8_gemv_sm121(x_2d[i:j], w_t, w_scale, bias, out=dv[i:j])
++                if out is not None and dest.data_ptr() != out.data_ptr():
++                    out.copy_(dv.reshape(out.shape))
++                    return out
++                return dest if out is not None else dv.reshape(*x.shape[:-1], n)
+             if m <= self.gemv_max_m and fp8_gemv_sm121.supports(
+                 x_2d, w_t, w_scale, bias, self.gemv_max_m
+             ):
+-- 
+2.53.0
+

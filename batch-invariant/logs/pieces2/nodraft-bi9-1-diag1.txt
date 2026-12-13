@@ -1,0 +1,20 @@
+## exact_diag nodraft-bi9-1-1 model=amazon-ergo-tp4-ring-exl3-250 tokens=160 (token ids from logprobs; margin = logprob gap top-1 vs top-2 in serialA)
+logprob tokens per reply: [160, 160, 160, 160, 160] completion_tokens: [160, 160, 160, 160, 160]
+serialB  prompt 0: same
+serialB  prompt 1: same
+serialB  prompt 2: same
+serialB  prompt 3: same
+serialB  prompt 4: same
+conc2    prompt 0: same
+conc2    prompt 1: same
+conc2    prompt 2: same
+conc2    prompt 3: same
+conc2    prompt 4: same
+conc5    prompt 0: same
+conc5    prompt 1: same
+conc5    prompt 2: same
+conc5    prompt 3: same
+conc5    prompt 4: same
+conc2    prompt 0 (second copy, beside prompt 4): same
+same2    prompt 0 x2: same; same; copies identical to each other: True
+same5    prompt 0 x5: same; same; same; same; same; copies identical to each other: True

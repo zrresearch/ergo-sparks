@@ -1,0 +1,9 @@
+attn global L=5000 q=1 segs=32 buf=64      repeatable=True  checked= 128 PASS
+attn global L=5000 q=8 segs=32 buf=64      repeatable=True  checked= 128 PASS
+attn global L=700 q=1 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn global L=700 q=8 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=5000 q=1 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=5000 q=8 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=300 q=1 segs=32 buf=64        repeatable=True  checked= 128 PASS
+attn sw512 L=300 q=8 segs=32 buf=64        repeatable=True  checked= 128 PASS
+attn global q=1, buffers of 8 rows (no-draft sizing) RAISES (fail closed): SPARK_ERGO_BI_ATTN: a target decode launch on a global layer could not take the 3D split (seqs=6, q rows=10, segment buf

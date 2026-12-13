@@ -1,0 +1,72 @@
+===== 14:23:39 mode bi7 (run bi7-1)
+14:26:43 healthy after 183 s; image spark-ergo-exl3:bi-6db6eda; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=1 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   26.61 tok/s total ( 26.61/stream, reps 26.6, 26.6, 26.6)
+decode T=0.0 prose x4:   60.23 tok/s total ( 15.06/stream, reps 60.2, 60.4, 60.0)
+decode T=0.0 code  x1:   27.31 tok/s total ( 27.31/stream, reps 27.3, 27.3, 27.3)
+decode T=0.0 code  x4:   65.52 tok/s total ( 16.38/stream, reps 65.9, 65.5, 65.4)
+decode T=0.0 count x1:   34.78 tok/s total ( 34.78/stream, reps 34.8, 34.7, 34.8)
+decode T=0.0 count x4:   68.76 tok/s total ( 17.19/stream, reps 68.8, 69.0, 67.9)
+prefill 8192:   2101.7 tok/s, ttft 3.15 s (prompt 6629, cached 0)
+prefill 32768:   1865.4 tok/s, ttft 14.09 s (prompt 26287, cached 0)
+exact_diag pass 1: 0 same, 0 DIFF
+exact_diag pass 2: 0 same, 0 DIFF
+api_gates exact rc=2 could not run: <urlopen error [Errno 111] Connection refused>
+kl_api run rc=1 urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+exact_long rc=1
+  File "/usr/lib/python3.14/urllib/request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 870, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/socket.py", line 855, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/research/ergo-sparks/batch-invariant/tools/exact_long.py", line 25, in <module>
+    MODEL = json.load(urllib.request.urlopen(urllib.request.Request(a.url + "/v1/models", headers=H), timeout=60))["data"][0]["id"]
+                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+solo-prefill violations: 0
+14:37:14 bi7-1 stopped
+===== 14:37:14 mode nodraft-bi7 (run nodraft-bi7-1)

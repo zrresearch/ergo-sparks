@@ -1,0 +1,9 @@
+prompt seq 1/8 done
+prompt seq 2/8 done
+prompt seq 3/8 done
+prompt seq 4/8 done
+prompt seq 5/8 done
+prompt seq 6/8 done
+prompt seq 7/8 done
+prompt seq 8/8 done
+saved ~/research/ergo-sparks/batch-invariant/logs/kl/base-2.json

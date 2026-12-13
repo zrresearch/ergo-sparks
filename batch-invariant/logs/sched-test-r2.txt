@@ -1,0 +1,17 @@
+sync  two at once                steps  29 (P 7, D 22)  PASS
+sync  arrive while decoding      steps  37 (P 8, D 29)  PASS
+sync  five at once               steps  29 (P 11, D 18)  PASS
+sync  shared prefix + repeat     steps  48 (P 9, D 14)  PASS
+sync  tight KV (20 blocks)       steps 298 preempted 2 empty-with-decodes 8  PASS
+sync  refuses long_prefill_token_threshold=32 PASS (SPARK_ERGO_BI_SOLO_PREFILL needs long_prefill_token_threshold=0)
+sync  refuses KV connector present     PASS (SPARK_ERGO_BI_PREFIX_ALIGN aligns local prefix-cache hits only; no KV )
+sync  restore after exception       PASS
+async two at once                steps  30 (P 7, D 22)  PASS
+async arrive while decoding      steps  38 (P 8, D 29)  PASS
+async five at once               steps  30 (P 11, D 18)  PASS
+async shared prefix + repeat     steps  49 (P 9, D 14)  PASS
+async tight KV (20 blocks)       steps 301 preempted 2 empty-with-decodes 11  PASS
+async refuses long_prefill_token_threshold=32 PASS (SPARK_ERGO_BI_SOLO_PREFILL needs long_prefill_token_threshold=0)
+async refuses KV connector present     PASS (SPARK_ERGO_BI_PREFIX_ALIGN aligns local prefix-cache hits only; no KV )
+async restore after exception       PASS
+SCHED TEST PASS

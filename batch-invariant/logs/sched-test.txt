@@ -1,0 +1,11 @@
+sync  two at once                steps  29 (P 7, D 22)  PASS
+sync  arrive while decoding      steps  37 (P 8, D 29)  PASS
+sync  five at once               steps  29 (P 11, D 18)  PASS
+sync  shared prefix + repeat     steps  48 (P 9, D 14)  PASS
+sync  restore after exception       PASS
+async two at once                steps  30 (P 7, D 22)  PASS
+async arrive while decoding      steps  38 (P 8, D 29)  PASS
+async five at once               steps  30 (P 11, D 18)  PASS
+async shared prefix + repeat     steps  49 (P 9, D 14)  PASS
+async restore after exception       PASS
+SCHED TEST PASS

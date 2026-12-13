@@ -1,0 +1,164 @@
+From 48a569c711e6d9a4ea09c68c8f34618c57ea7cad Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 14:54:43 -0700
+Subject: [PATCH 08/10] BI 8: fixes from the Codex sign-off review (round 1)
+
+- bi_scheduler: prompt work counts every waiting queue (waiting, kv_holding_waiting, async_kv_waiting) and the
+  active-request cap counts paused streaming sessions, as vLLM's own admission does (review 1: a request in
+  kv_holding_waiting could never be admitted). Fails closed at the first schedule() if
+  long_prefill_token_threshold > 0 (review 3: chunk sizes would depend on load) or if SPARK_ERGO_BI_PREFIX_ALIGN
+  is set with a KV connector (review 2: connector and external hits are not aligned).
+- bi_prefix_align: probe the hit with the coordinator's read-only lookup, then run the adopting lookup once at
+  the aligned length (review 5: the first, discarded lookup emitted cache events).
+- triton_attn_sm121: the BI fallback warning is logged for each of the first 20 launches, not once, so a gate
+  can check that none happens while serving (review 4; the only one seen is the no-draft warm-up, 8 seqs x 2 rows
+  against segment buffers sized for 8 rows).
+- ergo_exl3_quant (patch 1, superseded): check the out tensor's device (review 6). int8_mm docstring updated.
+Test: tools/sched_test.py drives vLLM's Scheduler and AsyncScheduler (CPU, fake runner): solo rule, chunk
+boundaries equal to the request alone, aligned hits (192 and 128 of 64-token units), progress, cap/gate restore
+after an exception: PASS; the same test without the patches FAILs in all 10 cases (negative control).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/bi_prefix_align.py   | 26 ++++++++++++---------
+ spark_ergo/vllm_plugin/bi_scheduler.py      | 19 ++++++++++-----
+ spark_ergo/vllm_plugin/ergo_exl3_quant.py   |  3 ++-
+ spark_ergo/vllm_plugin/int8_mm_sm121.py     |  3 ++-
+ spark_ergo/vllm_plugin/triton_attn_sm121.py |  6 +++--
+ 5 files changed, 36 insertions(+), 21 deletions(-)
+
+diff --git a/spark_ergo/vllm_plugin/bi_prefix_align.py b/spark_ergo/vllm_plugin/bi_prefix_align.py
+index 3af914d..5540455 100644
+--- a/spark_ergo/vllm_plugin/bi_prefix_align.py
++++ b/spark_ergo/vllm_plugin/bi_prefix_align.py
+@@ -7,8 +7,12 @@ multiple of the given alignment (set it to `--max-num-batched-tokens`): the reus
+ and the remaining chunks have the cold run's boundaries, so a cached prompt reproduces the cold prompt's bits.
+ Hits shorter than one alignment unit are dropped (those prompts recompute from token 0).
+ 
+-Mechanism: wrap `KVCacheManager.get_computed_blocks`; when the hit is not aligned, look it up again with
+-`max_cache_hit_length` set to the rounded-down length (the same bound the scheduler already passes for other limits).
++Mechanism: wrap `KVCacheManager.get_computed_blocks`. First probe the hit length with the coordinator's read-only
++lookup (the one `get_num_cached_tokens` uses: no references, no allocation, no events), round it down, then run the
++original lookup once with `max_cache_hit_length` set to the rounded length (the bound the scheduler already passes
++for other limits). A result that is still not aligned (e.g. a sliding-window group that cannot end there) is dropped.
++Scope: local prefix-cache hits only. KV-connector paths (`get_computed_blocks_for_connector`, external tokens) are
++not aligned; bi_scheduler refuses to run with a KV connector while this flag is set.
+ """
+ 
+ from __future__ import annotations
+@@ -41,17 +45,17 @@ def install_bi_prefix_align_patch() -> bool:
+     orig = KVCacheManager.get_computed_blocks
+ 
+     def get_computed_blocks(self: Any, request: Any, max_cache_hit_length: int | None = None) -> Any:
+-        blocks, n, boundary = orig(self, request, max_cache_hit_length)
+-        for _ in range(4):
+-            if n % align == 0:
+-                return blocks, n, boundary
+-            bound = (n // align) * align
+-            if bound <= 0:
+-                return self.empty_kv_cache_blocks, 0, 0
+-            blocks, n, boundary = orig(self, request, bound)
++        if not self.prefix_cache_lookup_enabled(request):
++            return orig(self, request, max_cache_hit_length)
++        bound = request.get_max_cache_hit_length(max_cache_hit_length)
++        _, probe, _ = self.coordinator.find_longest_cache_hit(request.block_hashes, bound)  # read-only
++        aligned = (probe // align) * align
++        if aligned <= 0:
++            return self.empty_kv_cache_blocks, 0, 0
++        blocks, n, boundary = orig(self, request, aligned)
+         if n % align == 0:
+             return blocks, n, boundary
+-        logger.warning("SPARK_ERGO_BI_PREFIX_ALIGN: hit %d not aligned to %d after retries; dropping it", n, align)
++        logger.warning("SPARK_ERGO_BI_PREFIX_ALIGN: hit %d not aligned to %d; dropping it", n, align)
+         return self.empty_kv_cache_blocks, 0, 0
+ 
+     KVCacheManager.get_computed_blocks = get_computed_blocks
+diff --git a/spark_ergo/vllm_plugin/bi_scheduler.py b/spark_ergo/vllm_plugin/bi_scheduler.py
+index 58863ae..f778544 100644
+--- a/spark_ergo/vllm_plugin/bi_scheduler.py
++++ b/spark_ergo/vllm_plugin/bi_scheduler.py
+@@ -46,14 +46,21 @@ def install_bi_scheduler_patch() -> bool:
+ 
+     def schedule(self: Any, *args: Any, **kwargs: Any) -> Any:
+         if not getattr(self, "_bi_checked", False):
+-            self._bi_checked = True
++            # fail closed on settings that make a prompt's chunks depend on other requests
+             if getattr(self.scheduler_config, "long_prefill_token_threshold", 0):
+-                # the threshold applies only when more than one request is eligible, so chunk sizes would depend on load
+-                logger.warning("SPARK_ERGO_BI_SOLO_PREFILL: long_prefill_token_threshold is set; chunk sizes then vary with load")
++                # applied only when more than one request is eligible, so chunk sizes would depend on load
++                raise RuntimeError("SPARK_ERGO_BI_SOLO_PREFILL needs long_prefill_token_threshold=0")
++            if os.environ.get("SPARK_ERGO_BI_PREFIX_ALIGN", "0") not in ("", "0") and getattr(self, "connector", None) is not None:
++                raise RuntimeError("SPARK_ERGO_BI_PREFIX_ALIGN aligns local prefix-cache hits only; no KV connector allowed")
++            self._bi_checked = True
+         running = list(self.running)
+         prompt_running = [r for r in running if _prompt_pending(r)]
+         decodes = [r for r in running if not _prompt_pending(r)]
+-        waiting = len(self.waiting) > 0
++        # every queue a new request can come from (vLLM's get_request_counts covers all of them)
++        waiting = any(len(q) > 0 for q in (self.waiting, getattr(self, "kv_holding_waiting", ()),
++                                           getattr(self, "async_kv_waiting", ())))
++        # paused streaming sessions hold an active slot outside self.running (vLLM counts them the same way)
++        n_active = len(running) + int(getattr(self, "num_waiting_for_streaming_input", 0) or 0)
+         prompt_work = bool(prompt_running) or waiting
+         last = getattr(self, "_bi_last_mode", "D")
+         if prompt_work and decodes:
+@@ -69,10 +76,10 @@ def install_bi_scheduler_patch() -> bool:
+             target = prompt_running[0] if prompt_running else None
+             hide = [r for r in running if r is not target]
+             # admit no new request when a running prompt is the target, else at most one
+-            new_cap = min(cap, len(running) + (0 if target is not None else 1))
++            new_cap = min(cap, n_active + (0 if target is not None else 1))
+         else:
+             hide = prompt_running
+-            new_cap = min(cap, len(running))  # decode step: admit nothing
++            new_cap = min(cap, n_active)  # decode step: admit nothing
+         saved = [(r, r.next_decode_eligible_step) for r in hide]
+         for r in hide:
+             r.next_decode_eligible_step = gate
+diff --git a/spark_ergo/vllm_plugin/ergo_exl3_quant.py b/spark_ergo/vllm_plugin/ergo_exl3_quant.py
+index 9102ab9..afb7ea4 100644
+--- a/spark_ergo/vllm_plugin/ergo_exl3_quant.py
++++ b/spark_ergo/vllm_plugin/ergo_exl3_quant.py
+@@ -175,7 +175,8 @@ def fp8_per_token_linear_method_cls() -> type:
+             ):
+                 dest = (
+                     out
+-                    if (out is not None and out.dtype == x.dtype and out.is_contiguous() and out.numel() == m * n)
++                    if (out is not None and out.dtype == x.dtype and out.device == x.device and out.is_contiguous()
++                        and out.numel() == m * n)
+                     else torch.empty((m, n), dtype=x.dtype, device=x.device)
+                 )
+                 dv = dest.view(m, n)
+diff --git a/spark_ergo/vllm_plugin/int8_mm_sm121.py b/spark_ergo/vllm_plugin/int8_mm_sm121.py
+index df65550..2f6c2e3 100644
+--- a/spark_ergo/vllm_plugin/int8_mm_sm121.py
++++ b/spark_ergo/vllm_plugin/int8_mm_sm121.py
+@@ -1,4 +1,5 @@
+-"""SM121 single-pass INT8 W8A16 tensor-core GEMM for the shared INT8 LM head at M > 16.
++"""SM121 single-pass INT8 W8A16 tensor-core GEMM for the shared INT8 LM head at M > 16 (every M <= 64 with
++SPARK_ERGO_BI_LMHEAD_MM=1: a row's sum does not depend on the other rows).
+ 
+ `int8_gemv_sm121` streams the 512 MiB `[N, K]` INT8 weight once per 16 rows of x; this
+ kernel streams it once for up to 64 rows. Larger M (e.g. `echo=True` prompt logprobs) runs
+diff --git a/spark_ergo/vllm_plugin/triton_attn_sm121.py b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+index f810b44..cb1d19f 100644
+--- a/spark_ergo/vllm_plugin/triton_attn_sm121.py
++++ b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+@@ -218,8 +218,10 @@ def _sm121_fast_unified_attention(orig_fn: Any, *args: Any, **kwargs: Any) -> An
+     if bi_attn:
+         if sliding_window_val > 0:
+             use_3d = False
+-        elif not use_3d and not _BI_ATTN_WARNED:
+-            # e.g. a drafter layer without segment buffers; drafts do not change greedy output, so warn once
++        elif not use_3d and len(_BI_ATTN_WARNED) < 20:
++            # Seen only in the no-draft warm-up (8 seqs x 2 rows > segment buffers sized for 8 rows); a serving step
++            # has at most max_num_seqs * (1 + K) rows, within the buffers. Logged each time (first 20) so a gate run
++            # can check none happens while serving.
+             _BI_ATTN_WARNED.append(1)
+             logging.getLogger("vllm.spark_ergo.triton_attn_sm121").warning(
+                 "SPARK_ERGO_BI_ATTN: a decode launch on a global layer could not take the 3D split "
+-- 
+2.53.0
+

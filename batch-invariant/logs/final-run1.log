@@ -1,0 +1,50 @@
+===== 17:57:40 mode bi11 (run f-bi11-1)
+18:00:47 healthy after 184 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   28.50 tok/s total ( 28.50/stream, reps 28.5, 28.5, 28.4)
+decode T=0.0 prose x4:   69.40 tok/s total ( 17.35/stream, reps 69.7, 67.7, 69.4)
+decode T=0.0 code  x1:   33.29 tok/s total ( 33.29/stream, reps 33.6, 33.2, 33.3)
+decode T=0.0 code  x4:   68.46 tok/s total ( 17.12/stream, reps 68.3, 68.5, 68.8)
+decode T=0.0 count x1:   29.74 tok/s total ( 29.74/stream, reps 29.7, 29.7, 29.7)
+decode T=0.0 count x4:   77.86 tok/s total ( 19.47/stream, reps 77.9, 78.5, 77.3)
+prefill 8192:   2136.2 tok/s, ttft 3.10 s (prompt 6625, cached 0)
+prefill 32768:   2210.5 tok/s, ttft 11.89 s (prompt 26289, cached 0)
+exact_diag pass 1: 18 same, 0 DIFF
+exact_diag pass 2: 18 same, 0 DIFF
+api_gates exact rc=3 PASS (concurrency); drafting check UNCHECKED: no --no-draft-field
+exact_max rc=0
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 42/42 replies equal to serial
+kl_api run rc=0 saved ~/research/ergo-sparks/batch-invariant/logs/kl/f-bi11-1.json
+exact_long rc=0
+1 cold            L1: prompt 17055 cached 0 -> first
+2 shared prefix   L0: prompt 17056 cached 0 -> first
+3 full hit        L1: prompt 17055 cached 0 -> same
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+5 three long      L0: prompt 17056 cached 0 -> same
+5 three long      L1: prompt 17055 cached 0 -> same
+5 three long      L2: prompt 17054 cached 0 -> same
+6 short serial    S0: prompt 61 cached 0 -> same
+6 short serial    S1: prompt 58 cached 0 -> same
+6 short serial    S2: prompt 62 cached 0 -> same
+EXACT_LONG PASS: 0 repeat(s) differ
+largest BI decode step shape: 7 requests, 56 tokens (max tokens so far 56)
+largest BI decode step shape: 8 requests, 64 tokens (max tokens so far 64)
+solo-prefill violations: 0
+18:14:58 f-bi11-1 stopped
+===== 18:14:58 mode nodraft-bi11 (run f-nodraft-bi11-1)
+BOOT FAILED nodraft-bi11: r0=
+SERVER DOWN before stop (f-nodraft-bi11-1); logs: ~/spark-ergo/bi-logs/f-nodraft-bi11-1-rN.log on each node
+18:16:18 f-nodraft-bi11-1 stopped
+===== 18:16:19 mode base (run f-base-1)
+BOOT FAILED base: r0=
+SERVER DOWN before stop (f-base-1); logs: ~/spark-ergo/bi-logs/f-base-1-rN.log on each node
+18:17:44 f-base-1 stopped
+f-bi11-1-1.json: 28/28 replies equal to f-bi11-1-1.json serialA
+f-bi11-1-2.json: 28/28 replies equal to f-bi11-1-1.json serialA
+PIECES DONE 18:17:44

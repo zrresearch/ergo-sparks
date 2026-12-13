@@ -48,6 +48,8 @@ for r in json.load(open(render)):
             i = a.index("--prefix-cache-retention-interval"); del a[i:i + 2]
     for kv in add_env:
         extra += ["-e", kv]
+    if os.environ.get("IMAGE"):   # 12-12 batch-invariant builds: run another image with the same argv
+        a[img] = os.environ["IMAGE"]
     a = a[:img] + extra + a[img:] + add_args
     body = " ".join(shlex.quote(x) for x in a)
     body = body.replace("'$HOME/", '"$HOME"/\'').replace("__UIDGID__", '"$(id -u):$(id -g)"').replace("__KEYFILE__", '"$HOME"/spark-ergo/api-key.env')

@@ -1,0 +1,15 @@
+## exact_long nodraft-bi9-1 model=amazon-ergo-tp4-ring-exl3-250 tokens=96
+1 cold            L1: prompt 17055 cached 0 -> first
+2 shared prefix   L0: prompt 17056 cached 0 -> first
+3 full hit        L1: prompt 17055 cached 0 -> same
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+5 three long      L0: prompt 17056 cached 0 -> same
+5 three long      L1: prompt 17055 cached 0 -> same
+5 three long      L2: prompt 17054 cached 0 -> same
+6 short serial    S0: prompt 61 cached 0 -> same
+6 short serial    S1: prompt 58 cached 0 -> same
+6 short serial    S2: prompt 62 cached 0 -> same
+EXACT_LONG PASS: 0 repeat(s) differ

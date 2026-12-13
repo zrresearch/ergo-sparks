@@ -1,0 +1,80 @@
+From 43610be8ea42e53f43b4affa645e8230eb36d409 Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 13:55:21 -0700
+Subject: [PATCH 03/10] BI 3/5: one attention form for every decode/verify
+ launch (SPARK_ERGO_BI_ATTN, default 0)
+
+Mechanism: the sm121 Triton attention picked BLOCK_M 16 vs 64 by max query length, 2D vs windowed 3D on
+sliding layers by the batch's max query length, and 32 vs 16 softmax segments on global layers by the
+number of sequences/tokens in the batch. With the flag every launch with max query length <= 8 uses
+BLOCK_M 64, 2D on sliding layers, and 3D at the full segment count on global layers; a row's KV walk and
+split points then depend only on its own sequence. A global decode launch that cannot take 3D warns once.
+Unit test (attention_suite, paged FP8 KV, 8 cases incl. q=1 beside q=8): byte-equal to the lone row.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/triton_attn_sm121.py | 22 +++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/spark_ergo/vllm_plugin/triton_attn_sm121.py b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+index 849ca8a..f810b44 100644
+--- a/spark_ergo/vllm_plugin/triton_attn_sm121.py
++++ b/spark_ergo/vllm_plugin/triton_attn_sm121.py
+@@ -17,10 +17,12 @@ Enabled when `SPARK_ERGO_SM121_TRITON_ATTN=1`.
+ 
+ from __future__ import annotations
+ 
++import logging
+ import os
+ from typing import Any
+ 
+ _PATCHED = False
++_BI_ATTN_WARNED: list[int] = []
+ _UNIT_SCALES: dict[Any, Any] = {}
+ 
+ 
+@@ -181,6 +183,13 @@ def _sm121_fast_unified_attention(orig_fn: Any, *args: Any, **kwargs: Any) -> An
+     # Optional M19 prefill tuning: BLOCK_M=128 on local SW<=1024 layers (1.05-1.16x on GB10)
+     # and TILE_SIZE=128 on global layers (1.03-1.09x on 16K-38K context).
+     block_m = 64 if max_seqlen_q > 1 else 16
++    # Batch-invariant decode (SPARK_ERGO_BI_ATTN=1, default off): every decode/verify launch (max query length
++    # <= MAX_3D_QUERY_LEN) uses one shape whatever the batch holds: BLOCK_M 64, sliding layers in 2D (no window
++    # split), global layers in 3D at the builder's fixed segment count (see patched_build). A row's KV walk and
++    # its split points then depend only on its own sequence.
++    bi_attn = os.environ.get("SPARK_ERGO_BI_ATTN", "0") == "1" and max_seqlen_q <= getattr(tua, "MAX_3D_QUERY_LEN", 8)
++    if bi_attn:
++        block_m = 64
+     if max_seqlen_q >= 256 and 0 < sliding_window_val <= 1024:
+         local_bm = int(os.environ.get("SPARK_ERGO_SM121_TRITON_LOCAL_BM", "64") or 64)
+         if local_bm in (64, 128):
+@@ -206,6 +215,17 @@ def _sm121_fast_unified_attention(orig_fn: Any, *args: Any, **kwargs: Any) -> An
+     )
+     if use_3d and softmax_segm_max.shape[0] < q_in.shape[0]:
+         use_3d = False
++    if bi_attn:
++        if sliding_window_val > 0:
++            use_3d = False
++        elif not use_3d and not _BI_ATTN_WARNED:
++            # e.g. a drafter layer without segment buffers; drafts do not change greedy output, so warn once
++            _BI_ATTN_WARNED.append(1)
++            logging.getLogger("vllm.spark_ergo.triton_attn_sm121").warning(
++                "SPARK_ERGO_BI_ATTN: a decode launch on a global layer could not take the 3D split "
++                "(seqs=%d, q rows=%d, fp8 kv=%s); that launch is not batch-invariant",
++                num_seqs, int(q_in.shape[0]), k_is_fp8,
++            )
+     # Short sliding windows (<= 1024, e.g. Ergo's 48 local SW=512 layers = 8-9 tiles)
+     # run faster in 2D mode during multi-query spec-verify (T=2..8): without WINDOW_SEGMENTS,
+     # 3D split-K spreads 0..seq_len across 32 segments so 31 segments do no work and all 9
+@@ -427,6 +447,8 @@ def install_sm121_triton_attn_patch() -> None:
+                 n_toks = getattr(meta, "num_actual_tokens", None)
+                 segs = self.num_par_softmax_segments
+                 use_full_segs = n_seqs <= 2 or (n_toks is not None and int(n_toks) <= 9)
++                if os.environ.get("SPARK_ERGO_BI_ATTN", "0") == "1":
++                    use_full_segs = True  # batch-invariant: one segment count for every batch
+                 meta.num_par_softmax_segments = segs if use_full_segs else min(segs, 16)
+             return meta
+ 
+-- 
+2.53.0
+

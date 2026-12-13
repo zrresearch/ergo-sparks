@@ -1,0 +1,46 @@
+From 0aa112e1ffd1b7f7b3b1a6f8626ec10c9ea2fbda Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 13:55:21 -0700
+Subject: [PATCH 02/10] BI 2/5: router logits by vLLM's persistent
+ batch-invariant matmul (SPARK_ERGO_BI_ROUTER, default 0)
+
+Mechanism: the router's torch.mm (fp32 out) goes to cuBLAS, whose kernel/split choice depends on M, so a
+row's logits (and in a tie its top-k) changed with batch size. With the flag the router uses
+vllm.model_executor.determinism.batch_invariant.matmul_persistent (fixed tile/K order per row), bf16 in,
+fp32 out; the transposed gate weight is cached once.
+Unit test (router_bi_patch, M 1..64): byte-equal to the lone row.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/ergo_exl3_model.py | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/spark_ergo/vllm_plugin/ergo_exl3_model.py b/spark_ergo/vllm_plugin/ergo_exl3_model.py
+index 2951b88..bca655a 100644
+--- a/spark_ergo/vllm_plugin/ergo_exl3_model.py
++++ b/spark_ergo/vllm_plugin/ergo_exl3_model.py
+@@ -897,6 +897,20 @@ class ErgoExl3TPMoEFeedForward(ErgoMoEFeedForward):
+             return ergo_route(
+                 router_logits, self.router_bias, self.top_k, self.routed_scaling_factor
+             )
++        if os.environ.get("SPARK_ERGO_BI_ROUTER", "0") == "1" and x.is_cuda:
++            # Batch-invariant router (default off): vLLM's persistent Triton matmul uses one tile shape and one
++            # K order for every M (cuBLAS picks its algorithm by M). BF16 products, FP32 accumulation and output,
++            # as torch.mm(out_dtype=float32).
++            from vllm.model_executor.determinism.batch_invariant import matmul_persistent
++
++            gk_t = getattr(self, "_bi_gate_t", None)
++            if gk_t is None or gk_t.device != x.device:
++                gk_t = self.gate_kernel.t().contiguous()
++                self._bi_gate_t = gk_t
++            router_logits = matmul_persistent(x.contiguous(), gk_t, out_dtype=torch.float32)
++            return ergo_route(
++                router_logits, self.router_bias, self.top_k, self.routed_scaling_factor
++            )
+         router_logits = torch.mm(x, self.gate_kernel.t(), out_dtype=torch.float32)
+         return ergo_route(
+             router_logits, self.router_bias, self.top_k, self.routed_scaling_factor
+-- 
+2.53.0
+

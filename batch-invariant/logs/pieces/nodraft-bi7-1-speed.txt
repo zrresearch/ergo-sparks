@@ -1,0 +1,12 @@
+## bench 2026-12-12 15:19 model=amazon-ergo-tp4-ring-exl3-250 url=http://10.0.0.11:8000 tokens=256 reps=3
+coherence prose: sha 522f3b8bd305
+coherence code: sha 292779f51ef3
+coherence count: sha 1fdcef909171
+decode T=0.0 prose x1:   17.62 tok/s total ( 17.62/stream, reps 17.5, 17.6, 17.7)
+decode T=0.0 prose x4:   45.41 tok/s total ( 11.35/stream, reps 45.5, 45.2, 45.4)
+decode T=0.0 code  x1:   17.70 tok/s total ( 17.70/stream, reps 17.7, 17.7, 17.7)
+decode T=0.0 code  x4:   44.30 tok/s total ( 11.07/stream, reps 44.3, 44.3, 44.6)
+decode T=0.0 count x1:   17.70 tok/s total ( 17.70/stream, reps 17.7, 17.7, 17.7)
+decode T=0.0 count x4:   45.22 tok/s total ( 11.30/stream, reps 45.1, 45.2, 45.3)
+prefill 8192:   2208.1 tok/s, ttft 3.00 s (prompt 6627, cached 0)
+prefill 32768:   2244.1 tok/s, ttft 11.71 s (prompt 26289, cached 0)

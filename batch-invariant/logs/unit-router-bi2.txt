@@ -1,0 +1,10 @@
+router split-K Triton (BI_ROUTER=2)        repeatable=True  checked= 177 PASS
+# router time per call (us), median of 50, warm: M  torch.mm  persistent  splitK
+#   M= 1      27.7     217.5      37.6
+#   M= 4      26.9     219.4      34.9
+#   M= 8      27.2     218.9      35.7
+#   M=16      27.9     217.9      35.9
+#   M=32      28.4     217.9      37.1
+#   M=40      29.6     218.0      36.4
+#   M=64      31.3     217.8      39.4
+router matmul_persistent bf16 -> fp32 (patch) repeatable=True  checked= 177 PASS

@@ -1,0 +1,53 @@
+From 6db6eda03927748675403a324653260026dbba19 Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 14:22:56 -0700
+Subject: [PATCH 07/10] BI 7: LM head by the single-pass INT8 tensor-core
+ kernel for every M <= 64 (SPARK_ERGO_BI_LMHEAD_MM, default 0)
+
+Mechanism: the INT8 LM head ran the GEMV up to 16 rows and int8_mm_sm121 above, so a row's logits changed when
+the step crossed 16 logit rows. int8_mm computes each row in its own m16n8k16 tile row, so its bits do not depend
+on M. With the flag (and SPARK_ERGO_SM121_INT8_MM=1) every M in 1..64 takes int8_mm. Replaces the env-only
+INT8_MM=0 fix (GEMV in 16-row passes), which re-streams the 512 MiB shard once per 16 rows.
+Unit test (lm_head_mm, M 1..64): row-invariant. Kernel time, 65536 x 8192 shard, spark-dell1: int8_mm 2.43-2.56 ms
+for M 1..64; GEMV 2.27-2.33 ms per 16-row pass (4.5 ms at 24-32 rows, 9.0 ms at 64).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/dspark_exl3_model.py | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/spark_ergo/vllm_plugin/dspark_exl3_model.py b/spark_ergo/vllm_plugin/dspark_exl3_model.py
+index faa0933..e08afac 100644
+--- a/spark_ergo/vllm_plugin/dspark_exl3_model.py
++++ b/spark_ergo/vllm_plugin/dspark_exl3_model.py
+@@ -178,6 +178,26 @@ class _DSparkFP8LinearMethod(LinearMethodBase):
+             )
+ 
+             m_total = x_2d.shape[0]
++            # Batch-invariant LM head (SPARK_ERGO_BI_LMHEAD_MM=1, default off): every M in 1..64 takes the single-pass
++            # INT8 tensor-core kernel (one m16n8k16 tile per 16 rows; a row's sum does not depend on the other rows),
++            # instead of the GEMV up to 16 rows and int8_mm above. Unit test: row-invariant for M 1..64; 2.4-2.5 ms
++            # flat on the 65536 x 8192 shard vs GEMV 2.3 ms per 16-row pass.
++            if (
++                os.environ.get("SPARK_ERGO_BI_LMHEAD_MM", "0") == "1"
++                and m_total <= 64
++                and os.environ.get("SPARK_ERGO_SM121_INT8_MM", "0") == "1"
++            ):
++                from spark_ergo.vllm_plugin.int8_mm_sm121 import (
++                    int8_mm_sm121,
++                    supports as int8_mm_supports,
++                )
++
++                x_c = x_2d.contiguous()
++                if int8_mm_supports(x_c, self.w_fp8_t, self.w_scale_t, bias):
++                    out = int8_mm_sm121(
++                        x_c, self.w_fp8_t, self.w_scale_t, bias=bias, out_dtype=target_dtype
++                    )
++                    return out.reshape(*orig_shape[:-1], out.shape[-1])
+             if m_total <= FP8_GEMV_MAX_M:
+                 out = int8_gemv_sm121(
+                     x_2d.contiguous(), self.w_fp8_t, self.w_scale_t, bias=bias, out_dtype=target_dtype
+-- 
+2.53.0
+

@@ -1,0 +1,146 @@
+From 12ea2a99c234ddfc702c5e5191e1d65d9c9b8830 Mon Sep 17 00:00:00 2001
+From: umzcio <225459632+umzcio@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 13:55:31 -0700
+Subject: [PATCH 04/10] BI 4/5: solo prompt steps (SPARK_ERGO_BI_SOLO_PREFILL,
+ default 0)
+
+Mechanism: vLLM forms a step from running decodes plus prompt chunks that fit the budget, so a prompt's
+rows ran beside other requests' rows and every choice keyed on the step's row count or a row's offset
+(ring reduce-scatter shard owner, flash prefill >= 256 rows, FP8 router/norms >= 256, micro-chunk plan)
+differed from the same request alone; decode rows in a mixed step took prefill kernels. With the flag a
+step with prompt rows holds exactly one request's next chunk, other steps hold only decode/verify rows;
+prompt and decode steps alternate when both are pending. Done by gating requests with the scheduler's own
+next_decode_eligible_step and capping max_num_active_reqs for one call, then restoring both.
+SPARK_ERGO_BI_SOLO_PREFILL_CHECK=1 logs any step that breaks the rule.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016zWwhsDyczWp9Rt7LjSTpe
+---
+ spark_ergo/vllm_plugin/__init__.py     |  4 ++
+ spark_ergo/vllm_plugin/bi_scheduler.py | 99 ++++++++++++++++++++++++++
+ 2 files changed, 103 insertions(+)
+ create mode 100644 spark_ergo/vllm_plugin/bi_scheduler.py
+
+diff --git a/spark_ergo/vllm_plugin/__init__.py b/spark_ergo/vllm_plugin/__init__.py
+index b9dd9fb..1c63bb8 100644
+--- a/spark_ergo/vllm_plugin/__init__.py
++++ b/spark_ergo/vllm_plugin/__init__.py
+@@ -165,6 +165,10 @@ def register() -> None:
+     _install_kv_alloc_cache_flush_patch()
+     _install_dspark_cache_backed_blocks_patch()
+     _install_dspark_dist_topk_patch()
++    if os.environ.get("SPARK_ERGO_BI_SOLO_PREFILL", "0") == "1":
++        from spark_ergo.vllm_plugin.bi_scheduler import install_bi_scheduler_patch
++
++        install_bi_scheduler_patch()
+     install_prefill_profiler()
+     install_decode_profiler()
+ 
+diff --git a/spark_ergo/vllm_plugin/bi_scheduler.py b/spark_ergo/vllm_plugin/bi_scheduler.py
+new file mode 100644
+index 0000000..58863ae
+--- /dev/null
++++ b/spark_ergo/vllm_plugin/bi_scheduler.py
+@@ -0,0 +1,99 @@
++"""Batch-invariant scheduling: solo prompt steps (`SPARK_ERGO_BI_SOLO_PREFILL=1`, default off).
++
++vLLM V1 forms a step from running decodes plus whatever prompt chunks fit the token budget, so a request's prompt
++rows run beside other requests' rows and every kernel choice that keys on the step's row count (or on a row's
++offset in the step, e.g. the TP4 FP8 ring reduce-scatter's shard order) differs from the same request alone. With
++this patch a step that holds prompt rows holds exactly one request's next prompt chunk and nothing else; all other
++steps hold only decode/verify rows. A prompt chunk then has the same row count, offsets and chunk boundaries
++whether the request runs alone or beside others (the budget is always the full `max_num_batched_tokens`).
++
++Policy when both prompt work and decodes are pending: alternate prompt and decode steps, so neither starves.
++Mechanism (no scheduler code copied): before calling the original `Scheduler.schedule`, requests that must not run
++this step get `next_decode_eligible_step` past the step (the PP/async gate the scheduler already honors for every
++running request), and `max_num_active_reqs` caps admission of waiting requests to zero or one. Both are restored
++after the call. AsyncScheduler inherits `schedule`, so one patch covers both.
++"""
++
++from __future__ import annotations
++
++import logging
++import os
++from typing import Any
++
++logger = logging.getLogger("vllm.spark_ergo.bi_scheduler")
++
++_PATCHED = False
++
++
++def enabled() -> bool:
++    return os.environ.get("SPARK_ERGO_BI_SOLO_PREFILL", "0") == "1"
++
++
++def _prompt_pending(req: Any) -> bool:
++    """True while a running request still has prompt rows to compute."""
++    return bool(getattr(req, "is_prefill_chunk", False)) or req.num_computed_tokens < req.num_prompt_tokens
++
++
++def install_bi_scheduler_patch() -> bool:
++    global _PATCHED
++    if _PATCHED:
++        return True
++    if not enabled():
++        return False
++    from vllm.v1.core.sched.scheduler import Scheduler
++
++    orig_schedule = Scheduler.schedule
++
++    def schedule(self: Any, *args: Any, **kwargs: Any) -> Any:
++        if not getattr(self, "_bi_checked", False):
++            self._bi_checked = True
++            if getattr(self.scheduler_config, "long_prefill_token_threshold", 0):
++                # the threshold applies only when more than one request is eligible, so chunk sizes would depend on load
++                logger.warning("SPARK_ERGO_BI_SOLO_PREFILL: long_prefill_token_threshold is set; chunk sizes then vary with load")
++        running = list(self.running)
++        prompt_running = [r for r in running if _prompt_pending(r)]
++        decodes = [r for r in running if not _prompt_pending(r)]
++        waiting = len(self.waiting) > 0
++        prompt_work = bool(prompt_running) or waiting
++        last = getattr(self, "_bi_last_mode", "D")
++        if prompt_work and decodes:
++            mode = "D" if last == "P" else "P"
++        elif prompt_work:
++            mode = "P"
++        else:
++            mode = "D"
++        # schedule() increments current_step before it tests the gate, so +2 keeps a hidden request out of this step
++        gate = self.current_step + 2
++        cap = self.max_num_active_reqs
++        if mode == "P":
++            target = prompt_running[0] if prompt_running else None
++            hide = [r for r in running if r is not target]
++            # admit no new request when a running prompt is the target, else at most one
++            new_cap = min(cap, len(running) + (0 if target is not None else 1))
++        else:
++            hide = prompt_running
++            new_cap = min(cap, len(running))  # decode step: admit nothing
++        saved = [(r, r.next_decode_eligible_step) for r in hide]
++        for r in hide:
++            r.next_decode_eligible_step = gate
++        self.max_num_active_reqs = new_cap
++        try:
++            out = orig_schedule(self, *args, **kwargs)
++        finally:
++            for r, v in saved:
++                r.next_decode_eligible_step = v
++            self.max_num_active_reqs = cap
++        self._bi_last_mode = mode
++        if os.environ.get("SPARK_ERGO_BI_SOLO_PREFILL_CHECK", "0") == "1":
++            sched = getattr(out, "num_scheduled_tokens", {}) or {}
++            pr = [rid for rid in sched if (r := self.requests.get(rid)) is not None
++                  and r.num_computed_tokens - sched[rid] < r.num_prompt_tokens]
++            if pr and len(sched) > 1:
++                logger.warning("BI solo prefill violated: step has %d requests, prompt rows from %s", len(sched), pr)
++        return out
++
++    Scheduler.schedule = schedule
++    _PATCHED = True
++    logger.info("spark-ergo: SPARK_ERGO_BI_SOLO_PREFILL=1: a step with prompt rows holds one request's chunk only")
++    print("[spark-ergo] SPARK_ERGO_BI_SOLO_PREFILL=1: solo prompt steps (batch-invariant scheduling)", flush=True)
++    return True
+-- 
+2.53.0
+

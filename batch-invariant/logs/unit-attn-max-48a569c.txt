@@ -1,0 +1,9 @@
+attn global L=5000 q=1 segs=32 buf=64      repeatable=True  checked= 128 PASS
+attn global L=5000 q=8 segs=32 buf=64      repeatable=True  checked= 128 PASS
+attn global L=700 q=1 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn global L=700 q=8 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=5000 q=1 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=5000 q=8 segs=32 buf=64       repeatable=True  checked= 128 PASS
+attn sw512 L=300 q=1 segs=32 buf=64        repeatable=True  checked= 128 PASS
+attn sw512 L=300 q=8 segs=32 buf=64        repeatable=True  checked= 128 PASS
+attn global q=1, buffers of 8 rows (no-draft sizing) repeatable=True  checked=  68 FAIL  first fail seqs=6 rows=10 max_abs=0.000854 n_fail=21
