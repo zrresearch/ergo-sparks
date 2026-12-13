@@ -1,0 +1,38 @@
+mode: nodraft
+extra env: TF_ERGO_EXACT TF_ERGO_ROWINV TF_ERGO_ROWINV_OUT 
+image: tensorfold-ergo-spark:da91c9302005
+rank 0: 63eb34106e19
+rank 1: 92f7bf5e4cf2 gid 5
+rank 2: 0114ad505dfe gid 5
+rank 3: b292a9edb58f gid 5
+started; waiting for /health
+rank 2 container exited
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.3.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+info: p2p: rank 2 of 4: NCCL's init log is at /tmp/tf-p2p-9KQ41Z/nccl.log until startup diagnostics finish; if this rank stops before then, that file holds NCCL's last lines
+info: [tensorfold] tp roce: rocep1s0f0 GID 5 (10.0.9.12), MTU enum 5, 3 queue pairs
+info: [tensorfold] tp roce: roceP2p1s0f0 GID 5 (10.0.9.12), MTU enum 5, 3 queue pairs
+info: [tensorfold] tp roce: rank 2 -> rank 0: HCA pairs { 0, 1 } from ours { 0, 1 }
+info: [tensorfold] tp roce: rank 2 -> rank 1: HCA pairs { 0, 1 } from ours { 0, 1 }
+info: [tensorfold] tp roce: rank 2 -> rank 3: HCA pairs { 0, 1 } from ours { 0, 1 }
+info: [tensorfold] tp roce: rank 2 registered region 0xe37dad234000 len 20979712; HCA 0 lkey 0x181ad7 rkey 0x181ad7; HCA 1 lkey 0x19a9a7 rkey 0x19a9a7; rank 0 region 0xf4b3d8e40000 rkey 0x17edaa/0x19d6cf; rank 1 region 0xe4583bb2c000 rkey 0x17f3b1/0x196f6e; rank 3 region 0xfc987eb0c000 rkey 0x1822df/0x19dddb
+info: p2p: rank 2 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+info: p2p: NCCL transport (this rank's connections): rank 1 NET/IB (4 connections); rank 3 NET/IB (4 connections)
+info: [tensorfold] tp: rank 2 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+info: [tensorfold] tp: plan link rank 2 pinned to CPU 15
+warning: [tensorfold] tp fail-fast: rank 2: rank 1 closed the fate channel (it failed, exited or was killed); exiting (70) in 1000 ms so every rank restarts
+warning: [tensorfold] tp roce: rank 2 halted: HCA 0 QP ERR; posted 228770, completed 228770; HCA 1 QP ERR; posted 116332, completed 116332; reaped 0 (flushed 0), still posted 11

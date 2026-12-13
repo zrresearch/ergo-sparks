@@ -1,0 +1,57 @@
+{
+  "pass": false,
+  "differing_arms": 3,
+  "negative_control_seen": 3,
+  "exact": "p0,p2,p3,p4a,p4b,p5",
+  "graphs": true,
+  "arms": [
+    {
+      "name": "arm 1 reference",
+      "compared": 96,
+      "differing": 0
+    },
+    {
+      "name": "arm 2 verify windows",
+      "compared": 576,
+      "differing": 576
+    },
+    {
+      "name": "arm 3 neighbors",
+      "compared": 768,
+      "differing": 768
+    },
+    {
+      "name": "arm 4 mixed head",
+      "compared": 384,
+      "differing": 384
+    },
+    {
+      "name": "arm 5 run to run",
+      "compared": 96,
+      "differing": 0
+    }
+  ],
+  "texts": [
+    {
+      "name": "short",
+      "prompt_tokens": 700,
+      "first_token": 7390,
+      "ref_hash": "79138b9b214c0156",
+      "negative_control_differs": true
+    },
+    {
+      "name": "mid",
+      "prompt_tokens": 2600,
+      "first_token": 597,
+      "ref_hash": "e0a8d7ec39cdae84",
+      "negative_control_differs": true
+    },
+    {
+      "name": "long",
+      "prompt_tokens": 5200,
+      "first_token": 109,
+      "ref_hash": "1b151f84b9b773cb",
+      "negative_control_differs": true
+    }
+  ]
+}

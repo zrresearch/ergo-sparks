@@ -1,0 +1,27 @@
+== rank 1: exited 0
+info: [tensorfold] tp roce: rank 1 registered region 0xe6047731c000 len 20979712; HCA 0 lkey 0x17f3b1 rkey 0x17f3b1; HCA 1 lkey 0x196f6e rkey 0x196f6e; rank 0 region 0xe4cc0baec000 rkey 0x17e6a1/0x195754; rank 2 region 0xfc5bc5234000 rkey 0x181ad7/0x19a9a7; rank 3 region 0xe5f96b31c000 rkey 0x1822df/0x19dddb
+info: p2p: rank 1 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+info: p2p: NCCL transport (this rank's connections): rank 0 NET/IB (4 connections); rank 2 NET/IB (4 connections)
+info: [tensorfold] tp: rank 1 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+info: [tensorfold] tp: plan link rank 1 pinned to CPU 15
+info: [tensorfold] tp roce: rank 1 quiesced (NOT drained): HCA 0 QP ERR; posted 228749, completed 228749; HCA 1 QP ERR; posted 116416, completed 116416; reaped 0 (flushed 0), still posted 10; GPU sync done
+warning: [tensorfold] tp roce: rank 1: the transport did not quiesce; region 0xe6047731c000 (20979712 B) kept registered until exit
+== rank 2: exited 70
+info: [tensorfold] tp roce: rank 2 registered region 0xfc5bc5234000 len 20979712; HCA 0 lkey 0x181ad7 rkey 0x181ad7; HCA 1 lkey 0x19a9a7 rkey 0x19a9a7; rank 0 region 0xe4cc0baec000 rkey 0x17e6a1/0x195754; rank 1 region 0xe6047731c000 rkey 0x17f3b1/0x196f6e; rank 3 region 0xe5f96b31c000 rkey 0x1822df/0x19dddb
+info: p2p: rank 2 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+info: p2p: NCCL transport (this rank's connections): rank 1 NET/IB (4 connections); rank 3 NET/IB (4 connections)
+info: [tensorfold] tp: rank 2 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+info: [tensorfold] tp: plan link rank 2 pinned to CPU 15
+warning: [tensorfold] tp fail-fast: rank 2: rank 1 closed the fate channel (it failed, exited or was killed); exiting (70) in 1000 ms so every rank restarts
+warning: [tensorfold] tp roce: rank 2 halted: HCA 0 QP ERR; posted 228695, completed 228695; HCA 1 QP ERR; posted 116378, completed 116378; reaped 0 (flushed 0), still posted 13
+== rank 3: exited 70
+info: [tensorfold] tp roce: rank 3 registered region 0xe5f96b31c000 len 20979712; HCA 0 lkey 0x1822df rkey 0x1822df; HCA 1 lkey 0x19dddb rkey 0x19dddb; rank 0 region 0xe4cc0baec000 rkey 0x17e6a1/0x195754; rank 1 region 0xe6047731c000 rkey 0x17f3b1/0x196f6e; rank 2 region 0xfc5bc5234000 rkey 0x181ad7/0x19a9a7
+info: p2p: rank 3 of 4: GPU 0 NVIDIA GB10 (0000000F:01:00.0); driver 580.178.04, CUDA driver API 13.3, NCCL 2.30.7
+info: p2p: peer access: TensorFold enables none itself (no cuCtxEnablePeerAccess); NCCL sets up its own peers
+info: p2p: NCCL transport (this rank's connections): rank 2 NET/IB (4 connections); rank 0 NET/IB (4 connections)
+info: [tensorfold] tp: rank 3 of 4 up (roce, NCCL 23007, fail-fast on, roce fast on: 1 poller(s), stagger 150 ns)
+info: [tensorfold] tp: plan link rank 3 pinned to CPU 15
+warning: [tensorfold] tp fail-fast: rank 3: rank 1 closed the fate channel (it failed, exited or was killed); exiting (70) in 1000 ms so every rank restarts
+warning: [tensorfold] tp roce: rank 3 halted: HCA 0 QP ERR; posted 228912, completed 228912; HCA 1 QP ERR; posted 116598, completed 116598; reaped 0 (flushed 0), still posted 10

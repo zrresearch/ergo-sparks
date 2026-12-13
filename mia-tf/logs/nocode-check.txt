@@ -1,0 +1,7 @@
+drafts off prompt 0: 1 distinct of 10
+drafts off prompt 1: 1 distinct of 10
+drafts off prompt 2: 1 distinct of 10
+drafts on  prompt 0: 6 distinct of 10 (first difference at char 27)
+drafts on  prompt 1: 5 distinct of 10 (first difference at char 13)
+drafts on  prompt 2: 4 distinct of 10 (first difference at char 18)
+NOCODE FAIL: 3 prompt/mode cells with more than one reply

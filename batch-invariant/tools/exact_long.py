@@ -19,6 +19,7 @@ import argparse, json, os, sys, threading, urllib.request
 ap = argparse.ArgumentParser(); ap.add_argument("--url"); ap.add_argument("--api-key-file"); ap.add_argument("--tag")
 ap.add_argument("--out", default="~/research/ergo-sparks/batch-invariant/logs/gate"); ap.add_argument("--chars", type=int, default=70000)
 ap.add_argument("--tokens", type=int, default=96)
+ap.add_argument("--no-logprobs", action="store_true", help="servers without logprobs: compare reply text + completion token count")
 a = ap.parse_args()
 KEY = open(a.api_key_file).read().strip().removeprefix("VLLM_API_KEY=")
 H = {"content-type": "application/json", "authorization": f"Bearer {KEY}"}
@@ -35,9 +36,16 @@ P.update({"S0": "Count from one to twenty in words, separated by commas.",
 
 def chat(name):
     b = {"model": MODEL, "messages": [{"role": "user", "content": P[name]}], "max_tokens": a.tokens, "temperature": 0,
-         "seed": 7, "logprobs": True, "top_logprobs": 1, "return_tokens_as_token_ids": True,
-         "chat_template_kwargs": {"enable_thinking": False}}
+         "seed": 7, "chat_template_kwargs": {"enable_thinking": False}}
+    if not a.no_logprobs:
+        b.update({"logprobs": True, "top_logprobs": 1, "return_tokens_as_token_ids": True})
     r = json.load(urllib.request.urlopen(urllib.request.Request(a.url + "/v1/chat/completions", json.dumps(b).encode(), H), timeout=3600))
+    u = r["usage"]
+    if a.no_logprobs:
+        m = r["choices"][0]["message"]
+        txt = (m.get("reasoning_content") or m.get("reasoning") or "") + "\x1e" + (m.get("content") or "")
+        return {"tokens": [txt, u["completion_tokens"]], "prompt": u["prompt_tokens"],
+                "cached": ((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)}
     lp = (r["choices"][0].get("logprobs") or {}).get("content") or []
     toks = [int(str(t["token"]).split(":", 1)[1]) if str(t["token"]).startswith("token_id:") else t["token"] for t in lp]
     u = r["usage"]
@@ -64,7 +72,8 @@ for step, rows in steps:
             if t1 == t2: verdict = "same"
             else:
                 bad += 1; k = next((j for j in range(min(len(t1), len(t2))) if t1[j] != t2[j]), min(len(t1), len(t2)))
-                verdict = f"DIFF at token {k}/{len(t1)}"
+                verdict = (f"DIFF at char {next((j for j in range(min(len(t1[0]), len(t2[0]))) if t1[0][j] != t2[0][j]), -1)}"
+                           if a.no_logprobs else f"DIFF at token {k}/{len(t1)}")
         log.append(f"{step:17s} {n}: prompt {r['prompt']} cached {r['cached']} -> {verdict}")
 os.makedirs(a.out, exist_ok=True)
 json.dump({"steps": [(s, rows) for s, rows in steps]}, open(f"{a.out}/{a.tag}-long.json", "w"))

@@ -573,3 +573,44 @@ Process notes: 09:31 I started the first bi11 job twice (a tee into a missing lo
 by PID within a minute, one restarted. 09:35-10:23 the pack copy wrote to spark-max (150 MB/s cap) during the first bi11
 run (marked; rerun at 11:05 without it). 10:01 a second bi11 job reused run tags; the first run's prefill files were
 renamed before being overwritten. 12:01 the first gate attempt failed (wqkv parts split across shards in v2); fixed.
+
+## 2026-12-13 14:55-17:00 - TensorFold Ergo exact mode (TF_ERGO_EXACT): build, no-code check, in-engine row-invariance check
+
+Image `tensorfold-ergo-spark:da91c9302005` = her recipe @c488d86 Dockerfile + `mia-tf/patches/engine-exact/0001-0008`
+(the 55 patches, then P0-P5 + harness), built on spark-dell3 14:55-15:02:48 (7 min, first compile clean), shipped to
+spark-max/dell1/dell2 by docker save | gzip | load (41-49 s each; Dirty peak 0.24 GB, Writeback 0). Pack Mia v2 2.5 bpw
+@c4241de6, TP4 on the 4 Dells, same launcher wrapper and containment as her stock runs.
+
+No-code check, her stock image 1e2251bf7376 (launcher ln-mxm23i1l-f8e508, 14:55 boot; `mia-tf/nocode_check.py`;
+3 prompts x 10 serial requests, T=0, 160 tokens):
+
+| | prompt 0 | prompt 1 | prompt 2 |
+|---|---|---|---|
+| drafts off (`"draft": false`) | 1 distinct of 10 | 1 of 10 | 1 of 10 |
+| drafts on | 6 of 10 (first diff char 27) | 5 of 10 (char 13) | 4 of 10 (char 18) |
+
+One stream without drafts is run-to-run exact as shipped; with drafts the adaptive depth/tree changes the verify shapes.
+
+Row-invariance check (`TF_ERGO_ROWINV`, `mia-tf/rowinv-run.sh`, `chain-rowinv.sh`): rank 0 runs the check after
+Engine.init and exits; 3 wikitext-103 texts of 700 / 2,600 / 5,200 tokens (`logs/rowinv-ids.json`, tokenized by the
+server), 4 slots, mode nodraft; rows compared bit for bit on final-norm hidden state, rank-0 F32 logits shard and argmax.
+Each run ~10 min (load ~520 s). Rank 0's exit code is 70 in every run (tp fail-fast fires when the followers close after
+Op.stop); the PASS/FAIL line is the result.
+
+| run | arm 2 verify windows (576) | arm 3 neighbors (768) | arm 4 mixed head (384) | arm 5 run to run (96) | neg. control | result |
+|---|---|---|---|---|---|---|
+| x0 TF_ERGO_EXACT=0 | 576 | 768 | 384 | 0 | 3/3 | FAIL |
+| x1 TF_ERGO_EXACT=1 | 0 | 0 | 0 | 0 | 3/3 | **PASS** |
+| x1 graphs off (TF_ERGO_NO_GRAPH=1) | 0 | 0 | 0 | 0 | 3/3 | PASS, ref hashes = x1 |
+| loo-p0 (tree, q8 fast decode back on) | 384 | 672 | 288 | 0 | 3/3 | FAIL |
+| loo-p1 (1-row dense on its own kernel) | 576 | 768 | 384 | 0 | 3/3 | FAIL |
+| loo-p2 (router: cuBLASLt above 1 row) | 0 | 24 | 12 | 0 | 3/3 | FAIL |
+| loo-p3 (expert kernel ladder by rows) | 576 | 768 | 384 | 0 | 3/3 | FAIL |
+| loo-p4a (verify attention kernel) | 576 | 672 | 288 | 0 | 3/3 | FAIL |
+| loo-p4b (split counts by streams/context) | 0 | 768 | 384 | 0 | 3/3 | FAIL |
+| loo-p5 (BF16 top-k=1 for greedy rows in mixed steps) | 0 | 0 | 8 | 0 | 3/3 | FAIL |
+
+All seven pieces are needed. Without p0-p4b the rows differ in hidden state and logits but mostly keep the same argmax
+(near-ties decide when replies part); without p5 the chosen ids differ outright in mixed steps (long text, e.g. 1120 vs
+40505), since the BF16 draw is not the F32 argmax. p2 shows only on the long text's neighbor steps. Graphs on/off give
+the same reference rows (hashes 9702ff7c5673048b, ec7c39201fae78e8, 633ad4acd70d19b4).

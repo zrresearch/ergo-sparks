@@ -1,0 +1,39 @@
+mode: nodraft
+extra env: TF_ERGO_EXACT TF_ERGO_EXACT_SKIP TF_ERGO_ROWINV TF_ERGO_ROWINV_OUT 
+image: tensorfold-ergo-spark:da91c9302005
+rank 0: e9343a3f5a2f
+rank 1: 818fd1cb7001 gid 5
+rank 2: 991ac18a9260 gid 5
+rank 3: e81449b9e055 gid 5
+started; waiting for /health
+rank 0 container exited
+info: rowinv: 3 texts, 4 slots, TF_ERGO_EXACT pieces p0,p1,p2,p3,p4a,p5, graphs on
+info: rowinv:   short arm 3 neighbors: position +0 differs (hidden, logits, same id 693 vs 693)
+info: rowinv:   short arm 3 neighbors: position +1 differs (hidden, logits, same id 142385 vs 142385)
+info: rowinv:   short arm 3 neighbors: position +2 differs (hidden, logits, same id 528 vs 528)
+info: rowinv:   short arm 3 neighbors: position +3 differs (hidden, logits, same id 539 vs 539)
+info: rowinv:   short arm 3 neighbors: position +4 differs (hidden, logits, same id 251316 vs 251316)
+info: rowinv:   short arm 3 neighbors: position +5 differs (hidden, logits, same id 251346 vs 251346)
+info: rowinv:   short arm 3 neighbors: position +6 differs (hidden, logits, same id 251399 vs 251399)
+info: rowinv:   short arm 3 neighbors: position +7 differs (hidden, logits, same id 251395 vs 251395)
+info: rowinv:   short arm 3 neighbors: position +8 differs (hidden, logits, same id 251385 vs 251385)
+info: rowinv:   short arm 3 neighbors: position +9 differs (hidden, logits, same id 549 vs 549)
+info: rowinv:   short arm 3 neighbors: position +10 differs (hidden, logits, same id 7857 vs 7857)
+info: rowinv:   short arm 3 neighbors: position +11 differs (hidden, logits, same id 539 vs 539)
+info: rowinv:   short arm 3 neighbors: position +12 differs (hidden, logits, same id 23642 vs 23642)
+info: rowinv:   short arm 3 neighbors: position +13 differs (hidden, logits, same id 251334 vs 251334)
+info: rowinv:   short arm 3 neighbors: position +14 differs (hidden, logits, same id 28226 vs 28226)
+info: rowinv:   short arm 3 neighbors: position +15 differs (hidden, logits, same id 693 vs 693)
+info: rowinv: short: 700 prompt tokens, first token 7390; negative control (token 350 changed) differs
+info: rowinv: mid: 2600 prompt tokens, first token 597; negative control (token 1300 changed) differs
+info: rowinv: long: 5200 prompt tokens, first token 109; negative control (token 2600 changed) differs
+info: rowinv: arm 1 reference: 96 positions recorded
+info: rowinv: arm 2 verify windows (2, 3, 4, 5, 7, 9 rows): 0 differing positions of 576
+info: rowinv: arm 3 neighbors (1-3 slots of 1 or 9 rows, past 4096, up to 36 rows): 768 differing positions of 768
+info: rowinv: arm 4 mixed head (F32 argmax head, ids + hidden + logits): 384 differing positions of 384
+info: rowinv: arm 5 run to run (graphs on): 0 differing positions of 96
+info: rowinv: arm 6 negative control: seen 3/3
+info: rowinv: FAIL (2 differing arms, negative control seen 3/3)
+info: rowinv: summary written to /cache/nv/rowinv/loo-p4b.json
+warning: [tensorfold] tp fail-fast: rank 0: rank 1 closed the fate channel (it failed, exited or was killed); exiting (70) in 1000 ms so every rank restarts
+warning: [tensorfold] tp roce: rank 0 halted: HCA 0 QP ERR; posted 229230, completed 229230; HCA 1 QP ERR; posted 116375, completed 116375; reaped 0 (flushed 0), still posted 8
