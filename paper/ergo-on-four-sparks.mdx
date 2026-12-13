@@ -220,7 +220,7 @@ At 477K tokens both TensorFold and our build find the passphrase; spark-ergo rea
 
 | Item | Why it is not in this paper |
 | --- | --- |
-| Making TensorFold exact | Its engine has the same kind of batch-dependent paths; the map and patches are in progress. |
+| Making TensorFold exact | We mapped where its replies can change with load and wrote a flag-gated exact mode (`mia-tf/patches/engine-exact`, seven pieces plus an in-engine row-invariance test). It is not yet built or measured; the Sparks were running other work. |
 | Benchmarks of answer quality (our Tier 2 suite) | The comparison here is speed, exactness and fidelity; quality runs take days per stack. |
 | dgpp at 262K tokens and at TensorFold's setting | Its pack is no longer on the Sparks and its pool stops at 186K tokens. |
 | Our own pack on a fast engine | No stack loads its layout without changes. |
@@ -261,7 +261,7 @@ We set out to choose between three community stacks for Ergo on four Sparks on m
 
 <Section mark="A" label="Appendix" id="appendix" title="Reproducing this work">
 
-Logs, tools and the patch series are in [zrresearch/ergo-sparks](https://github.com/zrresearch/ergo-sparks): `BENCHMARK-LOG.md` holds every measurement with its settings; `batch-invariant/` holds our patches (`patches/0001` to `0011`), the unit test (`tools/row_invariance.py`), the scheduler test (`tools/sched_test.py`) and the live tests (`tools/exact_max.py`, `tools/exact_long.py`); `tools/gate_packs.py` is the fidelity harness and `tools/api_gates.py` the speed client; `mia-tf/` holds the TensorFold security review, launcher and logs.
+Logs, tools and the patch series are in [zrresearch/ergo-sparks](https://github.com/zrresearch/ergo-sparks): `BENCHMARK-LOG.md` holds every measurement with its settings; `batch-invariant/` holds our patches (`patches/0001` to `0011`), the unit test (`tools/row_invariance.py`), the scheduler test (`tools/sched_test.py`) and the live tests (`tools/exact_max.py`, `tools/exact_long.py`); `tools/gate_packs.py` is the fidelity harness and `tools/api_gates.py` the speed client; `mia-tf/` holds the TensorFold security review, launcher, logs, the map of its load-dependent paths (`variance-map.md`) and the untested exact-mode patches (`patches/engine-exact`).
 
 Hardware: four DGX Sparks (GB10, 128 GB each) on one QSFP switch, ConnectX-7 at 200 Gb/s per port, RoCE. The exact build's settings, all off by default: `SPARK_ERGO_SM121_FP8_GEMV_MAX_M=0`, `SPARK_ERGO_BI_LMHEAD_MM=1`, `SPARK_ERGO_BI_ROUTER=2`, `SPARK_ERGO_BI_ATTN=1`, `SPARK_ERGO_BI_SOLO_PREFILL=1`, `SPARK_ERGO_BI_PREFIX_ALIGN=8192`, `SPARK_ERGO_DECODE_RS_MIN_TOKENS=0`, sparknet all-reduce capacity 10 MiB.
 
