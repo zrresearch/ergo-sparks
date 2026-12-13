@@ -107,7 +107,7 @@ Our test sends ten prompts alone (the reference), then again alone with the prom
 
 <Tbl n="4" caption="Replies equal to the request run alone. dgpp's figure is from its own boots two days earlier: five prompts, five at once, and a separate drafts-off boot.">
 
-| Stack | Equal to alone | Cached prompt | Drafts off | Long prompts |
+| Stack | Equal to alone | Same request repeated alone | Drafts off | Long prompts |
 | --- | ---: | --- | --- | --- |
 | spark-ergo exact (ours) | 52 / 52 (also 52 / 52 with TensorFold's drafter) | equal | equal | pass |
 | dgpp | 5 / 5 | – | equal | – |
@@ -116,7 +116,7 @@ Our test sends ten prompts alone (the reference), then again alone with the prom
 
 </Tbl>
 
-TensorFold's replies change with all three conditions: a cached prompt, drafts off, and other requests. They part 13 to 128 characters into the reply, at near-ties between two continuations ("translate this" against "translate the sentence"); eight copies of one prompt sent together do not agree with each other. Mia AI Lab's page reports a deterministic quality check; that holds for one fixed run of requests, not across load. dgpp was designed to be exact (one decode form for every batch up to 64 rows, fixed-order reductions) and passed every check we ran on it.
+TensorFold's replies change with all three conditions: the same request repeated alone, drafts off, and other requests. Its Ergo path keeps no prompt cache, so the repeats differ in decoding: the draft depth and the tree of drafts are learned during serving, and each verify shape takes a different attention kernel and expert kernel than a plain decode step (our reading of its code; section 8). They part 13 to 128 characters into the reply, at near-ties between two continuations ("translate this" against "translate the sentence"); eight copies of one prompt sent together do not agree with each other. Mia AI Lab's page reports a deterministic quality check; that holds for one fixed run of requests, not across load. dgpp was designed to be exact (one decode form for every batch up to 64 rows, fixed-order reductions) and passed every check we ran on it.
 
 </Section>
 

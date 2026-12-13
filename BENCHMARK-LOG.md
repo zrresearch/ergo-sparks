@@ -541,8 +541,9 @@ reproduces within 7 % at 4K-8K and beats it by 4-8 % from 32K up.
   so her decode lead is her engine, not her drafter.
 - spark-ergo prefills faster: bi11 +12-30 % from 32K up (262K: 1,770 vs 1,362 tok/s; TTFT 148 vs 193 s), shipped
   +10-34 %; her 8K row is the exception (1,990 vs 1,770 bi11).
-- Her engine is not batch-invariant: replies change between cold and cached prompt, drafts on and off, and with
-  concurrency, first differences 13-128 characters into the reasoning (near-ties). Her "deterministic" quality check is
+- Her engine is not batch-invariant: replies change on a repeat of the same request alone, drafts on and off, and with
+  concurrency (her Ergo path keeps no prompt cache, so the repeats differ in decode: learned draft depth/trees; see
+  mia-tf/variance-map.md), first differences 13-128 characters into the reasoning (near-ties). Her "deterministic" quality check is
   one fixed run. bi11 is the only stack here whose output does not depend on load.
 - dgpp not measured today: its HBP 3.08 pack is no longer in any rank's HF cache (preflight: checkpoint missing on all 4,
   12:22). Cause: the operator-approved deletion of 12-11 08:39:58 (decision (b)/(d), "Yes" at 08:32; sha256 of all 109
