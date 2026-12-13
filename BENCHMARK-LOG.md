@@ -372,3 +372,100 @@ Model-written, by category (KL mean / top-1):
 - dell1 cleanup (same go, 10:01): rank 0 on spark-max, rank 2 on spark-dell3 and rank 3 on spark-dell2 re-checked with
   sha256 -c against their manifests (84 entries each, all pass), then spark-dell1's rank-0, rank-2 and rank-3 dirs were
   deleted (rank-1 and the four manifests kept): free 94 -> 332 GiB.
+
+## 2026-12-12 13:38-20:18 - spark-ergo batch-invariant decode (BI 1-11): exact at max concurrency, KL, speed per piece
+
+Operator go 12-12 (~14:10 via coordinator): make concurrent output equal serial on spark-ergo, as an engine project
+(spark-engine-playbook loop), patched and rebuilt on the 4 Dells. Project folder: batch-invariant/ (README, rounds/R1.md
+map + unit tests on the shipped code, rounds/R2.md patches + gates, KILL-LOG.md, patches/0001-0011, tools/, logs/,
+review/ = both Codex sign-off reviews).
+
+- Engine: spark-ergo-run branch `batch-invariant` on d7f8397 (spark-ergo e3ccaf8 + review conditions). Final image
+  **spark-ergo-exl3:bi-a39c146** = d7f8397 + the plugin's Python files at a39c146 (build/Dockerfile.bi; plugin .py hash
+  930c3b10 identical on all 4 Dells and the local tree). d7f8397 stays tagged on all 4 Dells.
+- Pack and settings as the shipped baseline: Mia-AiLab/Ergo-1.1T-EXL3-4x-DGX-Sparks @0e4091a2 TP4 (ranks spark-max,
+  spark-dell1, spark-dell3, spark-dell2; fabsw1), HBP DSpark 4-bit drafter K=7 (drafts on unless named), profile
+  tp4-ring-exl3-250, FP8 KV, prefix caching (retention 8192), async scheduling, max_num_seqs 8, 8192-token chunks,
+  through launcher ln-mxk88k7y-6c17e8, API on spark-max's LAN address with the key.
+- BI config "bi11" (each flag default off; env added to the shipped profile): SPARK_ERGO_SM121_FP8_GEMV_MAX_M=0 (dense
+  CUTLASS W8A8 for every M), SPARK_ERGO_BI_LMHEAD_MM=1 (INT8 LM head by int8_mm for every M <= 64), SPARK_ERGO_BI_ROUTER=2
+  (split-K Triton router, steps <= 64 rows), SPARK_ERGO_BI_ATTN=1 (one decode/verify attention form; 3D scratch sized
+  8 seqs x 8 rows; fail closed), SPARK_ERGO_BI_SOLO_PREFILL=1 (a step with prompt rows holds one request's chunk),
+  SPARK_ERGO_BI_PREFIX_ALIGN=8192 (cache hits on chunk boundaries), MoE exchange as a fixed-order one-shot all-reduce up
+  to 64 rows (SPARK_ERGO_DECODE_RS_MIN_TOKENS=0, sparknet capacity/dispatch 10485760), PREFILL_RS/FP8_PREFILL min 65.
+
+Unit tests (row_invariance.py, one GB10, target row alone vs at 3 positions among random rows, M = 1..64 incl. 8 seqs x 8
+verify rows; negative control must fail and does): shipped code FAILs on dense (from 9 rows), router (from 2), attention
+(segments by batch; sliding 2D/3D switch; 2D fallback), LM head (from 17); bi11 pieces PASS: dense CUTLASS-for-all,
+split-K router, attention fixed form, LM head int8_mm, decode MoE, combines. Scheduler test (sched_test.py, vLLM
+Scheduler + AsyncScheduler, CPU): 16/16 PASS incl. preemption and fail-closed refusals; without the patches it FAILs.
+
+Live gates (bi11 drafts on 17:57-18:14, drafts off 18:28-18:50):
+
+| gate | drafts on | drafts off |
+|---|---|---|
+| exact_diag x2 (serial x2, conc2, conc5, same2, same5) | 18/18 + 18/18 | 18/18 + 18/18 |
+| api_gates exact | PASS | PASS |
+| exact_max: conc8, same8, conc10 (2 queued), 16 staggered; token ids + logprob bits | 42/42 | 42/42 |
+| largest decode step formed (scheduler log) | 8 requests, 64 tokens | 8 requests, 8 tokens |
+| exact_long: cold, aligned hit, shared prefix, long prefill beside 3 decodes, 3 long at once | PASS | PASS |
+| drafts on vs off: serial replies; no-draft concurrent vs drafts-on serial | 10/10; 42/42 | |
+| BI attention fallback/raise on any rank; solo-prefill violations | 0; 0 | 0; 0 |
+
+Shipped build on the same tests: exact_long FAIL (6/10 and 5/10 repeats differ, two boots); serial vs 10 concurrent
+0/10 token-equal (kl_api).
+
+Fidelity (kl_api.py, held-out passages = the 4,096 positions of the offline KL gate, server prompt logprobs top 20;
+deterministic pairs: shipped base-1 vs base-2 and bi9-1 vs bi9-2 bit-identical): shipped vs bi11 top-20 KL mean
+0.01764, median 0.00832, p99 0.1317; top-1 agreement 92.68 %; ppl on the true tokens 6.3718 (shipped) vs 6.3713 (bi11).
+Decode logprobs: identical drafts on vs off and serial vs 10 concurrent for bi11.
+
+Speed (api_gates bench, T=0, 256 tokens, 3 reps, 1 and 4 streams; one boot each; tok/s):
+
+| run | prose x1 | prose x4 | code x1 | code x4 | count x1 | count x4 | prefill 8192 | prefill 32768 |
+|---|---|---|---|---|---|---|---|---|
+| base-1 | 31.97 | 67.70 | 36.73 | 74.77 | 38.79 | 78.73 | 2132.6 | 2199.7 |
+| base-2 | 31.72 | 72.40 | 36.62 | 78.33 | 38.83 | 81.72 | 2117.6 | 2181.9 |
+| bi9-1 | 26.46 | 59.95 | 26.88 | 64.71 | 34.45 | 68.84 | 2084.0 | 2070.9 |
+| bi9-2 | 25.90 | 59.65 | 26.41 | 64.85 | 34.27 | 67.55 | 2105.0 | 2166.9 |
+| f-bi11-1 | 28.50 | 69.40 | 33.29 | 68.46 | 29.74 | 77.86 | 2136.2 | 2210.5 |
+| bi9-gemv8-1 | 25.86 | 61.67 | 35.84 | 63.92 | 26.39 | 67.22 | 2185.5 | 2087.3 |
+| bi9-norouter-1 | 29.96 | 66.24 | 38.09 | 72.04 | 29.84 | 71.82 | 2049.9 | 2199.9 |
+| bi9-noattn-1 | 26.53 | 60.33 | 26.98 | 65.35 | 34.46 | 67.86 | 2054.5 | 2095.9 |
+| bi9-rs-1 | 27.14 | 62.07 | 29.03 | 64.67 | 26.99 | 64.68 | 2134.9 | 2204.0 |
+| bi9-nolmhead-1 | 26.88 | 60.68 | 28.01 | 65.75 | 36.03 | 67.56 | 2189.6 | 2164.2 |
+
+Without drafts (no acceptance effect; leave-one-out on bi11, 18:28-20:2x):
+
+| run | prose x1 | prose x4 | code x1 | code x4 | count x1 | count x4 | prefill 8192 | prefill 32768 |
+|---|---|---|---|---|---|---|---|---|
+| shipped no-draft (17:48) | 22.98 | 54.78 | 22.79 | 55.48 | 22.84 | 56.09 | 2205.8 | 2224.0 |
+| shipped no-draft (18:50) | 23.01 | 55.98 | 22.91 | 54.78 | 22.90 | 55.43 | 2204.7 | 2245.3 |
+| shipped no-draft (20:09) | 22.97 | 55.31 | 22.90 | 54.94 | 22.86 | 55.51 | 2217.3 | 2246.1 |
+| nodraft-bi9-1 | 17.72 | 45.40 | 17.43 | 44.52 | 17.62 | 45.24 | 2222.9 | 2255.6 |
+| nodraft-bi11-1 | 22.22 | 50.65 | 22.07 | 50.84 | 22.05 | 51.41 | 1158.1 | 2260.6 |
+| nodraft-bi11-2 | 22.00 | 51.83 | 21.69 | 51.22 | 21.89 | 52.15 | 2208.7 | 2241.7 |
+| nodraft-bi11-gemv8-1 | 22.48 | 51.42 | 22.39 | 51.02 | 22.43 | 52.81 | 2215.7 | 2256.4 |
+| nodraft-bi11-norouter-1 | 21.68 | 51.85 | 21.60 | 51.10 | 21.59 | 52.57 | 2219.0 | 2255.4 |
+| nodraft-bi11-noattn-1 | 22.19 | 51.64 | 22.15 | 51.13 | 22.13 | 52.65 | 2202.9 | 2244.7 |
+| nodraft-bi11-rs-1 | 22.16 | 51.70 | 22.15 | 50.76 | 22.13 | 52.19 | 2221.7 | 2243.2 |
+| nodraft-bi11-nolmhead-1 | 22.51 | 52.38 | 22.40 | 51.81 | 22.40 | 52.95 | 2181.9 | 2245.7 |
+
+- Cost of the whole BI build without drafts: x1 21.7-22.2 vs 22.8-23.0 tok/s (-3 to -6 %), x4 50.7-52.2 vs 54.8-56.1 tok/s (-5 to -10 %); bi9 (persistent router) was -23 to -24 % (x1) and -17 to -21 % (x4). Each piece alone gives back 0-3 % (gemv8 = dense back to the
+  shipped GEMV <= 8 rows; norouter = cuBLAS router; noattn = shipped attention forms; rs = shipped MoE exchange; nolmhead =
+  shipped LM head), within about ±2 % run-to-run.
+- With drafts the numbers move with the output text (drafting acceptance) as much as with the kernels: bi11 changes the
+  text vs shipped (the numerics differ), so per-workload rows are not a kernel comparison; the shipped build itself
+  measured code x1 30.8 and 36.7 tok/s in two boots. bi9 (vLLM persistent router) was 12-17 % below shipped at x4; the router kernel
+  screen found it (218 us vs 28 us per call) and BI 11's split-K router (35-39 us) brought x4 back to 68-78 tok/s.
+- Prefill: bi11 8K/32K 2136/2211 tok/s drafts on vs shipped 2118-2133/2182-2200 (one 8K outlier, 1158 tok/s, in the
+  first no-draft bi11 boot: first prompt after boot).
+- vs dgpp (HBP 3.08 pack, different weights; 12-11 suite): decode x1 32.5-38.1, x4 77.3-79.4 tok/s; prefill 760/777
+  (8K/32K). bi11 prefill is 2.8x dgpp; bi11 decode x4 68-78 vs dgpp 77-79.
+
+Process notes (KILL-LOG): first fixes (16-row GEMV slices for dense, INT8 GEMV passes for the LM head) re-read weights
+per 16 rows and were replaced; one boot (14:36) went down after its speed bench with logs lost (not reproduced; jobs now
+keep logs); 14:58 a stale server answered the health check (jobs now stop and verify first); 18:14-18:24 three boots
+failed: a concurrent 284 GB copy to spark-max stalled dockerd writeback and left a stale rank-0 name reservation (cleared
+after the copy; rank 0 ran as spark-ergo-r0b for the last job). Codex reviews: round 1 (1 critical, 3 high) -> BI 8;
+round 2 (1 high, 3 medium) -> BI 10; the scheduler test found an empty-prompt-step throughput bug -> BI 10.

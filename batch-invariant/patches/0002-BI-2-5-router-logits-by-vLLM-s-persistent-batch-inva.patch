@@ -1,7 +1,7 @@
 From 0aa112e1ffd1b7f7b3b1a6f8626ec10c9ea2fbda Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 13:55:21 -0700
-Subject: [PATCH 02/10] BI 2/5: router logits by vLLM's persistent
+Subject: [PATCH 02/11] BI 2/5: router logits by vLLM's persistent
  batch-invariant matmul (SPARK_ERGO_BI_ROUTER, default 0)
 
 Mechanism: the router's torch.mm (fp32 out) goes to cuBLAS, whose kernel/split choice depends on M, so a

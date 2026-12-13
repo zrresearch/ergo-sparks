@@ -1,7 +1,7 @@
 From 43610be8ea42e53f43b4affa645e8230eb36d409 Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 13:55:21 -0700
-Subject: [PATCH 03/10] BI 3/5: one attention form for every decode/verify
+Subject: [PATCH 03/11] BI 3/5: one attention form for every decode/verify
  launch (SPARK_ERGO_BI_ATTN, default 0)
 
 Mechanism: the sm121 Triton attention picked BLOCK_M 16 vs 64 by max query length, 2D vs windowed 3D on

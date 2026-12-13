@@ -1,7 +1,7 @@
 From 12ea2a99c234ddfc702c5e5191e1d65d9c9b8830 Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 13:55:31 -0700
-Subject: [PATCH 04/10] BI 4/5: solo prompt steps (SPARK_ERGO_BI_SOLO_PREFILL,
+Subject: [PATCH 04/11] BI 4/5: solo prompt steps (SPARK_ERGO_BI_SOLO_PREFILL,
  default 0)
 
 Mechanism: vLLM forms a step from running decodes plus prompt chunks that fit the budget, so a prompt's

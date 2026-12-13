@@ -1,7 +1,7 @@
 From 20d4d610306ea22ff9d0f6cd5f8a6816f9dd95cc Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 16:47:17 -0700
-Subject: [PATCH 10/10] BI 10: fixes from the Codex sign-off review (round 2)
+Subject: [PATCH 10/11] BI 10: fixes from the Codex sign-off review (round 2)
  and the scheduler test
 
 - bi_prefix_align: refuses a KV connector at Scheduler construction, independent of SPARK_ERGO_BI_SOLO_PREFILL

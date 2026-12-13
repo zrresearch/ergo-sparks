@@ -1,7 +1,7 @@
 From 6db6eda03927748675403a324653260026dbba19 Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 14:22:56 -0700
-Subject: [PATCH 07/10] BI 7: LM head by the single-pass INT8 tensor-core
+Subject: [PATCH 07/11] BI 7: LM head by the single-pass INT8 tensor-core
  kernel for every M <= 64 (SPARK_ERGO_BI_LMHEAD_MM, default 0)
 
 Mechanism: the INT8 LM head ran the GEMV up to 16 rows and int8_mm_sm121 above, so a row's logits changed when

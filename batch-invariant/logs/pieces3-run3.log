@@ -1,0 +1,166 @@
+===== 18:28:26 mode nodraft-bi11 (run nodraft-bi11-1)
+18:31:26 healthy after 162 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   22.22 tok/s total ( 22.22/stream, reps 22.3, 21.0, 22.2)
+decode T=0.0 prose x4:   50.65 tok/s total ( 12.66/stream, reps 51.7, 50.7, 50.3)
+decode T=0.0 code  x1:   22.07 tok/s total ( 22.07/stream, reps 22.1, 22.1, 20.7)
+decode T=0.0 code  x4:   50.84 tok/s total ( 12.71/stream, reps 50.8, 49.6, 50.8)
+decode T=0.0 count x1:   22.05 tok/s total ( 22.05/stream, reps 20.7, 22.1, 22.1)
+decode T=0.0 count x4:   51.41 tok/s total ( 12.85/stream, reps 50.5, 51.4, 52.3)
+prefill 8192:   1158.1 tok/s, ttft 5.72 s (prompt 6625, cached 0)
+prefill 32768:   2260.6 tok/s, ttft 11.63 s (prompt 26288, cached 0)
+exact_diag pass 1: 18 same, 0 DIFF
+exact_diag pass 2: 18 same, 0 DIFF
+api_gates exact rc=3 PASS (concurrency); drafting check UNCHECKED: no --no-draft-field
+exact_max rc=0
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 42/42 replies equal to serial
+kl_api run rc=0 saved ~/research/ergo-sparks/batch-invariant/logs/kl/nodraft-bi11-1.json
+exact_long rc=0
+1 cold            L1: prompt 17055 cached 0 -> first
+2 shared prefix   L0: prompt 17056 cached 0 -> first
+3 full hit        L1: prompt 17055 cached 0 -> same
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+5 three long      L0: prompt 17056 cached 0 -> same
+5 three long      L1: prompt 17055 cached 0 -> same
+5 three long      L2: prompt 17054 cached 0 -> same
+6 short serial    S0: prompt 61 cached 0 -> same
+6 short serial    S1: prompt 58 cached 0 -> same
+6 short serial    S2: prompt 62 cached 0 -> same
+EXACT_LONG PASS: 0 repeat(s) differ
+largest BI decode step shape: 8 requests, 8 tokens (max tokens so far 8)
+solo-prefill violations: 0
+18:50:52 nodraft-bi11-1 stopped
+===== 18:50:52 mode nodraft (run nodraft-1)
+18:53:40 healthy after 150 s; image spark-ergo-exl3:d7f8397; env: SPARK_ERGO_DECODE_RS_MIN_TOKENS=8 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=2097152 
+decode T=0.0 prose x1:   23.01 tok/s total ( 23.01/stream, reps 23.0, 23.0, 23.0)
+decode T=0.0 prose x4:   55.98 tok/s total ( 14.00/stream, reps 56.3, 55.1, 56.0)
+decode T=0.0 code  x1:   22.91 tok/s total ( 22.91/stream, reps 22.9, 22.9, 23.0)
+decode T=0.0 code  x4:   54.78 tok/s total ( 13.69/stream, reps 56.4, 54.8, 54.1)
+decode T=0.0 count x1:   22.90 tok/s total ( 22.90/stream, reps 22.9, 22.9, 22.9)
+decode T=0.0 count x4:   55.43 tok/s total ( 13.86/stream, reps 54.4, 55.7, 55.4)
+prefill 8192:   2204.7 tok/s, ttft 3.01 s (prompt 6627, cached 0)
+prefill 32768:   2245.3 tok/s, ttft 11.71 s (prompt 26287, cached 0)
+solo-prefill violations: 0
+19:00:05 nodraft-1 stopped
+===== 19:00:05 mode nodraft-bi11-gemv8 (run nodraft-bi11-gemv8-1)
+19:02:54 healthy after 150 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   22.48 tok/s total ( 22.48/stream, reps 22.5, 22.5, 22.5)
+decode T=0.0 prose x4:   51.42 tok/s total ( 12.85/stream, reps 51.6, 51.4, 51.4)
+decode T=0.0 code  x1:   22.39 tok/s total ( 22.39/stream, reps 22.4, 22.4, 22.4)
+decode T=0.0 code  x4:   51.02 tok/s total ( 12.76/stream, reps 51.0, 50.7, 51.6)
+decode T=0.0 count x1:   22.43 tok/s total ( 22.43/stream, reps 22.4, 22.4, 22.5)
+decode T=0.0 count x4:   52.81 tok/s total ( 13.20/stream, reps 52.8, 52.9, 52.6)
+prefill 8192:   2215.7 tok/s, ttft 2.99 s (prompt 6626, cached 0)
+prefill 32768:   2256.4 tok/s, ttft 11.65 s (prompt 26287, cached 0)
+largest BI decode step shape: 4 requests, 4 tokens (max tokens so far 4)
+solo-prefill violations: 0
+19:09:43 nodraft-bi11-gemv8-1 stopped
+===== 19:09:43 mode nodraft-bi11-norouter (run nodraft-bi11-norouter-1)
+19:12:32 healthy after 151 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=0 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   21.68 tok/s total ( 21.68/stream, reps 21.7, 21.6, 21.7)
+decode T=0.0 prose x4:   51.85 tok/s total ( 12.96/stream, reps 51.9, 51.7, 51.9)
+decode T=0.0 code  x1:   21.60 tok/s total ( 21.60/stream, reps 21.6, 21.6, 21.6)
+decode T=0.0 code  x4:   51.10 tok/s total ( 12.78/stream, reps 51.1, 51.1, 51.3)
+decode T=0.0 count x1:   21.59 tok/s total ( 21.59/stream, reps 21.6, 21.6, 21.6)
+decode T=0.0 count x4:   52.57 tok/s total ( 13.14/stream, reps 52.5, 52.6, 53.0)
+prefill 8192:   2219.0 tok/s, ttft 2.99 s (prompt 6626, cached 0)
+prefill 32768:   2255.4 tok/s, ttft 11.66 s (prompt 26286, cached 0)
+largest BI decode step shape: 4 requests, 4 tokens (max tokens so far 4)
+solo-prefill violations: 0
+19:19:26 nodraft-bi11-norouter-1 stopped
+===== 19:19:27 mode nodraft-bi11-noattn (run nodraft-bi11-noattn-1)
+19:22:04 healthy after 139 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=0 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   22.19 tok/s total ( 22.19/stream, reps 22.2, 22.2, 22.2)
+decode T=0.0 prose x4:   51.64 tok/s total ( 12.91/stream, reps 51.6, 51.7, 51.6)
+decode T=0.0 code  x1:   22.15 tok/s total ( 22.15/stream, reps 22.2, 22.1, 22.1)
+decode T=0.0 code  x4:   51.13 tok/s total ( 12.78/stream, reps 51.1, 51.1, 51.0)
+decode T=0.0 count x1:   22.13 tok/s total ( 22.13/stream, reps 22.1, 22.1, 22.2)
+decode T=0.0 count x4:   52.65 tok/s total ( 13.16/stream, reps 52.4, 52.7, 52.7)
+prefill 8192:   2202.9 tok/s, ttft 3.01 s (prompt 6626, cached 0)
+prefill 32768:   2244.7 tok/s, ttft 11.71 s (prompt 26287, cached 0)
+largest BI decode step shape: 4 requests, 4 tokens (max tokens so far 4)
+solo-prefill violations: 0
+19:28:55 nodraft-bi11-noattn-1 stopped
+===== 19:28:55 mode nodraft-bi11-rs (run nodraft-bi11-rs-1)
+19:31:32 healthy after 139 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=8 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=2097152 
+decode T=0.0 prose x1:   22.16 tok/s total ( 22.16/stream, reps 22.2, 22.2, 22.1)
+decode T=0.0 prose x4:   51.70 tok/s total ( 12.93/stream, reps 51.8, 51.7, 51.7)
+decode T=0.0 code  x1:   22.15 tok/s total ( 22.15/stream, reps 22.2, 22.1, 22.2)
+decode T=0.0 code  x4:   50.76 tok/s total ( 12.69/stream, reps 50.8, 50.8, 50.8)
+decode T=0.0 count x1:   22.13 tok/s total ( 22.13/stream, reps 22.1, 22.1, 22.1)
+decode T=0.0 count x4:   52.19 tok/s total ( 13.05/stream, reps 52.2, 51.8, 52.3)
+prefill 8192:   2221.7 tok/s, ttft 2.98 s (prompt 6627, cached 0)
+prefill 32768:   2243.2 tok/s, ttft 11.72 s (prompt 26287, cached 0)
+largest BI decode step shape: 4 requests, 4 tokens (max tokens so far 4)
+solo-prefill violations: 0
+19:38:24 nodraft-bi11-rs-1 stopped
+===== 19:38:25 mode nodraft-bi11-nolmhead (run nodraft-bi11-nolmhead-1)
+19:41:01 healthy after 138 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   22.51 tok/s total ( 22.51/stream, reps 22.5, 22.5, 22.5)
+decode T=0.0 prose x4:   52.38 tok/s total ( 13.10/stream, reps 52.3, 52.6, 52.4)
+decode T=0.0 code  x1:   22.40 tok/s total ( 22.40/stream, reps 22.4, 22.4, 22.4)
+decode T=0.0 code  x4:   51.81 tok/s total ( 12.95/stream, reps 51.7, 51.8, 52.0)
+decode T=0.0 count x1:   22.40 tok/s total ( 22.40/stream, reps 22.4, 22.4, 22.4)
+decode T=0.0 count x4:   52.95 tok/s total ( 13.24/stream, reps 53.0, 52.8, 53.0)
+prefill 8192:   2181.9 tok/s, ttft 3.04 s (prompt 6623, cached 0)
+prefill 32768:   2245.7 tok/s, ttft 11.71 s (prompt 26288, cached 0)
+largest BI decode step shape: 4 requests, 4 tokens (max tokens so far 4)
+solo-prefill violations: 0
+19:47:49 nodraft-bi11-nolmhead-1 stopped
+===== 19:47:49 mode nodraft-bi11 (run nodraft-bi11-2)
+19:50:26 healthy after 139 s; image spark-ergo-exl3:bi-a39c146; env: SPARK_ERGO_BI_ATTN=1 SPARK_ERGO_BI_ROUTER=2 SPARK_ERGO_DECODE_RS_MIN_TOKENS=0 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=10485760 
+decode T=0.0 prose x1:   22.00 tok/s total ( 22.00/stream, reps 22.0, 22.0, 22.0)
+decode T=0.0 prose x4:   51.83 tok/s total ( 12.96/stream, reps 51.8, 51.9, 51.7)
+decode T=0.0 code  x1:   21.69 tok/s total ( 21.69/stream, reps 21.6, 21.7, 21.7)
+decode T=0.0 code  x4:   51.22 tok/s total ( 12.81/stream, reps 50.4, 51.4, 51.2)
+decode T=0.0 count x1:   21.89 tok/s total ( 21.89/stream, reps 21.8, 21.9, 21.9)
+decode T=0.0 count x4:   52.15 tok/s total ( 13.04/stream, reps 52.1, 52.5, 52.1)
+prefill 8192:   2208.7 tok/s, ttft 3.00 s (prompt 6627, cached 0)
+prefill 32768:   2241.7 tok/s, ttft 11.73 s (prompt 26287, cached 0)
+exact_diag pass 1: 18 same, 0 DIFF
+exact_diag pass 2: 18 same, 0 DIFF
+api_gates exact rc=3 PASS (concurrency); drafting check UNCHECKED: no --no-draft-field
+exact_max rc=0
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 42/42 replies equal to serial
+kl_api run rc=0 saved ~/research/ergo-sparks/batch-invariant/logs/kl/nodraft-bi11-2.json
+exact_long rc=0
+1 cold            L1: prompt 17055 cached 0 -> first
+2 shared prefix   L0: prompt 17056 cached 0 -> first
+3 full hit        L1: prompt 17055 cached 0 -> same
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+5 three long      L0: prompt 17056 cached 0 -> same
+5 three long      L1: prompt 17055 cached 0 -> same
+5 three long      L2: prompt 17054 cached 0 -> same
+6 short serial    S0: prompt 61 cached 0 -> same
+6 short serial    S1: prompt 58 cached 0 -> same
+6 short serial    S2: prompt 62 cached 0 -> same
+EXACT_LONG PASS: 0 repeat(s) differ
+largest BI decode step shape: 8 requests, 8 tokens (max tokens so far 8)
+solo-prefill violations: 0
+20:09:17 nodraft-bi11-2 stopped
+===== 20:09:17 mode nodraft (run nodraft-2)
+20:12:08 healthy after 153 s; image spark-ergo-exl3:d7f8397; env: SPARK_ERGO_DECODE_RS_MIN_TOKENS=8 SPARK_ERGO_SM121_INT8_MM=1 SPARKNET_ROCE_ALLREDUCE_CAPACITY_BYTES=2097152 
+decode T=0.0 prose x1:   22.97 tok/s total ( 22.97/stream, reps 23.0, 23.0, 23.0)
+decode T=0.0 prose x4:   55.31 tok/s total ( 13.83/stream, reps 54.9, 55.6, 55.3)
+decode T=0.0 code  x1:   22.90 tok/s total ( 22.90/stream, reps 22.9, 22.9, 22.9)
+decode T=0.0 code  x4:   54.94 tok/s total ( 13.74/stream, reps 54.3, 54.9, 55.3)
+decode T=0.0 count x1:   22.86 tok/s total ( 22.86/stream, reps 22.9, 22.9, 22.9)
+decode T=0.0 count x4:   55.51 tok/s total ( 13.88/stream, reps 55.5, 55.3, 55.6)
+prefill 8192:   2217.3 tok/s, ttft 2.99 s (prompt 6628, cached 0)
+prefill 32768:   2246.1 tok/s, ttft 11.70 s (prompt 26288, cached 0)
+solo-prefill violations: 0
+20:18:33 nodraft-2 stopped
+PIECES DONE 20:18:34

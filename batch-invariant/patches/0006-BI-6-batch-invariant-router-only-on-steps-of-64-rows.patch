@@ -1,7 +1,7 @@
 From 1462d19d7ea99fa4641d084fd2b44ca5f36e37a7 Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 14:09:00 -0700
-Subject: [PATCH 06/10] BI 6: batch-invariant router only on steps of <= 64
+Subject: [PATCH 06/11] BI 6: batch-invariant router only on steps of <= 64
  rows (SPARK_ERGO_BI_ROUTER_MAX_ROWS, default 64)
 
 Mechanism: with solo prompt steps (BI 4/5) a prompt chunk's rows never share a step with other requests, so

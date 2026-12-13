@@ -1,7 +1,7 @@
 From 05389ff21498e35c38a921a338d7e48b3d46c269 Mon Sep 17 00:00:00 2001
 From: umzcio <225459632+umzcio@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 13:55:21 -0700
-Subject: [PATCH 01/10] BI 1/5: dense FP8 linears in fixed 16-row W8A16 GEMV
+Subject: [PATCH 01/11] BI 1/5: dense FP8 linears in fixed 16-row W8A16 GEMV
  slices (SPARK_ERGO_BI_DENSE_GEMV_ROWS, default 0)
 
 Mechanism: at <= gemv_max_m (8) rows the dense FP8 linears ran the W8A16 GEMV; above it, W8A8 per-token
