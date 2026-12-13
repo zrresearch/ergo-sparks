@@ -1,0 +1,242 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 7/8] ergo exact P5: greedy rows of mixed steps take the F32
+ argmax head
+
+With TF_ERGO_EXACT (p5), a verify step that holds both greedy and
+sampled streams still runs forwardSample (sampled rows keep their
+sampler), but verifyFn asks for the greedy head beside it
+(Engine.exact_argmax): plan word bit 0x40 tells every rank, Model.plus_argmax
+adds 0x100 to the graph key, and launchBody runs, after the sampler, the
+same head a greedy step runs (F32 lm_head shard, ergo_local_argmax_f32,
+16 B/row gather, ergo_merge_argmax) into exact_head buffers allocated
+only with p5 (9 MiB a rank). The sampler's m.b.partial/argmax_* buffers
+are left alone because the sampling fallbacks read them after the step.
+forwardSample copies the merged ids to e.ids, and verifyFn hands greedy
+windows e.ids instead of the BF16 top_k=1 draw. A follower that sees
+0x40 without p5 fails with BadPlanOp (the flag must match on every
+rank); the follower's head mode mask goes from 0x7F to 0x3F (modes are
+0..7).
+---
+ zig/src/families/ergo/engine.zig  | 18 ++++++++-
+ zig/src/families/ergo/forward.zig | 66 ++++++++++++++++++++++++++++++-
+ zig/src/families/ergo/native.zig  |  9 ++++-
+ 3 files changed, 88 insertions(+), 5 deletions(-)
+
+diff --git a/zig/src/families/ergo/engine.zig b/zig/src/families/ergo/engine.zig
+index 2a2130a..f7160ed 100644
+--- a/zig/src/families/ergo/engine.zig
++++ b/zig/src/families/ergo/engine.zig
+@@ -50,6 +50,9 @@ pub const Engine = struct {
+     nuc_fast_fb_rounds: u64 = 0,
+     nuc_fast_rows: u64 = 0,
+     nuc_fast_fb_rows: u64 = 0,
++    /// TF_ERGO_EXACT p5: set by the caller (verifyFn) before forwardSample when the step holds greedy rows; that call
++    /// then also runs the greedy head and leaves its tokens in `ids` (forwardSample clears this).
++    exact_argmax: bool = false,
+ 
+     pub fn init(gpa: std.mem.Allocator, io: std.Io, d: *const cuda.Driver, dir: []const u8, su: Setup, session: ?*tp.Session) !*Engine {
+         const e = try gpa.create(Engine);
+@@ -202,7 +205,12 @@ pub const Engine = struct {
+             has_tree = true;
+             break;
+         };
+-        const mode_word: i64 = @intFromEnum(mode) | (if (has_tree) @as(i64, 0x80) else 0);
++        // TF_ERGO_EXACT p5: plan word bit 0x40 = this step also runs the greedy head (every rank: it gathers)
++        const plus_argmax = e.model.exact.p5 and e.exact_argmax;
++        e.exact_argmax = false;
++        e.model.plus_argmax = plus_argmax;
++        defer e.model.plus_argmax = false;
++        const mode_word: i64 = @intFromEnum(mode) | (if (has_tree) @as(i64, 0x80) else 0) | (if (plus_argmax) @as(i64, 0x40) else 0);
+         e.words.clearRetainingCapacity();
+         try e.words.appendSlice(e.gpa, &.{ @backingInt(Op.forward), @intCast(rows.len), mode_word });
+         for (rows) |r| try e.words.appendSlice(e.gpa, &.{ r.slot, r.pos, r.token });
+@@ -340,6 +348,7 @@ pub const Engine = struct {
+             try e.model.decode(e.s, rows, .logits_bf16);
+             try e.model.sampleTo(e.s, rules, metas, e.sampled[0..rows.len]);
+         }
++        if (plus_argmax) try e.model.exactArgmaxTo(e.s, rows.len, e.ids[0..rows.len]);
+     }
+ 
+     pub fn promptChunk(e: *Engine, slot: u32, p0: usize, tokens: []const i64, head_mode: fwd.HeadMode, sample_rule: ?cuda.sample.Rule, sample_meta: i32) !void {
+@@ -443,7 +452,10 @@ pub const Engine = struct {
+                     const n: usize = @intCast(w[1]);
+                     const raw_mode: u64 = @intCast(w[2]);
+                     const has_tree = (raw_mode & 0x80) != 0;
+-                    const head_mode: fwd.HeadMode = std.enums.fromInt(fwd.HeadMode, @as(u8, @intCast(raw_mode & 0x7F))) orelse return error.BadPlanOp;
++                    // 0x40: TF_ERGO_EXACT p5's greedy head beside the sampler (rank 0 sets it only with p5)
++                    const plus_argmax = (raw_mode & 0x40) != 0;
++                    if (plus_argmax and !e.model.exact.p5) return error.BadPlanOp; // TF_ERGO_EXACT must match on every rank
++                    const head_mode: fwd.HeadMode = std.enums.fromInt(fwd.HeadMode, @as(u8, @intCast(raw_mode & 0x3F))) orelse return error.BadPlanOp;
+                     const row_end = 3 + 3 * n + (if (has_tree) n else 0);
+                     if (n == 0 or n > fwd.MAX_DECODE_ROWS or w.len < row_end) return error.BadPlanOp;
+                     for (0..n) |i| {
+@@ -497,6 +509,8 @@ pub const Engine = struct {
+                         }
+                         try e.model.uploadSampleMeta(e.s, f_rules[0..n], f_metas[0..n], if (is_rej) f_didx[0..n] else null);
+                     } else if (w.len != row_end) return error.BadPlanOp;
++                    e.model.plus_argmax = plus_argmax;
++                    defer e.model.plus_argmax = false;
+                     try e.model.decode(e.s, rows[0..n], head_mode);
+                     // Ring-buffered pinned Model.h_stage makes follower stream pipelining 100% race-free!
+                     if (e.model.h_stage == null) try e.s.synchronize();
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index c04ae4d..30f63c0 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -126,6 +126,15 @@ pub const Exact = struct {
+     }
+ };
+ 
++/// TF_ERGO_EXACT p5: buffers of the greedy head that a mixed greedy/sampled step runs beside its sampler, apart from
++/// m.b.partial / argmax_pairs / argmax_recv / argmax, which the sampler and its fallbacks still read after the step.
++pub const ExactHead = struct {
++    logits: u64 = 0, // f32 [MAX_DECODE_ROWS, local_vocab]: this rank's lm_head shard
++    pairs: u64 = 0, // 16 B/row local (max, id)
++    recv: u64 = 0, // world x 16 B/row
++    ids: u64 = 0, // i32 [MAX_DECODE_ROWS]: the merged argmax
++};
++
+ const KvLayer = struct {
+     kc: u64,
+     ks: u64,
+@@ -578,6 +587,8 @@ pub const Model = struct {
+     dspark_c128_m16: bool = true,
+     k5_r1_opt: bool = true,
+     exact: Exact = .{}, // TF_ERGO_EXACT, TF_ERGO_EXACT_SKIP (Model.init sets it)
++    exact_head: ExactHead = .{}, // TF_ERGO_EXACT p5: the greedy head's own buffers (allocated only with p5)
++    plus_argmax: bool = false, // p5: this decode step also runs the greedy head (plan word bit 0x40; graph key bit 0x100)
+     h_stage: ?*anyopaque = null,
+     h_stage_idx: u8 = 0,
+     last_stage_idx: u8 = 0,
+@@ -694,6 +705,8 @@ pub const Model = struct {
+         m.ev_pf_used = @splat(false);
+         m.pf_uniq_count = 0;
+         m.dr = null;
++        m.exact_head = .{};
++        m.plus_argmax = false;
+ 
+         m.gemms = try Gemms.init(gpa, &m.arena);
+         errdefer m.gemms.deinit();
+@@ -1116,6 +1129,15 @@ pub const Model = struct {
+             .sample_scratch = try m.arena.alloc(MAX_DECODE_ROWS * cuda.sample.Draws.row_scratch),
+             .w_deq = try m.arena.alloc(if (w.dense_q8) 2048 * 40960 * 2 else 16),
+         };
++        if (m.exact.p5) {
++            // TF_ERGO_EXACT p5 only: 36 x 65,536 x 4 B = 9 MiB a rank at TP=4 for the greedy head's logits
++            m.exact_head = .{
++                .logits = try m.arena.alloc(MAX_DECODE_ROWS * v.local_vocab * 4),
++                .pairs = try m.arena.alloc(MAX_DECODE_ROWS * 16),
++                .recv = try m.arena.alloc(w.world * MAX_DECODE_ROWS * 16),
++                .ids = try m.arena.alloc(MAX_DECODE_ROWS * 4),
++            };
++        }
+         var h_ptr: ?*anyopaque = null;
+         if (d.api.cuMemHostAlloc(&h_ptr, 16384, 1) == 0) {
+             m.h_stage = h_ptr;
+@@ -8148,6 +8170,32 @@ pub const Model = struct {
+                     try cuda.launch.launch(m.f_unpack_logits_bf16, .{ .grid = .{ .x = u((total_v8 + 255) / 256), .y = u(h_rows), .z = 1 }, .block = .{ .x = 256, .y = 1, .z = 1 } }, s, &a);
+                 }
+             }
++            // TF_ERGO_EXACT p5: a step that mixes greedy and sampled rows also runs the pure-greedy head (F32 lm_head
++            // shard, local argmax, 16 B/row gather, merge: lowest id on ties) into exact_head, so its greedy rows take
++            // the token a greedy step gives, not top_k=1 over BF16 logits. After the sampler, on the same stream (any
++            // drafter join above is done), and into its own buffers: the sampler's fallbacks read m.b.* after the step.
++            if (m.plus_argmax and prefill_slot == null and head_mode != .argmax) {
++                const xh = m.exact_head;
++                try m.runDenseAct(s, normed_src, m.w.lm_head, xh.logits, h_rows, v.local_vocab, H, .f32, false);
++                {
++                    var a: Args = .{};
++                    a.add(xh.logits);
++                    a.add(xh.pairs);
++                    a.add(ci(h_rows));
++                    a.add(ci(v.local_vocab));
++                    a.add(ci(m.w.rank * v.local_vocab));
++                    try cuda.launch.launch(m.f_local_argmax_f32, .{ .grid = .{ .x = u(h_rows), .y = 1, .z = 1 }, .block = .{ .x = 1024, .y = 1, .z = 1 } }, s, &a);
++                }
++                try m.gatherBytes(s, xh.pairs, xh.recv, h_rows * 16);
++                {
++                    var a: Args = .{};
++                    a.add(xh.recv);
++                    a.add(xh.ids);
++                    a.add(ci(h_rows));
++                    a.add(ci(m.w.world));
++                    try cuda.launch.launch(m.f_merge_argmax, .{ .grid = .{ .x = u((h_rows + 31) / 32), .y = 1, .z = 1 }, .block = .{ .x = 32, .y = 1, .z = 1 } }, s, &a);
++                }
++            }
+         }
+         if (do_dec_dr_ovlp) {
+             // Join s_aux_dec back to s before CUDA graph endCapture (ensures all 5x wkv/qk_rope writes finish before next draft!)
+@@ -8266,7 +8314,8 @@ pub const Model = struct {
+         if (m.no_graph) {
+             try m.launchBody(s, rows.len, ab, null, 0, head_mode, dec_attn_mode);
+         } else {
+-            const key = [3]u32{ @intCast(rows.len), ab | (dec_attn_mode << 4), @intFromEnum(head_mode) };
++            // bit 0x100: TF_ERGO_EXACT p5's greedy head beside the sampler (never set without p5)
++            const key = [3]u32{ @intCast(rows.len), ab | (dec_attn_mode << 4), @as(u32, @intFromEnum(head_mode)) | (if (m.plus_argmax) @as(u32, 0x100) else 0) };
+             const got = try m.graphs.getOrPut(m.gpa, key);
+             if (!got.found_existing) {
+                 errdefer _ = m.graphs.remove(key);
+@@ -8374,6 +8423,21 @@ pub const Model = struct {
+         }
+     }
+ 
++    /// TF_ERGO_EXACT p5: the greedy head's tokens of the last mixed step (exact_head.ids), as argmaxTo reads m.b.argmax.
++    pub fn exactArgmaxTo(m: *const Model, s: Stream, rows: usize, dst: []i32) !void {
++        if (m.exact_head.ids == 0) return error.NoExactHead;
++        if (m.h_stage) |hp| {
++            const arr: [*]DecodeStage = @ptrCast(@alignCast(hp));
++            const st = &arr[m.last_stage_idx];
++            try m.d.check(m.d.api.cuMemcpyDtoHAsync_v2(&st.out_ids, m.exact_head.ids, rows * 4, s.handle), "ergo exactArgmaxTo");
++            try s.synchronize();
++            @memcpy(dst[0..rows], st.out_ids[0..rows]);
++        } else {
++            try m.d.check(m.d.api.cuMemcpyDtoHAsync_v2(dst.ptr, m.exact_head.ids, rows * 4, s.handle), "ergo exactArgmaxTo");
++            try s.synchronize();
++        }
++    }
++
+     pub fn sampleDistTo(m: *const Model, s: Stream, rows: usize, dst: []u32) !void {
+         if (m.h_stage) |hp| {
+             const arr: [*]DecodeStage = @ptrCast(@alignCast(hp));
+diff --git a/zig/src/families/ergo/native.zig b/zig/src/families/ergo/native.zig
+index c298d4b..588e1c0 100644
+--- a/zig/src/families/ergo/native.zig
++++ b/zig/src/families/ergo/native.zig
+@@ -1117,10 +1117,11 @@ pub const Lanes = struct {
+         var draft_idx: [fwd.MAX_DECODE_ROWS]i32 = @splat(-1);
+         var n: usize = 0;
+         var all_greedy = true;
++        var any_greedy = false;
+         for (windows) |w| {
+             const lane = l.lanes.getPtr(w.stream) orelse return error.UnknownStream;
+             const stream_rule = cuda.sample.ruleFor(w.stream.sampling);
+-            if (stream_rule != null) all_greedy = false;
++            if (stream_rule != null) all_greedy = false else any_greedy = true;
+             const nr = w.rows();
+             if (n + nr > fwd.MAX_DECODE_ROWS) return error.TooManyRows;
+             if (w.held > lane.nheld) return error.NoHeldDrafts;
+@@ -1170,9 +1171,12 @@ pub const Lanes = struct {
+         }
+         const ver_t0: i96 = if (l.r44_log) std.Io.Clock.awake.now(l.io).toNanoseconds() else 0;
+         const fb_before: u64 = l.e.nuc_fast_fb_rounds;
++        // TF_ERGO_EXACT p5: greedy rows of a mixed step take the greedy head's tokens (F32 argmax, e.ids), as in a greedy step
++        const mixed_argmax = l.e.model.exact.p5 and !all_greedy and any_greedy;
+         if (all_greedy) {
+             try l.e.forwardGreedy(rows[0..n]);
+         } else {
++            l.e.exact_argmax = mixed_argmax;
+             try l.e.forwardSample(rows[0..n], rules[0..n], metas[0..n], if (l.dspark_rej and l.e.dr != null) draft_idx[0..n] else null);
+         }
+         if (l.r44_log and !all_greedy) {
+@@ -1221,8 +1225,9 @@ pub const Lanes = struct {
+             const n_drafts = nr - 1;
+             lane.last_granted = @intCast(n_drafts);
+             lane.has_verified = true;
++            const take_ids = all_greedy or (mixed_argmax and cuda.sample.ruleFor(w.stream.sampling) == null);
+             for (0..nr) |r| {
+-                o.sampled[r] = if (all_greedy)
++                o.sampled[r] = if (take_ids)
+                     @intCast(l.e.ids[r0 + r])
+                 else
+                     l.e.sampled[r0 + r];

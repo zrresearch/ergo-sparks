@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 6/8] ergo exact P4b: fixed decode/verify attention split
+ counts
+
+With TF_ERGO_EXACT (p4b), decode/verify steps split global layers into
+MAX_CHUNKS = 64 chunks and local (sliding 512) layers into 16 chunks,
+whatever the step's bucket (longest position), slot groups and rows.
+Before: global 16 at <= 4K, else 64/48/36/24/18 by group count; local 16
+for one group, else 8/6 or 12/8/6 by rows and groups. The decode kernel
+cuts a row's tiles at total_tiles * ch / n_chunks, so the count is part
+of the fold; the merge is order-fixed for a count.
+
+Buffers: po/pm/pl are MAX_DECODE_ROWS x local heads x MAX_CHUNKS (x 128
+for po) and are indexed [row, head, chunk], so 36 rows x 64 chunks fit;
+the merge kernels take n_chunks <= 64 on their warp path. chunk_keys is
+passed but not read by the decode or verify kernels (local_ck set to 32
+for tidiness).
+---
+ zig/src/families/ergo/forward.zig | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index 275ff55..c04ae4d 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -2517,7 +2517,10 @@ pub const Model = struct {
+ 
+         // 2. 64 layers (slot-aware split-K global decode: 16 chunks <=4K; >4K: C=1->64 (128 CTAs, hits warp-parallel merge!), C=2->36 (144 CTAs), C=3->24 (144 CTAs), C>=4->18 (144 CTAs))
+         const ck_global: usize = CK;
+-        const nch_global: usize = if (attn_bucket == 0) 16 else switch (attn_grp_tag) {
++        // TF_ERGO_EXACT p4b: decode/verify global layers always split into MAX_CHUNKS (64) chunks, whatever the bucket
++        // (the longest row in the step) and the slot groups: the decode kernel cuts a row's tiles at total_tiles * ch /
++        // n_chunks, so the count is part of the row's fold. po/pm/pl hold MAX_DECODE_ROWS x heads x MAX_CHUNKS partials.
++        const nch_global: usize = if (m.exact.p4b and prefill_slot == null) MAX_CHUNKS else if (attn_bucket == 0) 16 else switch (attn_grp_tag) {
+             0, 1 => if (m.attn_c1_nch64) @as(usize, 64) else 48,
+             2 => 36,
+             3 => 24,
+@@ -6733,8 +6736,10 @@ pub const Model = struct {
+                 try cuda.launch.launch(f_prefill_attn, .{ .grid = .{ .x = u(v.n_kv_heads), .y = u((rows + 15) / 16), .z = 1 }, .block = .{ .x = 256, .y = 1, .z = 1 } }, s, &a);
+             } else {
+                 // TensorCore GQA-grouped split-K FP8 decode (R23: wave-balanced local_nch + zero dead CTAs at ab>=1!)
+-                const local_ck: usize = if (!attn_is_multi) 32 else if (attn_bucket >= 1) (if (attn_grp_tag == 2) 48 else if (attn_grp_tag == 3) 64 else 96) else if (rows >= 8) 96 else LOCAL_CK;
+-                const local_nch: usize = if (!attn_is_multi) 16 else if (attn_bucket >= 1) (if (attn_grp_tag == 2) 12 else if (attn_grp_tag == 3) 8 else 6) else if (rows >= 8) 6 else LOCAL_NCH;
++                // TF_ERGO_EXACT p4b: local (sliding) layers always split into 16 chunks, the one-group value, whatever the
++                // bucket, slot groups and rows (chunk_keys is not read by the decode or verify kernels)
++                const local_ck: usize = if (m.exact.p4b) 32 else if (!attn_is_multi) 32 else if (attn_bucket >= 1) (if (attn_grp_tag == 2) 48 else if (attn_grp_tag == 3) 64 else 96) else if (rows >= 8) 96 else LOCAL_CK;
++                const local_nch: usize = if (m.exact.p4b) 16 else if (!attn_is_multi) 16 else if (attn_bucket >= 1) (if (attn_grp_tag == 2) 12 else if (attn_grp_tag == 3) 8 else 6) else if (rows >= 8) 6 else LOCAL_NCH;
+                 const ck = if (L.is_local) local_ck else ck_global;
+                 const nch = if (L.is_local) local_nch else nch_global;
+                 const use_bf16_po = (!L.is_local and attn_bucket >= 1 and rows >= 2 and attn_mode_kind == 1);

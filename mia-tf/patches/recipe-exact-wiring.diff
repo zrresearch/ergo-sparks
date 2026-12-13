@@ -1,0 +1,40 @@
+diff --git a/docker/Dockerfile b/docker/Dockerfile
+index 98da8f0..f35ced5 100644
+--- a/docker/Dockerfile
++++ b/docker/Dockerfile
+@@ -53,9 +53,11 @@ RUN test -n "${TF_REF}" || { echo "TF_REF build arg is required" >&2; exit 1; }
+ ARG ERGO_MCG=0
+ COPY patches/engine/ /opt/tf-patches/engine/
+ COPY patches/engine-mul1/ /opt/tf-patches/engine-mul1/
++COPY patches/engine-exact/ /opt/tf-patches/engine-exact/
+ RUN shopt -s nullglob \
+  && patches=(/opt/tf-patches/engine/*.patch) \
+  && if [[ "${ERGO_MCG}" != "1" ]]; then patches+=(/opt/tf-patches/engine-mul1/*.patch); fi \
++ && patches+=(/opt/tf-patches/engine-exact/*.patch) \
+  && for p in "${patches[@]}"; do \
+       echo "apply ${p#/opt/tf-patches/}"; git apply --check "${p}" && git apply "${p}" || exit 1; \
+     done \
+@@ -85,6 +87,7 @@ RUN shopt -s nullglob \
+  && cp /src/xgrammar/NOTICE "${PREFIX}/LICENSES/xgrammar-NOTICE.txt" \
+  && patches=(/opt/tf-patches/engine/*.patch) \
+  && if [[ "${ERGO_MCG}" != "1" ]]; then patches+=(/opt/tf-patches/engine-mul1/*.patch); fi \
++ && patches+=(/opt/tf-patches/engine-exact/*.patch) \
+  && { echo "tf_repo=${TF_REPO}"; echo "tf_ref=${TF_REF}"; echo "tf_commit=$(git rev-parse HEAD)"; \
+       echo "tf_version=$("${PREFIX}/native/bin/tensorfold-native" --version)"; \
+       echo "ergo_codebook=$(if [[ "${ERGO_MCG}" == "1" ]]; then echo mcg; else echo mul1; fi)"; \
+diff --git a/scripts/nodes.sh b/scripts/nodes.sh
+index a37333d..93c24f7 100755
+--- a/scripts/nodes.sh
++++ b/scripts/nodes.sh
+@@ -52,6 +52,11 @@ compute_patches_hash() {
+         sha256sum "$p" | awk '{print $1}'
+       done
+     fi
++    local pe=("$REPO_ROOT"/patches/engine-exact/*.patch)
++    for p in "${pe[@]}"; do
++      printf 'engine-exact/%s ' "${p##*/}"
++      sha256sum "$p" | awk '{print $1}'
++    done
+   } | sha256sum | awk '{print substr($1, 1, 12)}'
+ }
+ 

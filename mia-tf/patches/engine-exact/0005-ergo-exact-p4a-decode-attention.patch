@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 5/8] ergo exact P4a: the decode attention kernel for every
+ decode/verify row
+
+With TF_ERGO_EXACT (p4a), Model.decode sets attn_kind = 2 for every
+step without tree rows, so verify windows and their neighbors run
+ergo_attn_decode_q5_tc_qf16 (Q hoisted to FP16, FP16 QK, each row over
+its own causal span from pos_buf[r]) like a plain 1-row decode step,
+not ergo_attn_verify_q5_tc_b10[_bf16po][_qfp8] / ergo_attn_verify_q5_tc
+(FP8 QK, the slot group's span cut into n_chunks, BF16 partials at >4K).
+The group build kernel is skipped as for any kind-2 step. Rows of a
+window write their K/V in qk_rope_kv before attention, so linear windows
+stay correct. Tree rows keep the verify kernels (no tree mask in the
+decode kernel); p0 turns trees off.
+---
+ zig/src/families/ergo/forward.zig | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index 439fccc..275ff55 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -8222,7 +8222,9 @@ pub const Model = struct {
+         var cur_slot_rows: usize = 0;
+         var num_slot_grps: usize = 0;
+         var prev_slot: u32 = 0xFFFF_FFFF;
++        var has_tree = false;
+         for (rows, 0..) |r, i| {
++            if (r.tree_mask != 0) has_tree = true;
+             st.ids[i] = r.token;
+             st.pos[i] = @intCast(r.pos);
+             st.slot[i] = @intCast(r.slot);
+@@ -8243,7 +8245,12 @@ pub const Model = struct {
+         try m.d.check(m.d.api.cuMemcpyHtoDAsync_v2(m.b.slot, &st.slot, rows.len * 4, s.handle), "ergo slot");
+ 
+         const ab = attnBucketOf(max_end);
+-        const attn_kind: u32 = if (max_slot_rows <= 1) 2 else if (max_slot_rows <= 10) 1 else 0;
++        // TF_ERGO_EXACT p4a: kind 2 for every step, so every row (a verify window's too) takes ergo_attn_decode_q5_tc_qf16
++        // over its own causal span [pos - window + 1, pos] with FP16 QK, as a lone decode row does, not the grouped verify
++        // kernels (FP8 QK over the group's span) whenever some slot has 2+ rows. Linear windows are correct on it: every
++        // row's K/V is written by qk_rope_kv before attention. Tree rows (p0 turns trees off) keep the verify kernels,
++        // since the decode kernel has no tree mask.
++        const attn_kind: u32 = if (m.exact.p4a and !has_tree) 2 else if (max_slot_rows <= 1) 2 else if (max_slot_rows <= 10) 1 else 0;
+         // At ab==0 (<=4K), nch_global is always 16 -> keep 1-bit multi tag to avoid graph-key churn.
+         // At ab>=1 (>4K), encode grp_tag in {1..4} so C=2 gets nch=36 and C=3 gets nch=24 (144 CTAs = 3 blk/SM!).
+         const grp_tag: u32 = if (ab == 0)

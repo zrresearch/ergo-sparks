@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 4/8] ergo exact P3: plan16 EXL3 experts at every decode row
+ count
+
+With TF_ERGO_EXACT (p3), decode/verify steps of 1..36 rows take the
+plan path that the recipe uses from 17 rows: router plan16_256
+selection (pick, weights and 16-member plan items), then
+ergo_exl3_grouped_up_k5_plan_fused and, with hidden stripes,
+ergo_exl3_grp_dn_k5_hs_plan16 (else grouped_dn_k5_plan_fused). The
+1-row split-K pair (r1_up_k5_w4_s4_sk3, r1_dn_k5_hs_wk4wn2_s4_sk1), the
+2-5-row grouped/split-K-3 kernels and the 6-16-row stream-K kernels are
+no longer reached; plan32 tiles stay off.
+
+Small counts were checked: items_pl = maxu + (P - maxu) / 16 bounds the
+items for any P (8 at 1 row), the kernels return past counts[0], the
+plan16_256 selection takes up to 40 rows, and the plan, xd, ey and
+p_plan buffers are sized for MAX_ROWS * top_k members. The 1-row branch
+now also requires !use_plan_dec (false at 1 row by default).
+---
+ zig/src/families/ergo/forward.zig | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index 404abf3..439fccc 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -6972,10 +6972,16 @@ pub const Model = struct {
+                 } else {
+                     try m.gemms.run(s, m.b.normed, L.gate_kernel_t, m.b.router_logits, rows, cfg.num_experts, H, .f32);
+                 }
+-                const use_plan_dec_pre = !fast_prompt and fast_spec and rows >= 17;
+-                const use_plan32_pre = use_plan_dec_pre and m.dec_plan32 and !use_hs_np;
+-                const fused_r1_group = (rows == 1 and !fast_prompt and top_k <= 8);
+-                const fused_r2_16_group = (!fast_prompt and rows >= 2 and rows <= 16 and top_k <= 8 and v.local_experts <= 256);
++                // TF_ERGO_EXACT p3: every decode/verify step's routed experts on the plan16 kernels (16-member tiles of
++                // one expert, a fixed WK=4 K split folded red[0..3] in order, MMA rows independent), not the 1-row
++                // split-K, 2-5-row grouped/split-K-3 and 6-16-row stream-K kernels; plan32 tiles stay off. The selection
++                // goes with it: router plan16_256 (its plan feeds the plan kernels) at every row count, so the r1 and
++                // r2..16 fused selections step aside (they never meet a plan step at the default 17-row cut)
++                const exact_plan = m.exact.p3 and prefill_slot == null;
++                const use_plan_dec_pre = !fast_prompt and fast_spec and (rows >= 17 or exact_plan);
++                const use_plan32_pre = use_plan_dec_pre and m.dec_plan32 and !use_hs_np and !exact_plan;
++                const fused_r1_group = (rows == 1 and !fast_prompt and top_k <= 8) and !use_plan_dec_pre;
++                const fused_r2_16_group = (!fast_prompt and rows >= 2 and rows <= 16 and top_k <= 8 and v.local_experts <= 256) and !use_plan_dec_pre;
+                 const fused_plan16_group = (use_plan_dec_pre and !use_plan32_pre and rows <= 40 and top_k <= 8 and v.local_experts <= 256);
+                 if (fused_r1_group) {
+                     var a: Args = .{};
+@@ -7240,8 +7246,8 @@ pub const Model = struct {
+                     const mt = (rows + 15) / 16;
+                     const up_sk: usize = 4;
+                     const dn_sk: usize = 2;
+-                    const use_plan_dec = fast_spec and rows >= 17;
+-                    const use_plan32 = use_plan_dec and m.dec_plan32 and !use_hs_np and rows >= 17;
++                    const use_plan_dec = fast_spec and (rows >= 17 or exact_plan); // exact_plan: TF_ERGO_EXACT p3, above
++                    const use_plan32 = use_plan_dec and m.dec_plan32 and !use_hs_np and rows >= 17 and !exact_plan;
+                     if (use_plan_dec) {
+                         if (!fused_plan16_group) {
+                             const tile_w: usize = if (use_plan32) 32 else 16;
+@@ -7324,7 +7330,7 @@ pub const Model = struct {
+                             try m.runDenseActEx(sh_stream, m.b.ffn_act, L.shared_down_t, shared_dst, rows, H, v.shared_inter, .bf16, false, false);
+                             try m.ev_join.record(sh_stream);
+                         }
+-                        if (rows == 1) {
++                        if (rows == 1 and !use_plan_dec) { // use_plan_dec at 1 row only with TF_ERGO_EXACT p3
+                             // Fused C=1 up_k{4,6} (R38: K2=6 Split-K=2 W=4 STAGES=4 4 CTAs/SM) + fused down_proj (K2=6 -> BF16 ey!)
+                             if ((L.experts.uniform_up_k2 == 5 or L.experts.uniform_up_k2 == 6) and (H & 127) == 0) {
+                                 var a: Args = .{};

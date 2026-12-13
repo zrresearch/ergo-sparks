@@ -5,3 +5,5 @@ reference/needle/*.txt
 mia-tf/recipe/
 mia-tf/tensorfold/
 mia-tf/tf-patched/
+mia-tf/recipe-exact/
+mia-tf/tf-exact/

@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 1/8] ergo exact: TF_ERGO_EXACT flag, TF_ERGO_EXACT_SKIP, P0
+ settings
+
+TF_ERGO_EXACT=1 (default off) is read once in Model.init next to the
+other TF_ERGO_* settings; TF_ERGO_EXACT_SKIP=p0,p1,... turns single
+pieces off for leave-one-out runs.
+
+P0: TF_ERGO_Q8_FAST_DEC and TF_ERGO_TREE are forced to 0 (one log line
+on rank 0 when either was on). The RoCE rank-order sums are kept; a
+warning is logged when the mailbox, the RoCE slot or the MoE-tail
+settings would send decode steps of up to 36 rows to other reduce/norm
+kernels.
+---
+ zig/src/families/ergo/forward.zig | 113 ++++++++++++++++++++++++++++++
+ zig/src/families/ergo/native.zig  |   2 +
+ 2 files changed, 115 insertions(+)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index f0b9b8f..50e10af 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -66,6 +66,66 @@ fn envUsizeDefault(name: [*:0]const u8, default: usize) usize {
+     return std.fmt.parseInt(usize, s, 10) catch default;
+ }
+ 
++/// TF_ERGO_EXACT=1 (unset or 0: off): a greedy row's bits do not depend on what else is in its decode/verify step
++/// (neighbors, the step's rows, drafts on or off, verify depth). Each piece is one flag-gated patch:
++///   p0   TF_ERGO_TREE and TF_ERGO_Q8_FAST_DEC forced to 0; a warning if decode reduces could leave the fused RoCE path
++///   p1   a 1-row dense Q8 projection on the tc family that takes 2-36 rows, not gemv1
++///   p2   router logits on router_bf16_gemv9 at every decode row count (grid.y covers the rows), not cuBLASLt from 10
++///   p3   routed experts on the plan16 kernels at every decode row count (the router's plan16 selection with them)
++///   p4a  every decode/verify row on the decode attention kernel over its own causal span, not the grouped verify kernels
++///   p4b  fixed decode/verify attention split counts: local 16, global 64, whatever the bucket, slot groups and rows
++///   p5   greedy rows of a mixed greedy/sampled step take the F32 argmax head, not the BF16 top_k=1 sampler
++/// TF_ERGO_EXACT_SKIP=<comma list of the names above> turns single pieces off (leave-one-out runs).
++/// Every rank reads its own environment: set both on every rank (start.sh common_env).
++pub const Exact = struct {
++    on: bool = false,
++    p0: bool = false,
++    p1: bool = false,
++    p2: bool = false,
++    p3: bool = false,
++    p4a: bool = false,
++    p4b: bool = false,
++    p5: bool = false,
++
++    pub const names = .{ "p0", "p1", "p2", "p3", "p4a", "p4b", "p5" };
++
++    pub fn fromEnv(log: bool) Exact {
++        if (!envBoolDefault("TF_ERGO_EXACT", false)) return .{};
++        var x: Exact = .{ .on = true, .p0 = true, .p1 = true, .p2 = true, .p3 = true, .p4a = true, .p4b = true, .p5 = true };
++        if (std.c.getenv("TF_ERGO_EXACT_SKIP")) |p| {
++            var it = std.mem.tokenizeAny(u8, std.mem.span(p), ", \t\r\n");
++            while (it.next()) |name| {
++                var known = false;
++                inline for (names) |f| {
++                    if (std.mem.eql(u8, name, f)) {
++                        @field(x, f) = false;
++                        known = true;
++                    }
++                }
++                if (!known and log) std.log.warn("ergo exact: TF_ERGO_EXACT_SKIP names no piece \"{s}\" (p0, p1, p2, p3, p4a, p4b, p5)", .{name});
++            }
++        }
++        return x;
++    }
++
++    /// The pieces in force, as "p0,p1,..." ("off" without TF_ERGO_EXACT, "none" when every piece is skipped).
++    pub fn list(x: Exact, buf: []u8) []const u8 {
++        if (!x.on) return "off";
++        var n: usize = 0;
++        inline for (names) |f| {
++            if (@field(x, f) and n + f.len + 1 <= buf.len) {
++                if (n > 0) {
++                    buf[n] = ',';
++                    n += 1;
++                }
++                @memcpy(buf[n..][0..f.len], f);
++                n += f.len;
++            }
++        }
++        return if (n == 0) "none" else buf[0..n];
++    }
++};
++
+ const KvLayer = struct {
+     kc: u64,
+     ks: u64,
+@@ -517,6 +577,7 @@ pub const Model = struct {
+     dspark_fused_silu: bool = true,
+     dspark_c128_m16: bool = true,
+     k5_r1_opt: bool = true,
++    exact: Exact = .{}, // TF_ERGO_EXACT, TF_ERGO_EXACT_SKIP (Model.init sets it)
+     h_stage: ?*anyopaque = null,
+     h_stage_idx: u8 = 0,
+     last_stage_idx: u8 = 0,
+@@ -602,6 +663,22 @@ pub const Model = struct {
+         m.tp4_split_qkv = envBoolDefault("TF_ERGO_TP4_SPLIT_QKV", true);
+         m.tp4_pp_min_rows = envUsizeDefault("TF_ERGO_TP4_PP_MIN_ROWS", 0);
+         m.tp4_rowq_ffn = envBoolDefault("TF_ERGO_TP4_ROWQ_FFN", true);
++        m.exact = Exact.fromEnv(w.rank == 0);
++        if (m.exact.on and w.rank == 0) {
++            var nb: [32]u8 = undefined;
++            std.log.info("ergo exact: TF_ERGO_EXACT=1, pieces {s}", .{m.exact.list(&nb)});
++        }
++        if (m.exact.p0) {
++            // TF_ERGO_TREE is read by Lanes (native.zig open), which turns it off from m.exact.p0; logged here once
++            const tree_was = envBoolDefault("TF_ERGO_TREE", true);
++            if ((tree_was or m.q8_fast_dec) and w.rank == 0) {
++                std.log.info("ergo exact: forcing{s}{s} (gv/c128 dense kernels by row count; tree verify rows and KV moves)", .{
++                    if (tree_was) " TF_ERGO_TREE=0" else "",
++                    if (m.q8_fast_dec) " TF_ERGO_Q8_FAST_DEC=0" else "",
++                });
++            }
++            m.q8_fast_dec = false;
++        }
+         if (m.kv5) {
+             m.prefill_fp8_pv = false;
+             if (!envBoolDefault("TF_ERGO_KV5_FP8_QK", true)) {
+@@ -1050,9 +1127,45 @@ pub const Model = struct {
+         if (d.api.cuMemHostAlloc(&h_pf, 4 * @sizeOf(PrefillStage), 1) == 0) {
+             m.h_pf_stage = h_pf;
+         }
++        if (m.exact.p0 and w.rank == 0) m.warnExactReduces();
+         return m;
+     }
+ 
++    /// TF_ERGO_EXACT p0: the RoCE rank-order sums stay as they are (variance map 1.8), but they only make a row's bits
++    /// independent of its step when every decode/verify step of 1..MAX_DECODE_ROWS rows takes the same fused reduce +
++    /// norm kernels. A slot under the widest step sends the wider steps to the unfused epilogues or to NCCL (ring order by
++    /// size): warn, since nothing here can change the mailbox size.
++    fn warnExactReduces(m: *const Model) void {
++        if (m.w.world != 4) return;
++        const H = m.w.cfg.hidden_size;
++        const need = MAX_DECODE_ROWS * H * 2; // the widest wo / MoE-tail reduce payload (bf16 [rows, H])
++        var why: ?[]const u8 = null;
++        if (!m.roce_fuse) {
++            why = "TF_ERGO_ROCE_FUSE=0";
++        } else if (m.roce_max_bytes < need) {
++            why = "TF_TP_MAILBOX_MAX_KB under the widest step";
++        } else if (m.roce_multi) |rm| {
++            if (!rm.canFuse(need)) {
++                why = "the RoCE slot cannot take the widest step (TF_TP_MAILBOX_MAX_KB, TF_TP_ROCE_RELAY)";
++            } else if (m.w.tp4_hstripe and !rm.canFuseErgoTp4Hstripe(MAX_DECODE_ROWS, H, m.w.view.local_moe_inter, m.w.cfg.top_k)) {
++                why = "the hidden-stripe MoE tail cannot fuse the widest step";
++            }
++        } else {
++            why = "no RoCE session (TF_COMM_BACKEND, TF_TP_ROCE_FALLBACK)";
++        }
++        if (why == null and m.w.view.moe_tp4 and (!m.tp4_fuse_tail or m.tp4_fuse_max_rows < MAX_DECODE_ROWS)) {
++            why = "TF_ERGO_TP4_FUSE_TAIL=0 or TF_ERGO_TP4_FUSE_MAX_ROWS under 36";
++        }
++        if (why) |reason| {
++            std.log.warn("ergo exact: decode reduces of up to {d} rows do not all stay on the fused RoCE rank-order kernels ({s}; TF_TP_MAILBOX_MAX_KB={d}, the widest step needs {d}): wider steps take other reduce/norm kernels and their rows are not exact", .{
++                MAX_DECODE_ROWS,
++                reason,
++                m.roce_max_bytes / 1024,
++                (need + 1023) / 1024,
++            });
++        }
++    }
++
+     pub fn deinit(m: *Model) void {
+         if (m.h_pf_stage) |hp| _ = m.d.api.cuMemFreeHost(hp);
+         for (0..4) |ei| m.ev_pf_htod[ei].deinit();
+diff --git a/zig/src/families/ergo/native.zig b/zig/src/families/ergo/native.zig
+index febb9b7..c298d4b 100644
+--- a/zig/src/families/ergo/native.zig
++++ b/zig/src/families/ergo/native.zig
+@@ -2157,6 +2157,8 @@ pub fn open(gpa: std.mem.Allocator, io: std.Io, ctx: *const cuda.Context, dir: [
+         },
+         .session = session,
+     };
++    // TF_ERGO_EXACT p0: no tree verify rows (masks, logical RoPE positions, KV moves after acceptance); Model.init logs it
++    if (e.model.exact.p0) own.l.tree_enable = false;
+     if (tc.rank == 0) {
+         try own.l.measure(io);
+     } else {

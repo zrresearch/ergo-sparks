@@ -1,0 +1,429 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 8/8] ergo exact: TF_ERGO_ROWINV row-invariance check
+
+TF_ERGO_ROWINV=<ids.json> makes rank 0 run zig/src/families/ergo/
+rowinv.zig right after Engine.init (before Lanes.measure), then
+release() sends the followers Op.stop and the process exits 0 on PASS,
+1 on FAIL. The check issues only promptChunk, forwardGreedy and
+forwardSample, which the followers replay, so ranks 1-3 need no change.
+
+ids.json: [{"name": str, "ids": [token ids]}], at least one text under
+4096 tokens and one over. For every text on slot 0 (neighbors on slots
+1..3: the longest text, the shortest, the second), each row's final-norm
+hidden state, rank-0 F32 logits shard and argmax id are compared bit for
+bit against arm 1 (prefill + 32 teacher-forced 1-row steps): arm 2
+verify windows of 2/3/4/5/7/9 rows, arm 3 neighbor slots of 1 or 9 rows
+with slot 0 first/middle/last (a neighbor past 4096, up to 36 rows),
+arm 4 the same steps through forwardSample (slot 0 greedy, neighbors
+sampled; the F32 head with p5, else the BF16 top_k=1 draw), arm 5 a
+fresh repeat of arm 1, arm 6 a negative control (one prompt token
+changed must differ). One line per arm, then
+"rowinv: PASS|FAIL (N differing arms, negative control seen X/Y)".
+TF_ERGO_ROWINV_OUT=<path> writes a JSON summary with a hash of each
+reference, so a TF_ERGO_NO_GRAPH=1 run can be compared with a graphed
+one.
+---
+ zig/src/families/ergo/native.zig |   8 +
+ zig/src/families/ergo/rowinv.zig | 366 +++++++++++++++++++++++++++++++
+ 2 files changed, 374 insertions(+)
+ create mode 100644 zig/src/families/ergo/rowinv.zig
+
+diff --git a/zig/src/families/ergo/native.zig b/zig/src/families/ergo/native.zig
+index 588e1c0..c67ac5b 100644
+--- a/zig/src/families/ergo/native.zig
++++ b/zig/src/families/ergo/native.zig
+@@ -10,6 +10,7 @@ const config = @import("config.zig");
+ const fwd = @import("forward.zig");
+ const dspark = @import("dspark.zig");
+ const engine = @import("engine.zig");
++const rowinv = @import("rowinv.zig");
+ const be = lanes.backend;
+ const Engine = engine.Engine;
+ 
+@@ -2165,6 +2166,13 @@ pub fn open(gpa: std.mem.Allocator, io: std.Io, ctx: *const cuda.Context, dir: [
+     // TF_ERGO_EXACT p0: no tree verify rows (masks, logical RoPE positions, KV moves after acceptance); Model.init logs it
+     if (e.model.exact.p0) own.l.tree_enable = false;
+     if (tc.rank == 0) {
++        // TF_ERGO_ROWINV=<ids.json>: the row-invariance check (rowinv.zig) instead of serving; the followers replay its
++        // engine calls, then release() sends them Op.stop, and this process exits 0 on PASS, 1 on FAIL
++        if (envGet("TF_ERGO_ROWINV")) |ids_path| {
++            const rc = rowinv.run(gpa, io, e, ids_path, envGet("TF_ERGO_ROWINV_OUT"));
++            release(own);
++            std.process.exit(rc);
++        }
+         try own.l.measure(io);
+     } else {
+         own.l.initFallbackCosts();
+diff --git a/zig/src/families/ergo/rowinv.zig b/zig/src/families/ergo/rowinv.zig
+new file mode 100644
+index 0000000..1ee5abc
+--- /dev/null
++++ b/zig/src/families/ergo/rowinv.zig
+@@ -0,0 +1,366 @@
++//! TF_ERGO_ROWINV=<ids.json>: the in-engine row-invariance check (variance map section 4), run on rank 0 by
++//! native.zig `open` after Engine.init and before Lanes.measure; native.zig then stops the engine and exits with this
++//! check's code (0 PASS, 1 FAIL). It issues only engine calls the followers replay (promptChunk, forwardGreedy,
++//! forwardSample), so ranks 1-3 run unchanged. Reads are rank-0 device-to-host copies after the call synchronized.
++//!
++//! ids.json: [{"name": str, "ids": [token ids]}, ...], at least one text under 4096 tokens and one over (the attention
++//! bucket flips at 4096). Every text is the subject on slot 0 in turn; slots 1..3 hold neighbors (the longest text,
++//! the shortest, the second). A row is compared on its final-norm hidden state (the lm_head input, bf16 [8192]), its
++//! rank-0 F32 logits shard and its argmax id, bit for bit against arm 1:
++//!   1 reference      one prefill, then 32 teacher-forced 1-row decode steps on slot 0 (greedy rollout)
++//!   2 windows        the same 32 positions as linear verify windows of 2, 3, 4, 5, 7 and 9 rows
++//!   3 neighbors      slot 0's rows first, middle or last beside 1-3 neighbor slots of 1 or 9 rows, a neighbor past
++//!                    4096 tokens, up to 36 rows a step
++//!   4 mixed head     arm 3 steps through forwardSample, slot 0 greedy and the neighbors sampled; with TF_ERGO_EXACT p5
++//!                    slot 0 takes the F32 argmax head (ids and logits compared), without it the BF16 top_k=1 draw
++//!                    (ids and hidden compared)
++//!   5 run to run     arm 1 again from a fresh prefill (graphs as configured; for graphs off run the check again with
++//!                    TF_ERGO_NO_GRAPH=1 on every rank and compare ref_hash in TF_ERGO_ROWINV_OUT)
++//!   6 negative       one prompt token changed, then the same 32 fed tokens: the rows must differ (else the check is blind)
++//! TF_ERGO_ROWINV_OUT=<path> (optional): a JSON summary.
++const std = @import("std");
++const cuda = @import("cuda");
++const fwd = @import("forward.zig");
++const engine = @import("engine.zig");
++const Engine = engine.Engine;
++
++const steps: usize = 32; // decode positions per text
++const bucket: usize = fwd.BUCKET; // 4096: the step's attention bucket flips past it
++const max_detail: usize = 16; // detail lines for differing rows
++
++const Entry = struct { name: []const u8, ids: []const i64 };
++
++const Ref = struct {
++    first: u32,
++    feed: [steps]i64, // the token fed at prompt_len + j: the prompt's greedy token, then the reference's own outputs
++    ids: [steps]u32,
++    hidden: []u8, // steps x H x 2
++    logits: []u8, // steps x local_vocab x 4
++};
++
++const Arm = struct { name: []const u8, compared: usize = 0, differing: usize = 0 };
++
++const Neighbor = struct { slot: u32, rows: u32 };
++const Place = enum { first, middle, last };
++const Mix = struct { w0: usize, place: Place, nb: []const Neighbor };
++
++// slot 1 holds the longest text (past 4096 tokens), slot 2 the shortest, slot 3 the second text
++const mixes = [_]Mix{
++    .{ .w0 = 1, .place = .first, .nb = &.{.{ .slot = 2, .rows = 1 }} }, // 2 rows, two 1-row slots
++    .{ .w0 = 1, .place = .last, .nb = &.{.{ .slot = 2, .rows = 9 }} }, // 10 rows: a drafting neighbor
++    .{ .w0 = 1, .place = .middle, .nb = &.{ .{ .slot = 1, .rows = 9 }, .{ .slot = 2, .rows = 1 } } }, // 11, a long neighbor
++    .{ .w0 = 4, .place = .middle, .nb = &.{ .{ .slot = 2, .rows = 1 }, .{ .slot = 3, .rows = 9 } } }, // 14
++    .{ .w0 = 9, .place = .last, .nb = &.{ .{ .slot = 1, .rows = 1 }, .{ .slot = 2, .rows = 1 }, .{ .slot = 3, .rows = 1 } } }, // 12
++    .{ .w0 = 9, .place = .first, .nb = &.{ .{ .slot = 1, .rows = 9 }, .{ .slot = 2, .rows = 9 }, .{ .slot = 3, .rows = 9 } } }, // 36
++    .{ .w0 = 9, .place = .middle, .nb = &.{ .{ .slot = 3, .rows = 9 }, .{ .slot = 1, .rows = 9 }, .{ .slot = 2, .rows = 9 } } }, // 36
++    .{ .w0 = 1, .place = .middle, .nb = &.{ .{ .slot = 2, .rows = 9 }, .{ .slot = 1, .rows = 9 }, .{ .slot = 3, .rows = 9 } } }, // 28
++};
++const head_mixes = [_]usize{ 0, 2, 3, 5 }; // arm 4 runs these mixes through forwardSample
++
++const greedy_rule: cuda.sample.Rule = .{ .seed = 0, .inv_t = 1.0, .top_p = 1.0, .near = 20.0, .min_log = -std.math.inf(f32), .top_k = 1 }; // verifyFn's
++
++const Check = struct {
++    e: *Engine,
++    a: std.mem.Allocator,
++    H: usize,
++    lv: usize,
++    row_h: []u8,
++    row_l: []u8,
++    nb_ids: [4][]const i64 = .{ &.{}, &.{}, &.{}, &.{} },
++    nb_len: [4]usize = @splat(0),
++    shown: usize = 0,
++
++    fn rowAt(slot: u32, pos: usize, tok: i64) fwd.Row {
++        return .{ .slot = slot, .pos = @intCast(pos), .token = tok, .rope_pos = @intCast(pos) };
++    }
++
++    /// The prompt in the native lane's passes (4096 rows from position 0); returns the prompt's greedy token.
++    fn prefill(c: *Check, slot: u32, ids: []const i64) !u32 {
++        var at: usize = 0;
++        while (at < ids.len) {
++            const n = @min(fwd.MAX_ROWS, ids.len - at);
++            const last = at + n == ids.len;
++            try c.e.promptChunk(slot, at, ids[at .. at + n], if (last) .argmax else .none, null, @intCast(ids.len - 1));
++            at += n;
++        }
++        return @intCast(c.e.ids[0]);
++    }
++
++    /// Row i of the last step: hidden (m.b.normed) and, from `logits`, the rank-0 F32 logits shard.
++    fn readRow(c: *Check, i: usize, logits: ?u64) !void {
++        const d = c.e.d;
++        try d.check(d.api.cuMemcpyDtoH_v2(c.row_h.ptr, c.e.model.b.normed + i * c.H * 2, c.H * 2), "rowinv hidden");
++        if (logits) |src| try d.check(d.api.cuMemcpyDtoH_v2(c.row_l.ptr, src + i * c.lv * 4, c.lv * 4), "rowinv logits");
++    }
++
++    /// Whether the row just read differs from reference position j (logits only when `with_logits`).
++    fn differs(c: *Check, ref: *const Ref, j: usize, id: u32, with_logits: bool, text: []const u8, what: []const u8) bool {
++        const hs = c.H * 2;
++        const ls = c.lv * 4;
++        const dh = !std.mem.eql(u8, ref.hidden[j * hs ..][0..hs], c.row_h);
++        const dl = with_logits and !std.mem.eql(u8, ref.logits[j * ls ..][0..ls], c.row_l);
++        const di = id != ref.ids[j];
++        const bad = dh or dl or di;
++        if (bad and c.shown < max_detail) {
++            c.shown += 1;
++            std.log.info("rowinv:   {s} {s}: position +{d} differs ({s}{s}{s}id {d} vs {d})", .{
++                text,
++                what,
++                j,
++                if (dh) "hidden, " else "",
++                if (dl) "logits, " else "",
++                if (di) "" else "same ",
++                id,
++                ref.ids[j],
++            });
++        }
++        return bad;
++    }
++
++    fn reference(c: *Check, ids: []const i64) !Ref {
++        var r: Ref = .{ .first = 0, .feed = undefined, .ids = undefined, .hidden = try c.a.alloc(u8, steps * c.H * 2), .logits = try c.a.alloc(u8, steps * c.lv * 4) };
++        r.first = try c.prefill(0, ids);
++        var tok: i64 = r.first;
++        for (0..steps) |j| {
++            r.feed[j] = tok;
++            const row = [1]fwd.Row{rowAt(0, ids.len + j, tok)};
++            try c.e.forwardGreedy(&row);
++            r.ids[j] = @intCast(c.e.ids[0]);
++            try c.readRow(0, c.e.model.b.partial);
++            @memcpy(r.hidden[j * c.H * 2 ..][0 .. c.H * 2], c.row_h);
++            @memcpy(r.logits[j * c.lv * 4 ..][0 .. c.lv * 4], c.row_l);
++            tok = r.ids[j];
++        }
++        return r;
++    }
++
++    /// 32 teacher-forced 1-row steps after a prefill of `ids` (arms 5 and 6); the differing positions (+1 if the
++    /// prompt's greedy token differs).
++    fn rollout(c: *Check, ref: *const Ref, ids: []const i64, arm: *Arm, text: []const u8, quiet: bool) !usize {
++        var bad: usize = 0;
++        const first = try c.prefill(0, ids);
++        if (first != ref.first) bad += 1;
++        const shown = c.shown; // the negative control's rows differ on purpose: no detail lines for them
++        if (quiet) c.shown = max_detail;
++        defer {
++            if (quiet) c.shown = shown;
++        }
++        for (0..steps) |j| {
++            const row = [1]fwd.Row{rowAt(0, ids.len + j, ref.feed[j])};
++            try c.e.forwardGreedy(&row);
++            try c.readRow(0, c.e.model.b.partial);
++            arm.compared += 1;
++            if (c.differs(ref, j, @intCast(c.e.ids[0]), true, text, arm.name)) bad += 1;
++        }
++        return bad;
++    }
++
++    fn windows(c: *Check, ref: *const Ref, n: usize, arm: *Arm, text: []const u8) !void {
++        var rows: [fwd.MAX_DECODE_ROWS]fwd.Row = undefined;
++        for ([_]usize{ 2, 3, 4, 5, 7, 9 }) |k| {
++            var j: usize = 0;
++            while (j < steps) : (j += k) {
++                const w = @min(k, steps - j);
++                for (0..w) |i| rows[i] = rowAt(0, n + j + i, ref.feed[j + i]);
++                try c.e.forwardGreedy(rows[0..w]);
++                for (0..w) |i| {
++                    try c.readRow(i, c.e.model.b.partial);
++                    arm.compared += 1;
++                    if (c.differs(ref, j + i, @intCast(c.e.ids[i]), true, text, arm.name)) arm.differing += 1;
++                }
++            }
++        }
++    }
++
++    /// One arm-3/4 mix: slot 0's 32 positions in windows of w0, each step with the mix's neighbor rows.
++    fn mix(c: *Check, ref: *const Ref, n: usize, x: Mix, sampled: bool, arm: *Arm, text: []const u8) !void {
++        var rows: [fwd.MAX_DECODE_ROWS]fwd.Row = undefined;
++        var rules: [fwd.MAX_DECODE_ROWS]cuda.sample.Rule = undefined;
++        var metas: [fwd.MAX_DECODE_ROWS]i32 = undefined;
++        const p5 = c.e.model.exact.p5;
++        var j: usize = 0;
++        var step: usize = 0;
++        while (j < steps) : (j += x.w0) {
++            const w = @min(x.w0, steps - j);
++            var at: usize = 0;
++            var s0_at: usize = 0;
++            for (0..x.nb.len + 1) |gi| {
++                const own = switch (x.place) {
++                    .first => gi == 0,
++                    .middle => gi == 1,
++                    .last => gi == x.nb.len,
++                };
++                if (own) {
++                    s0_at = at;
++                    for (0..w) |i| {
++                        rows[at] = rowAt(0, n + j + i, ref.feed[j + i]);
++                        rules[at] = greedy_rule;
++                        at += 1;
++                    }
++                } else {
++                    const nb = x.nb[nbIndex(x.place, gi)];
++                    const nids = c.nb_ids[nb.slot];
++                    for (0..nb.rows) |q| {
++                        rows[at] = rowAt(nb.slot, c.nb_len[nb.slot] + q, nids[q % nids.len]);
++                        rules[at] = .{ .seed = @as(u64, 0x524F5749) + @as(u64, step * 64 + at), .inv_t = 1.0 / 0.8, .top_p = 0.95, .near = 20.0, .min_log = -std.math.inf(f32), .top_k = 0 };
++                        at += 1;
++                    }
++                }
++            }
++            for (0..at) |i| metas[i] = @intCast(rows[i].pos);
++            if (sampled) {
++                c.e.exact_argmax = true; // honored with TF_ERGO_EXACT p5 only
++                try c.e.forwardSample(rows[0..at], rules[0..at], metas[0..at], null);
++            } else {
++                try c.e.forwardGreedy(rows[0..at]);
++            }
++            for (0..w) |i| {
++                const ri = s0_at + i;
++                const id: u32 = if (!sampled or p5) @intCast(c.e.ids[ri]) else c.e.sampled[ri];
++                const logits: ?u64 = if (!sampled) c.e.model.b.partial else if (p5) c.e.model.exact_head.logits else null;
++                try c.readRow(ri, logits);
++                arm.compared += 1;
++                if (c.differs(ref, j + i, id, logits != null, text, arm.name)) arm.differing += 1;
++            }
++            step += 1;
++        }
++    }
++
++    /// The neighbor for group gi of a mix placed `p` (slot 0 takes group 0, 1 or the last).
++    fn nbIndex(p: Place, gi: usize) usize {
++        return switch (p) {
++            .first => gi - 1,
++            .middle => if (gi == 0) 0 else gi - 1,
++            .last => gi,
++        };
++    }
++};
++
++/// Runs the check; returns the exit code (0 PASS, 1 FAIL or a check that could not run).
++pub fn run(gpa: std.mem.Allocator, io: std.Io, e: *Engine, ids_path: []const u8, out_path: ?[]const u8) u8 {
++    var arena = std.heap.ArenaAllocator.init(gpa);
++    defer arena.deinit();
++    return runIn(arena.allocator(), io, e, ids_path, out_path) catch |err| {
++        std.log.err("rowinv: FAIL (the check stopped: {s})", .{@errorName(err)});
++        return 1;
++    };
++}
++
++fn runIn(a: std.mem.Allocator, io: std.Io, e: *Engine, ids_path: []const u8, out_path: ?[]const u8) !u8 {
++    const text = try std.Io.Dir.cwd().readFileAlloc(io, ids_path, a, .limited(1 << 28));
++    const parsed = try std.json.parseFromSlice([]const Entry, a, text, .{ .ignore_unknown_fields = true });
++    const texts = parsed.value;
++    const H = e.w.cfg.hidden_size;
++    const lv = e.w.view.local_vocab;
++    const slots = e.model.slots;
++    if (texts.len == 0) return error.NoTexts;
++    if (slots < 2) return error.RowinvNeedsTwoSlots; // --parallel 4 gives slots 0..3
++    var longest: usize = 0;
++    var shortest: usize = 0;
++    for (texts, 0..) |t, i| {
++        if (t.ids.len == 0) return error.EmptyText;
++        if (t.ids.len + steps + 16 > e.model.context) return error.TextPastContext;
++        if (t.ids.len > texts[longest].ids.len) longest = i;
++        if (t.ids.len < texts[shortest].ids.len) shortest = i;
++    }
++    if (texts[shortest].ids.len >= bucket or texts[longest].ids.len <= bucket) return error.RowinvNeedsTextsBothSidesOf4096;
++
++    var c: Check = .{ .e = e, .a = a, .H = H, .lv = lv, .row_h = try a.alloc(u8, H * 2), .row_l = try a.alloc(u8, lv * 4) };
++    var xb: [32]u8 = undefined;
++    const exact_list = e.model.exact.list(&xb);
++    std.log.info("rowinv: {d} texts, {d} slots, TF_ERGO_EXACT pieces {s}, graphs {s}", .{ texts.len, slots, exact_list, if (e.model.no_graph) "off" else "on" });
++
++    // neighbors on slots 1..3 (as many as the engine has)
++    const nb_pick = [4]usize{ 0, longest, shortest, 1 % texts.len };
++    for (1..@min(slots, 4)) |sl| {
++        const t = texts[nb_pick[sl]];
++        _ = try c.prefill(@intCast(sl), t.ids);
++        c.nb_ids[sl] = t.ids;
++        c.nb_len[sl] = t.ids.len;
++    }
++
++    var arms = [_]Arm{
++        .{ .name = "arm 1 reference" },
++        .{ .name = "arm 2 verify windows" },
++        .{ .name = "arm 3 neighbors" },
++        .{ .name = "arm 4 mixed head" },
++        .{ .name = "arm 5 run to run" },
++    };
++    var negctl_seen: usize = 0;
++    var skipped_mixes: usize = 0;
++    const TextOut = struct { name: []const u8, prompt_tokens: usize, first_token: u32, ref_hash: []const u8, negative_control_differs: bool };
++    var outs: std.ArrayList(TextOut) = .empty;
++
++    for (texts) |t| {
++        const n = t.ids.len;
++        const ref = try c.reference(t.ids);
++        arms[0].compared += steps;
++        // arm 2
++        try c.windows(&ref, n, &arms[1], t.name);
++        // arms 3 and 4
++        for (mixes, 0..) |x, xi| {
++            var fits = true;
++            for (x.nb) |nb| {
++                if (nb.slot >= slots) fits = false;
++            }
++            if (!fits) {
++                skipped_mixes += 1;
++                continue;
++            }
++            try c.mix(&ref, n, x, false, &arms[2], t.name);
++            if (std.mem.indexOfScalar(usize, &head_mixes, xi) != null) try c.mix(&ref, n, x, true, &arms[3], t.name);
++        }
++        // arm 5
++        arms[4].differing += try c.rollout(&ref, t.ids, &arms[4], t.name, false);
++        // arm 6 (last: it leaves slot 0 on the changed prompt)
++        const alt = try a.dupe(i64, t.ids);
++        const mid = alt.len / 2;
++        alt[mid] = if (alt[mid] == 220) 221 else 220;
++        var neg_arm: Arm = .{ .name = "arm 6 negative control" };
++        const neg = (try c.rollout(&ref, alt, &neg_arm, t.name, true)) > 0;
++        if (neg) negctl_seen += 1;
++        var hasher = std.hash.Wyhash.init(ref.first);
++        hasher.update(std.mem.asBytes(&ref.ids));
++        hasher.update(ref.hidden);
++        hasher.update(ref.logits);
++        try outs.append(a, .{
++            .name = t.name,
++            .prompt_tokens = n,
++            .first_token = ref.first,
++            .ref_hash = try std.fmt.allocPrint(a, "{x:0>16}", .{hasher.final()}),
++            .negative_control_differs = neg,
++        });
++        std.log.info("rowinv: {s}: {d} prompt tokens, first token {d}; negative control (token {d} changed) {s}", .{ t.name, n, ref.first, mid, if (neg) "differs" else "EQUAL (the check is blind here)" });
++    }
++
++    var bad_arms: usize = 0;
++    for (arms[1..]) |arm| {
++        if (arm.differing > 0) bad_arms += 1;
++    }
++    std.log.info("rowinv: {s}: {d} positions recorded", .{ arms[0].name, arms[0].compared });
++    std.log.info("rowinv: {s} (2, 3, 4, 5, 7, 9 rows): {d} differing positions of {d}", .{ arms[1].name, arms[1].differing, arms[1].compared });
++    std.log.info("rowinv: {s} (1-3 slots of 1 or 9 rows, past 4096, up to 36 rows): {d} differing positions of {d}{s}", .{ arms[2].name, arms[2].differing, arms[2].compared, if (skipped_mixes > 0) " (mixes skipped: too few slots)" else "" });
++    std.log.info("rowinv: {s} ({s}): {d} differing positions of {d}", .{ arms[3].name, if (e.model.exact.p5) "F32 argmax head, ids + hidden + logits" else "BF16 top_k=1 draw, ids + hidden", arms[3].differing, arms[3].compared });
++    std.log.info("rowinv: {s} (graphs {s}): {d} differing positions of {d}", .{ arms[4].name, if (e.model.no_graph) "off" else "on", arms[4].differing, arms[4].compared });
++    std.log.info("rowinv: arm 6 negative control: seen {d}/{d}", .{ negctl_seen, texts.len });
++    const pass = bad_arms == 0 and negctl_seen == texts.len;
++    std.log.info("rowinv: {s} ({d} differing arms, negative control seen {d}/{d})", .{ if (pass) "PASS" else "FAIL", bad_arms, negctl_seen, texts.len });
++
++    if (out_path) |path| {
++        const ArmOut = struct { name: []const u8, compared: usize, differing: usize };
++        var arm_outs: [arms.len]ArmOut = undefined;
++        for (arms, &arm_outs) |arm, *o| o.* = .{ .name = arm.name, .compared = arm.compared, .differing = arm.differing };
++        const json = try std.json.Stringify.valueAlloc(a, .{
++            .pass = pass,
++            .differing_arms = bad_arms,
++            .negative_control_seen = negctl_seen,
++            .exact = exact_list,
++            .graphs = !e.model.no_graph,
++            .arms = arm_outs[0..],
++            .texts = outs.items,
++        }, .{ .whitespace = .indent_2 });
++        try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = path, .data = json });
++        std.log.info("rowinv: summary written to {s}", .{path});
++    }
++    return if (pass) 0 else 1;
++}

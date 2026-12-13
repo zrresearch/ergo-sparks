@@ -9,7 +9,7 @@
 # ~/mia-ergo/mode (optional): "nodraft" = no /dspark mount and --no-drafts; "fp8kv" = TF_ERGO_KV5=0.
 set -euo pipefail
 cd "$(dirname "$0")"
-IMAGE=tensorfold-ergo-spark:1e2251bf7376; NAME=ergo-spark; MASTER=10.0.9.10; NPORT=29580; PORT=8000; LAN=10.0.0.11
+IMAGE=$(cat ~/mia-ergo/image 2>/dev/null || echo tensorfold-ergo-spark:1e2251bf7376); NAME=ergo-spark; MASTER=10.0.9.10; NPORT=29580; PORT=8000; LAN=10.0.0.11
 W=(local 10.0.9.11 10.0.9.12 10.0.9.13)
 HCA=(rocep1s0f0,roceP2p1s0f0 mlx5_0,mlx5_2 rocep1s0f0,roceP2p1s0f0 rocep1s0f0,roceP2p1s0f0)
 SNAP=hub/models--Mia-AiLab--Ergo-1.1T-EXL3-v2-2.5bpw/snapshots/c4241de67ae8defaa3a88cac726ac816c8450620
@@ -37,15 +37,19 @@ COMMON="--label tf.recipe=ergo-spark --gpus all --network host --ipc host --ulim
 SARGS="--tp 4 --master $MASTER --master-port $NPORT --rank-secret /run/rank.secret --context $CONTEXT --parallel $PARALLEL --kv-cache fp8 --no-update-check"
 [ $DRAFT = 0 ] && SARGS="$SARGS --no-drafts"
 mkdir -p ~/.cache/tensorfold-ergo/nv
+# ~/mia-ergo/extra.env (optional): extra KEY=VALUE lines for every rank (e.g. TF_ERGO_EXACT=1), copied to the workers
+XE=""; if [ -s ~/mia-ergo/extra.env ]; then XE="--env-file \$HOME/mia-ergo-extra.env"; cp ~/mia-ergo/extra.env ~/mia-ergo-extra.env
+  for r in 1 2 3; do ssh -o BatchMode=yes user@${W[$r]} "cat > ~/mia-ergo-extra.env" < ~/mia-ergo/extra.env; done; echo "extra env: $(cut -d= -f1 ~/mia-ergo/extra.env | tr '\n' ' ')"; fi
+echo "image: $IMAGE"
 G0=$(gid local ${HCA[0]%%,*}); G0=${G0:-3}
 DSM=""; [ $DRAFT = 1 ] && DSM="-v $HOME/.cache/huggingface/$DSNAP:/dspark:ro"
-echo "rank 0: $(docker run -d --name $NAME --label tf.rank=0 $COMMON -u $(id -u):$(id -g) $(envs 0 $G0) --env-file $HOME/mia-ergo/api-key.env \
+echo "rank 0: $(docker run -d --name $NAME --label tf.rank=0 $COMMON -u $(id -u):$(id -g) $(envs 0 $G0) --env-file $HOME/mia-ergo/api-key.env $(eval echo $XE) \
   -v $HOME/.cache/tensorfold-ergo/nv:/cache/nv -v $HOME/.cache/huggingface/$SNAP:/model:ro $DSM -v $HOME/mia-ergo/recipe/templates:/templates:ro \
   -v $PWD/.state/rank.secret:/run/rank.secret:ro $IMAGE /usr/local/bin/tensorfold-native serve /model --host $LAN --port $PORT --name Ergo-1.1T --rank 0 $SARGS \
   --chat-template /templates/ergo.jinja | cut -c1-12)"
 for r in 1 2 3; do
   g=$(gid ${W[$r]} ${HCA[$r]%%,*}); g=${g:-3}; DV=""; [ $DRAFT = 1 ] && DV="-v ergo-dspark:/dspark:ro"
-  echo "rank $r: $(on ${W[$r]} "mkdir -p \$HOME/.cache/tensorfold-ergo/nv && docker run -d --name $NAME --label tf.rank=$r $COMMON -u \$(id -u):\$(id -g) $(envs $r $g) -v \$HOME/.cache/tensorfold-ergo/nv:/cache/nv -v ergo-11t-exl3-25bpw-mul1:/model:ro $DV -v /tmp/ergo-spark-rank.secret:/run/rank.secret:ro $IMAGE /usr/local/bin/tensorfold-native serve /model --rank $r $SARGS" | cut -c1-12) gid $g"
+  echo "rank $r: $(on ${W[$r]} "mkdir -p \$HOME/.cache/tensorfold-ergo/nv && docker run -d --name $NAME --label tf.rank=$r $COMMON -u \$(id -u):\$(id -g) $(envs $r $g) $XE -v \$HOME/.cache/tensorfold-ergo/nv:/cache/nv -v ergo-11t-exl3-25bpw-mul1:/model:ro $DV -v /tmp/ergo-spark-rank.secret:/run/rank.secret:ro $IMAGE /usr/local/bin/tensorfold-native serve /model --rank $r $SARGS" | cut -c1-12) gid $g"
 done
 echo "started; waiting for /health"
 for i in $(seq 1 240); do

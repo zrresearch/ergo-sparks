@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 3/8] ergo exact P2: router logits on router_bf16_gemv9 at
+ every decode row count
+
+With TF_ERGO_EXACT (p2), decode/verify steps compute the router logits
+with ergo_router_bf16_gemv9 and grid.y = ceil(rows / 9) (rows 1..36:
+grid.y 1..4; router_bf16_gemv_body takes rows blockIdx.y * 9 + m), not
+gemv1/4/9 by count up to 9 rows and cuBLASLt (planned per row count)
+from 10 rows. Prompt passes keep their path.
+
+The selection kernels (sigmoid + bias + top-k + weights) were read side
+by side: group_r1, group_64/256, plan16/plan16_256 and the generic
+router run the same per-row code. Each one also writes the grouping its
+expert kernels need, so the single selection kernel comes with P3
+(plan16_256 at every decode row count).
+---
+ zig/src/families/ergo/forward.zig | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index 6320f81..404abf3 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -6954,7 +6954,11 @@ pub const Model = struct {
+                     try m.ev_join.record(sh_stream);
+                 }
+                 // Router logits: streaming BF16 GEMV for rows<=9 (R23: fixes w9 hitting slow cuBLASLt -> -0.14 ms/step!)
+-                if (rows <= 9) {
++                // TF_ERGO_EXACT p2: every decode/verify step on router_bf16_gemv9, grid.y = ceil(rows / 9) (the kernel
++                // takes rows blockIdx.y * 9 ..), not cuBLASLt planned per (rows, n, k) from 10 rows; gemv1/4/9 are one
++                // template with the same per-row order, so one kernel for every row count is the plain choice
++                const exact_router = m.exact.p2 and prefill_slot == null;
++                if (rows <= 9 or exact_router) {
+                     var a: Args = .{};
+                     a.add(m.b.normed);
+                     a.add(L.gate_kernel_t);
+@@ -6962,8 +6966,9 @@ pub const Model = struct {
+                     a.add(ci(rows));
+                     a.add(ci(cfg.num_experts));
+                     a.add(ci(H));
+-                    const rf = if (rows == 1) m.f_router_gemv1 else if (rows <= 4) m.f_router_gemv4 else m.f_router_gemv9;
+-                    try cuda.launch.launch(rf, .{ .grid = .{ .x = u(cfg.num_experts), .y = 1, .z = 1 }, .block = .{ .x = 256, .y = 1, .z = 1 } }, s, &a);
++                    const rf = if (exact_router) m.f_router_gemv9 else if (rows == 1) m.f_router_gemv1 else if (rows <= 4) m.f_router_gemv4 else m.f_router_gemv9;
++                    const rgy: u32 = if (exact_router) u((rows + 8) / 9) else 1;
++                    try cuda.launch.launch(rf, .{ .grid = .{ .x = u(cfg.num_experts), .y = rgy, .z = 1 }, .block = .{ .x = 256, .y = 1, .z = 1 } }, s, &a);
+                 } else {
+                     try m.gemms.run(s, m.b.normed, L.gate_kernel_t, m.b.router_logits, rows, cfg.num_experts, H, .f32);
+                 }

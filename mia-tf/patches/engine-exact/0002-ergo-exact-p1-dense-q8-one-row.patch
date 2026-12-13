@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ergo-exact <ergo-exact@localhost>
+Subject: [PATCH 2/8] ergo exact P1: 1-row dense Q8 on the tc family
+
+With TF_ERGO_EXACT (p1), runDenseActEx sends a 1-row Q8 projection
+(wqkv, wo, layer-0 dense FFN incl. the relu2 variant, and the shared
+expert on the aux stream with allow_fast_q8=false) to
+ergo_q8_tc_nt2_m4 (BN=16; tc_m4 for f32 or n > 8192), the family that
+already takes 2-36 rows, instead of ergo_q8_gemv1. 2-4 rows stay on tc
+whatever TF_ERGO_Q8_TC_SMALL says. q8_tc_direct_body folds each row the
+same way at every BM and NT (WK=4 K-warps, red[0..3] in order).
+---
+ zig/src/families/ergo/forward.zig | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/zig/src/families/ergo/forward.zig b/zig/src/families/ergo/forward.zig
+index 50e10af..6320f81 100644
+--- a/zig/src/families/ergo/forward.zig
++++ b/zig/src/families/ergo/forward.zig
+@@ -1550,7 +1550,11 @@ pub const Model = struct {
+                 }
+             }
+         }
+-        if (rows >= 2 and rows <= 4 and m.q8_tc_small and (k & 127) == 0) {
++        // TF_ERGO_EXACT p1: 1 row (and 2-4 rows whatever TF_ERGO_Q8_TC_SMALL) on the tc family that takes 5-36 rows, not
++        // gemv1/2/4: q8_tc_direct_body folds every row the same way at any BM and NT (WK=4 K-warps, red[0..3] in order),
++        // so a row's sums do not depend on the rows beside it; with p0's TF_ERGO_Q8_FAST_DEC=0 that holds for 1-36 rows
++        const tc_small = if (m.exact.p1) (rows >= 1 and rows <= 4) else (rows >= 2 and rows <= 4 and m.q8_tc_small);
++        if (tc_small and (k & 127) == 0) {
+             // R21-4: NT=2 (BN=16, 69 regs vs 96) wins -0.99 ms/step across wqkv/sh_up/wo/sh_dn at M=2..4 (diffs=0!)
+             if (out == .bf16 and n <= 8192) {
+                 const gx = u((n + 15) / 16);
