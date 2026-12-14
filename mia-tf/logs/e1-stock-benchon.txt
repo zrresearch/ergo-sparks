@@ -1,0 +1,23 @@
+## bench 2026-12-13 17:53 model=Ergo-1.1T url=http://10.0.0.11:8000 tokens=256 reps=3
+coherence prose: sha 5bd2509ad5b9
+coherence code: sha 528b70741530
+coherence count: sha eb10b20879e2
+decode T=0.0 prose x1:   39.61 tok/s total ( 39.61/stream, reps 34.9, 39.6, 40.7)
+decode T=0.0 prose x2:   51.03 tok/s total ( 25.51/stream, reps 54.3, 51.0, 50.4)
+decode T=0.0 prose x4:   78.50 tok/s total ( 19.62/stream, reps 79.9, 76.8, 78.5)
+decode T=0.0 code  x1:   34.95 tok/s total ( 34.95/stream, reps 34.9, 32.5, 35.1)
+decode T=0.0 code  x2:   57.16 tok/s total ( 28.58/stream, reps 57.2, 60.9, 56.7)
+decode T=0.0 code  x4:   77.49 tok/s total ( 19.37/stream, reps 77.5, 76.2, 80.5)
+decode T=0.0 count x1:   35.49 tok/s total ( 35.49/stream, reps 35.5, 48.0, 34.2)
+decode T=0.0 count x2:   58.95 tok/s total ( 29.47/stream, reps 55.6, 58.9, 59.0)
+decode T=0.0 count x4:   88.89 tok/s total ( 22.22/stream, reps 96.5, 88.9, 86.8)
+decode T=1.0 prose x1:   33.05 tok/s total ( 33.05/stream, reps 32.7, 33.0, 33.1)
+decode T=1.0 prose x2:   46.31 tok/s total ( 23.16/stream, reps 45.0, 46.5, 46.3)
+decode T=1.0 prose x4:   58.26 tok/s total ( 14.57/stream, reps 58.3, 61.3, 54.3)
+decode T=1.0 code  x1:   35.74 tok/s total ( 35.74/stream, reps 36.0, 35.7, 35.1)
+decode T=1.0 code  x2:   50.48 tok/s total ( 25.24/stream, reps 51.1, 50.5, 46.9)
+decode T=1.0 code  x4:   69.85 tok/s total ( 17.46/stream, reps 57.4, 69.8, 72.6)
+decode T=1.0 count x1:   34.02 tok/s total ( 34.02/stream, reps 34.0, 34.7, 31.9)
+decode T=1.0 count x2:   51.20 tok/s total ( 25.60/stream, reps 61.1, 48.3, 51.2)
+decode T=1.0 count x4:   80.69 tok/s total ( 20.17/stream, reps 78.9, 81.3, 80.7)
+rc=0

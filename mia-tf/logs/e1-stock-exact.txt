@@ -1,0 +1,9 @@
+## exact_max e1-stock model=Ergo-1.1T tokens=160
+serial2  2/10 equal to serial; DIFF #0(prompt 0)@27 #1(prompt 1)@217 #3(prompt 3)@323 #4(prompt 4)@379 #5(prompt 5)@504 #6(prompt 6)@398 #7(prompt 7)@45 #8(prompt 8)@34
+serial-nodraft 0/10 equal to serial; DIFF #0(prompt 0)@128 #1(prompt 1)@13 #2(prompt 2)@18 #3(prompt 3)@17 #4(prompt 4)@90 #5(prompt 5)@89 #6(prompt 6)@34 #7(prompt 7)@45 #8(prompt 8)@24 #9(prompt 9)@105
+conc8    0/8 equal to serial; DIFF #0(prompt 0)@18 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@5 #4(prompt 4)@34 #5(prompt 5)@90 #6(prompt 6)@184 #7(prompt 7)@161
+same8    0/8 equal to serial; DIFF #0(prompt 0)@27 #1(prompt 0)@27 #2(prompt 0)@163 #3(prompt 0)@128 #4(prompt 0)@163 #5(prompt 0)@163 #6(prompt 0)@27 #7(prompt 0)@27
+conc10   0/10 equal to serial; DIFF #0(prompt 0)@18 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@5 #4(prompt 4)@34 #5(prompt 5)@170 #6(prompt 6)@145 #7(prompt 7)@107 #8(prompt 8)@145 #9(prompt 9)@115
+conc8x2  0/16 equal to serial; DIFF #0(prompt 0)@128 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@471 #4(prompt 4)@90 #5(prompt 5)@90 #6(prompt 6)@253 #7(prompt 7)@76 #8(prompt 2)@18 #9(prompt 3)@323 #10(prompt 4)@90 #11(prompt 5)@89 #12(prompt 6)@183 #13(prompt 7)@76 #14(prompt 8)@145 #15(prompt 9)@87
+EXACT_MAX FAIL: 2/62 replies equal to serial
+rc=1

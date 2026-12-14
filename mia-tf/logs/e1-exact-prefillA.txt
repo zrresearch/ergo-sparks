@@ -1,0 +1,12 @@
+## bench 2026-12-13 17:37 model=Ergo-1.1T url=http://10.0.0.11:8000 tokens=8 reps=2
+coherence prose: sha 94ce06e14904
+coherence code: sha 0da41e97421f
+coherence count: sha c5374c460b3b
+decode T=0.0 prose x1:   44.88 tok/s total ( 44.88/stream, reps 43.9, 45.9)
+decode T=0.0 code  x1:   41.12 tok/s total ( 41.12/stream, reps 40.9, 41.4)
+decode T=0.0 count x1:   30.26 tok/s total ( 30.26/stream, reps 30.3, 30.3)
+prefill 5120:   1870.9 tok/s, ttft 2.23 s (prompt 4168, cached 0)
+prefill 10240:   1996.6 tok/s, ttft 4.14 s (prompt 8264, cached 0)
+prefill 40960:   2032.3 tok/s, ttft 16.16 s (prompt 32843, cached 0)
+prefill 81920:   1917.7 tok/s, ttft 34.21 s (prompt 65611, cached 0)
+rc=0

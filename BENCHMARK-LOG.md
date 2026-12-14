@@ -614,3 +614,43 @@ All seven pieces are needed. Without p0-p4b the rows differ in hidden state and 
 (near-ties decide when replies part); without p5 the chosen ids differ outright in mixed steps (long text, e.g. 1120 vs
 40505), since the BF16 draw is not the F32 argmax. p2 shows only on the long text's neighbor steps. Graphs on/off give
 the same reference rows (hashes 9702ff7c5673048b, ec7c39201fae78e8, 633ad4acd70d19b4).
+
+## 2026-12-13 16:56-19:41 - TensorFold Ergo exact mode served: live exact tests and speed vs her stock image
+
+Launcher ln-mxm23i1l-f8e508 (her docker run + containment), pack Mia v2 2.5 bpw @c4241de6, BF16 DSpark, 4 x 524,288.
+Four boots alternated by `mia-tf/measure-exact.sh`: e1-exact 17:05, e1-stock, e2-exact, e2-stock (each healthy after
+~540 s). Exact = image da91c9302005 + `TF_ERGO_EXACT=1` on every rank (rank 0 logs all 7 pieces, tree and q8 fast
+decode forced off); stock = image 1e2251bf7376, no extra env. Same client as 12-13 morning (api_gates bench: 256 tokens,
+3 reps, median; top_k 20 on every request; T=0 and T=1.0). Launcher restored to stock (no image/extra.env files) and
+stopped 19:41; Dells clean 19:43.
+
+Live exact tests (e1 boots; exact_max and exact_long in text mode, the engine refuses logprobs):
+
+| | exact_max (serial2 / drafts off / conc8 / same8 / conc10 / conc8x2) | exact_long (17K-token prompts, 13 replies) |
+|---|---|---|
+| exact | **62/62 PASS** (10, 10, 8, 8, 10, 16 all equal) | **PASS** (0 differ) |
+| stock | 2/62 FAIL (serial2 2/10, drafts off 0/10, conc 0) | FAIL (3 differ: three-long L0 char 33, serial S1 char 42, S2 char 165) |
+
+No prompt cache on either (cached 0 on every request).
+
+Decode cost (`mia-tf/exact_table.py` -> `logs/exact-vs-stock-table.md`; tok/s total, mean of the two boots, change = mean of
+prose/code/count with range):
+
+| setting | x1 | x2 | x4 |
+|---|---|---|---|
+| drafts off, T=0 | -4.1 % (-3.8..-4.2) | -2.8 % (-2.2..-3.6) | -4.7 % (-4.2..-5.1) |
+| drafts off, T=1.0 top_k 20 | -4.0 % (-3.8..-4.4) | -3.8 % (-3.2..-4.6) | -5.3 % (-5.2..-5.6) |
+| drafts on, T=0 | -8.3 % (-6.9..-10.7) | -10.8 % (-8.9..-13.4) | -6.8 % (-5.2..-9.3) |
+| drafts on, T=1.0 top_k 20 | -5.8 % (-3.9..-8.4) | +1.8 % (-2.0..+8.0) | +0.9 % (-6.4..+10.7) |
+
+Prose, exact vs stock: drafts on T=0 32.7/48.9/75.2 vs 36.6/53.7/79.9; drafts off T=0 22.0/35.0/52.7 vs 22.9/36.3/55.5.
+Boot-to-boot spread: exact under 2 % everywhere; stock drafts-on up to 17.5 % (prose x1 T=0 39.6 vs 33.7; code x1 35.0
+vs 39.4) from its adaptive draft depth/tree.
+
+Prefill (cold, 1 stream, tok/s, e1 boots): exact 1871 / 1997 / 2032 / 1918 / 1683 / 1358 at 4K / 8K / 33K / 66K / 131K /
+262K; stock 1853 / 1985 / 2022 / 1910 / 1677 / 1357 -> unchanged (within 1 %). (Morning stock 4K was 1663.)
+
+Against spark-ergo bi11 (12-13 morning, Mia 2.50 pack): drafts on T=0 TF-exact +13.9 / +2.4 / +12.7 % at x1 (prose /
+code / count) and +8.2 / +5.5 / +0.8 % at x4; drafts off prose x1 22.0 vs 22.00-22.22 (level), x4 52.7 vs 50.65-51.83
+(+2-4 %). bi11 prefills faster past 8K: +9 % at 33K, +13 % 66K, +20 % 131K, +30 % 262K. Pack fidelity: v2 KL 0.0355
+vs Mia 2.50 0.0414 (held-out). Recommended stack: TF-exact + Mia v2 pack; spark-ergo bi11 for long-prompt prefill.

@@ -1,0 +1,9 @@
+## exact_max e1-exact model=Ergo-1.1T tokens=160
+serial2  10/10 equal to serial
+serial-nodraft 10/10 equal to serial
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 62/62 replies equal to serial
+rc=0

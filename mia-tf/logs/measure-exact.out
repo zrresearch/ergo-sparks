@@ -1,1 +1,266 @@
 2026-12-13 16:56:54 start ln-mxm23i1l-f8e508: {"name":"Ergo 1.1T Mia TensorFold 
+17:05:55 exact healthy after 540 s
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+info: ergo exact: TF_ERGO_EXACT=1, pieces p0,p1,p2,p3,p4a,p4b,p5
+info: ergo exact: forcing TF_ERGO_TREE=0 TF_ERGO_Q8_FAST_DEC=0 (gv/c128 dense kernels by row count; tree verify rows and KV moves)
+[tensorfold] request limits: images none, videos none; context 524288 tokens; reply at most 524287 tokens (4096 without max_tokens); tools accepted, tool_choice "required" refused
+tensorfold-ergo-spark:da91c9302005
+=== 2026-12-13 17:05:56 e1-exact benchon
+decode T=0.0 prose x1:   32.71 tok/s total ( 32.71/stream, reps 32.7, 32.8, 32.5)
+decode T=0.0 prose x2:   49.26 tok/s total ( 24.63/stream, reps 49.3, 49.3, 49.2)
+decode T=0.0 prose x4:   75.43 tok/s total ( 18.86/stream, reps 75.5, 75.4, 75.4)
+decode T=0.0 code  x1:   34.33 tok/s total ( 34.33/stream, reps 34.3, 34.3, 34.3)
+decode T=0.0 code  x2:   50.73 tok/s total ( 25.37/stream, reps 50.0, 50.7, 50.8)
+decode T=0.0 code  x4:   74.73 tok/s total ( 18.68/stream, reps 74.7, 74.6, 74.8)
+decode T=0.0 count x1:   33.70 tok/s total ( 33.70/stream, reps 34.0, 33.6, 33.7)
+decode T=0.0 count x2:   49.12 tok/s total ( 24.56/stream, reps 49.7, 49.1, 47.9)
+decode T=0.0 count x4:   78.61 tok/s total ( 19.65/stream, reps 78.6, 85.6, 77.7)
+decode T=1.0 prose x1:   31.30 tok/s total ( 31.30/stream, reps 26.3, 31.3, 31.9)
+decode T=1.0 prose x2:   47.36 tok/s total ( 23.68/stream, reps 38.8, 47.4, 49.3)
+decode T=1.0 prose x4:   66.11 tok/s total ( 16.53/stream, reps 62.1, 66.6, 66.1)
+decode T=1.0 code  x1:   32.67 tok/s total ( 32.67/stream, reps 33.2, 31.3, 32.7)
+decode T=1.0 code  x2:   48.90 tok/s total ( 24.45/stream, reps 48.2, 48.9, 49.2)
+decode T=1.0 code  x4:   71.15 tok/s total ( 17.79/stream, reps 72.1, 71.1, 68.9)
+decode T=1.0 count x1:   34.82 tok/s total ( 34.82/stream, reps 33.1, 39.3, 34.8)
+decode T=1.0 count x2:   56.54 tok/s total ( 28.27/stream, reps 49.3, 67.2, 56.5)
+decode T=1.0 count x4:   79.71 tok/s total ( 19.93/stream, reps 71.9, 85.3, 79.7)
+rc=0
+=== 2026-12-13 17:16:41 e1-exact benchoff
+decode T=0.0 prose x1:   22.07 tok/s total ( 22.07/stream, reps 22.1, 22.0, 22.1)
+decode T=0.0 prose x2:   35.15 tok/s total ( 17.58/stream, reps 35.2, 35.1, 35.2)
+decode T=0.0 prose x4:   52.75 tok/s total ( 13.19/stream, reps 53.3, 52.5, 52.8)
+decode T=0.0 code  x1:   21.91 tok/s total ( 21.91/stream, reps 21.9, 21.8, 21.9)
+decode T=0.0 code  x2:   35.30 tok/s total ( 17.65/stream, reps 35.2, 35.3, 35.4)
+decode T=0.0 code  x4:   52.82 tok/s total ( 13.21/stream, reps 52.4, 52.9, 52.8)
+decode T=0.0 count x1:   22.06 tok/s total ( 22.06/stream, reps 22.1, 22.1, 22.0)
+decode T=0.0 count x2:   35.58 tok/s total ( 17.79/stream, reps 35.6, 35.6, 35.6)
+decode T=0.0 count x4:   54.25 tok/s total ( 13.56/stream, reps 54.3, 54.4, 54.2)
+decode T=1.0 prose x1:   21.77 tok/s total ( 21.77/stream, reps 21.8, 21.8, 21.7)
+decode T=1.0 prose x2:   34.11 tok/s total ( 17.06/stream, reps 34.1, 34.1, 34.2)
+decode T=1.0 prose x4:   50.77 tok/s total ( 12.69/stream, reps 50.8, 51.6, 50.7)
+decode T=1.0 code  x1:   21.78 tok/s total ( 21.78/stream, reps 21.7, 21.8, 21.9)
+decode T=1.0 code  x2:   34.10 tok/s total ( 17.05/stream, reps 34.1, 33.9, 34.1)
+decode T=1.0 code  x4:   50.44 tok/s total ( 12.61/stream, reps 50.4, 50.4, 50.1)
+decode T=1.0 count x1:   21.79 tok/s total ( 21.79/stream, reps 21.8, 21.7, 21.8)
+decode T=1.0 count x2:   34.55 tok/s total ( 17.27/stream, reps 34.5, 34.7, 34.3)
+decode T=1.0 count x4:   51.40 tok/s total ( 12.85/stream, reps 51.7, 51.4, 50.8)
+rc=0
+=== 2026-12-13 17:31:31 e1-exact exact
+serial2  10/10 equal to serial
+serial-nodraft 10/10 equal to serial
+conc8    8/8 equal to serial
+same8    8/8 equal to serial
+conc10   10/10 equal to serial
+conc8x2  16/16 equal to serial
+EXACT_MAX PASS: 62/62 replies equal to serial
+rc=0
+=== 2026-12-13 17:35:37 e1-exact exactlong
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+EXACT_LONG PASS: 0 repeat(s) differ
+rc=0
+=== 2026-12-13 17:37:02 e1-exact prefillA
+decode T=0.0 prose x1:   44.88 tok/s total ( 44.88/stream, reps 43.9, 45.9)
+decode T=0.0 code  x1:   41.12 tok/s total ( 41.12/stream, reps 40.9, 41.4)
+decode T=0.0 count x1:   30.26 tok/s total ( 30.26/stream, reps 30.3, 30.3)
+prefill 5120:   1870.9 tok/s, ttft 2.23 s (prompt 4168, cached 0)
+prefill 10240:   1996.6 tok/s, ttft 4.14 s (prompt 8264, cached 0)
+prefill 40960:   2032.3 tok/s, ttft 16.16 s (prompt 32843, cached 0)
+prefill 81920:   1917.7 tok/s, ttft 34.21 s (prompt 65611, cached 0)
+rc=0
+=== 2026-12-13 17:39:03 e1-exact prefillB
+decode T=0.0 prose x1:   47.68 tok/s total ( 47.68/stream, reps 47.7)
+decode T=0.0 code  x1:   39.67 tok/s total ( 39.67/stream, reps 39.7)
+decode T=0.0 count x1:   29.42 tok/s total ( 29.42/stream, reps 29.4)
+prefill 163840:   1682.5 tok/s, ttft 77.95 s (prompt 131146, cached 0)
+prefill 327680:   1358.2 tok/s, ttft 193.06 s (prompt 262217, cached 0)
+rc=0
+2026-12-13 17:43:39 stop ln-mxm23i1l-f8e508: {"ok":true}
+17:43:53 down
+2026-12-13 17:43:54 start ln-mxm23i1l-f8e508: {"name":"Ergo 1.1T Mia TensorFold 
+17:53:25 stock healthy after 570 s
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+[tensorfold] request limits: images none, videos none; context 524288 tokens; reply at most 524287 tokens (4096 without max_tokens); tools accepted, tool_choice "required" refused
+tensorfold-ergo-spark:1e2251bf7376
+=== 2026-12-13 17:53:26 e1-stock benchon
+decode T=0.0 prose x1:   39.61 tok/s total ( 39.61/stream, reps 34.9, 39.6, 40.7)
+decode T=0.0 prose x2:   51.03 tok/s total ( 25.51/stream, reps 54.3, 51.0, 50.4)
+decode T=0.0 prose x4:   78.50 tok/s total ( 19.62/stream, reps 79.9, 76.8, 78.5)
+decode T=0.0 code  x1:   34.95 tok/s total ( 34.95/stream, reps 34.9, 32.5, 35.1)
+decode T=0.0 code  x2:   57.16 tok/s total ( 28.58/stream, reps 57.2, 60.9, 56.7)
+decode T=0.0 code  x4:   77.49 tok/s total ( 19.37/stream, reps 77.5, 76.2, 80.5)
+decode T=0.0 count x1:   35.49 tok/s total ( 35.49/stream, reps 35.5, 48.0, 34.2)
+decode T=0.0 count x2:   58.95 tok/s total ( 29.47/stream, reps 55.6, 58.9, 59.0)
+decode T=0.0 count x4:   88.89 tok/s total ( 22.22/stream, reps 96.5, 88.9, 86.8)
+decode T=1.0 prose x1:   33.05 tok/s total ( 33.05/stream, reps 32.7, 33.0, 33.1)
+decode T=1.0 prose x2:   46.31 tok/s total ( 23.16/stream, reps 45.0, 46.5, 46.3)
+decode T=1.0 prose x4:   58.26 tok/s total ( 14.57/stream, reps 58.3, 61.3, 54.3)
+decode T=1.0 code  x1:   35.74 tok/s total ( 35.74/stream, reps 36.0, 35.7, 35.1)
+decode T=1.0 code  x2:   50.48 tok/s total ( 25.24/stream, reps 51.1, 50.5, 46.9)
+decode T=1.0 code  x4:   69.85 tok/s total ( 17.46/stream, reps 57.4, 69.8, 72.6)
+decode T=1.0 count x1:   34.02 tok/s total ( 34.02/stream, reps 34.0, 34.7, 31.9)
+decode T=1.0 count x2:   51.20 tok/s total ( 25.60/stream, reps 61.1, 48.3, 51.2)
+decode T=1.0 count x4:   80.69 tok/s total ( 20.17/stream, reps 78.9, 81.3, 80.7)
+rc=0
+=== 2026-12-13 18:03:58 e1-stock benchoff
+decode T=0.0 prose x1:   22.82 tok/s total ( 22.82/stream, reps 22.8, 22.8, 22.8)
+decode T=0.0 prose x2:   36.18 tok/s total ( 18.09/stream, reps 36.2, 36.2, 36.2)
+decode T=0.0 prose x4:   55.42 tok/s total ( 13.85/stream, reps 55.4, 55.4, 55.4)
+decode T=0.0 code  x1:   22.83 tok/s total ( 22.83/stream, reps 22.8, 22.8, 22.8)
+decode T=0.0 code  x2:   36.10 tok/s total ( 18.05/stream, reps 36.2, 36.1, 36.1)
+decode T=0.0 code  x4:   55.04 tok/s total ( 13.76/stream, reps 55.0, 55.1, 55.0)
+decode T=0.0 count x1:   22.83 tok/s total ( 22.83/stream, reps 22.8, 22.8, 22.8)
+decode T=0.0 count x2:   36.36 tok/s total ( 18.18/stream, reps 36.5, 35.9, 36.4)
+decode T=0.0 count x4:   56.39 tok/s total ( 14.10/stream, reps 56.4, 56.3, 56.6)
+decode T=1.0 prose x1:   22.41 tok/s total ( 22.41/stream, reps 22.4, 22.3, 22.5)
+decode T=1.0 prose x2:   35.15 tok/s total ( 17.57/stream, reps 35.1, 35.1, 35.5)
+decode T=1.0 prose x4:   53.29 tok/s total ( 13.32/stream, reps 53.3, 53.4, 53.1)
+decode T=1.0 code  x1:   22.52 tok/s total ( 22.52/stream, reps 22.5, 22.6, 22.3)
+decode T=1.0 code  x2:   35.30 tok/s total ( 17.65/stream, reps 35.4, 35.3, 35.3)
+decode T=1.0 code  x4:   53.01 tok/s total ( 13.25/stream, reps 52.7, 53.0, 53.2)
+decode T=1.0 count x1:   22.50 tok/s total ( 22.50/stream, reps 22.5, 22.4, 22.6)
+decode T=1.0 count x2:   35.55 tok/s total ( 17.78/stream, reps 35.6, 35.6, 35.2)
+decode T=1.0 count x4:   53.97 tok/s total ( 13.49/stream, reps 54.0, 54.9, 53.8)
+rc=0
+=== 2026-12-13 18:18:17 e1-stock exact
+serial2  2/10 equal to serial; DIFF #0(prompt 0)@27 #1(prompt 1)@217 #3(prompt 3)@323 #4(prompt 4)@379 #5(prompt 5)@504 #6(prompt 6)@398 #7(prompt 7)@45 #8(prompt 8)@34
+serial-nodraft 0/10 equal to serial; DIFF #0(prompt 0)@128 #1(prompt 1)@13 #2(prompt 2)@18 #3(prompt 3)@17 #4(prompt 4)@90 #5(prompt 5)@89 #6(prompt 6)@34 #7(prompt 7)@45 #8(prompt 8)@24 #9(prompt 9)@105
+conc8    0/8 equal to serial; DIFF #0(prompt 0)@18 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@5 #4(prompt 4)@34 #5(prompt 5)@90 #6(prompt 6)@184 #7(prompt 7)@161
+same8    0/8 equal to serial; DIFF #0(prompt 0)@27 #1(prompt 0)@27 #2(prompt 0)@163 #3(prompt 0)@128 #4(prompt 0)@163 #5(prompt 0)@163 #6(prompt 0)@27 #7(prompt 0)@27
+conc10   0/10 equal to serial; DIFF #0(prompt 0)@18 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@5 #4(prompt 4)@34 #5(prompt 5)@170 #6(prompt 6)@145 #7(prompt 7)@107 #8(prompt 8)@145 #9(prompt 9)@115
+conc8x2  0/16 equal to serial; DIFF #0(prompt 0)@128 #1(prompt 1)@96 #2(prompt 2)@18 #3(prompt 3)@471 #4(prompt 4)@90 #5(prompt 5)@90 #6(prompt 6)@253 #7(prompt 7)@76 #8(prompt 2)@18 #9(prompt 3)@323 #10(prompt 4)@90 #11(prompt 5)@89 #12(prompt 6)@183 #13(prompt 7)@76 #14(prompt 8)@145 #15(prompt 9)@87
+EXACT_MAX FAIL: 2/62 replies equal to serial
+rc=1
+=== 2026-12-13 18:22:14 e1-stock exactlong
+4 beside decodes  S0: prompt 61 cached 0 -> first
+4 beside decodes  L2: prompt 17054 cached 0 -> first
+4 beside decodes  S1: prompt 58 cached 0 -> first
+4 beside decodes  S2: prompt 62 cached 0 -> first
+EXACT_LONG FAIL: 3 repeat(s) differ
+rc=1
+=== 2026-12-13 18:23:39 e1-stock prefillA
+decode T=0.0 prose x1:   48.71 tok/s total ( 48.71/stream, reps 49.7, 47.8)
+decode T=0.0 code  x1:   41.04 tok/s total ( 41.04/stream, reps 41.8, 40.2)
+decode T=0.0 count x1:   30.33 tok/s total ( 30.33/stream, reps 30.2, 30.4)
+prefill 5120:   1853.4 tok/s, ttft 2.25 s (prompt 4172, cached 0)
+prefill 10240:   1984.6 tok/s, ttft 4.17 s (prompt 8266, cached 0)
+prefill 40960:   2021.9 tok/s, ttft 16.24 s (prompt 32840, cached 0)
+prefill 81920:   1910.2 tok/s, ttft 34.35 s (prompt 65610, cached 0)
+rc=0
+=== 2026-12-13 18:25:40 e1-stock prefillB
+decode T=0.0 prose x1:   49.17 tok/s total ( 49.17/stream, reps 49.2)
+decode T=0.0 code  x1:   40.65 tok/s total ( 40.65/stream, reps 40.7)
+decode T=0.0 count x1:   30.59 tok/s total ( 30.59/stream, reps 30.6)
+prefill 163840:   1676.7 tok/s, ttft 78.22 s (prompt 131145, cached 0)
+prefill 327680:   1357.3 tok/s, ttft 193.19 s (prompt 262218, cached 0)
+rc=0
+2026-12-13 18:30:16 stop ln-mxm23i1l-f8e508: {"ok":true}
+18:30:30 down
+2026-12-13 18:30:31 start ln-mxm23i1l-f8e508: {"name":"Ergo 1.1T Mia TensorFold 
+18:40:42 exact healthy after 610 s
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+info: ergo exact: TF_ERGO_EXACT=1, pieces p0,p1,p2,p3,p4a,p4b,p5
+info: ergo exact: forcing TF_ERGO_TREE=0 TF_ERGO_Q8_FAST_DEC=0 (gv/c128 dense kernels by row count; tree verify rows and KV moves)
+[tensorfold] request limits: images none, videos none; context 524288 tokens; reply at most 524287 tokens (4096 without max_tokens); tools accepted, tool_choice "required" refused
+tensorfold-ergo-spark:da91c9302005
+=== 2026-12-13 18:40:43 e2-exact benchon
+decode T=0.0 prose x1:   32.76 tok/s total ( 32.76/stream, reps 32.8, 32.6, 32.8)
+decode T=0.0 prose x2:   48.57 tok/s total ( 24.28/stream, reps 48.6, 48.6, 48.6)
+decode T=0.0 prose x4:   74.94 tok/s total ( 18.73/stream, reps 75.1, 74.7, 74.9)
+decode T=0.0 code  x1:   34.88 tok/s total ( 34.88/stream, reps 35.0, 34.7, 34.9)
+decode T=0.0 code  x2:   50.02 tok/s total ( 25.01/stream, reps 50.4, 50.0, 50.0)
+decode T=0.0 code  x4:   73.87 tok/s total ( 18.47/stream, reps 74.0, 73.9, 73.1)
+decode T=0.0 count x1:   33.69 tok/s total ( 33.69/stream, reps 33.7, 33.6, 33.7)
+decode T=0.0 count x2:   49.60 tok/s total ( 24.80/stream, reps 49.6, 49.6, 49.5)
+decode T=0.0 count x4:   78.81 tok/s total ( 19.70/stream, reps 78.7, 78.8, 86.2)
+decode T=1.0 prose x1:   31.33 tok/s total ( 31.33/stream, reps 26.1, 31.3, 32.1)
+decode T=1.0 prose x2:   46.61 tok/s total ( 23.30/stream, reps 39.2, 46.6, 49.5)
+decode T=1.0 prose x4:   65.74 tok/s total ( 16.43/stream, reps 61.1, 65.7, 68.0)
+decode T=1.0 code  x1:   32.54 tok/s total ( 32.54/stream, reps 32.6, 31.0, 32.5)
+decode T=1.0 code  x2:   48.60 tok/s total ( 24.30/stream, reps 48.1, 48.6, 49.6)
+decode T=1.0 code  x4:   70.80 tok/s total ( 17.70/stream, reps 71.5, 70.8, 69.3)
+decode T=1.0 count x1:   34.60 tok/s total ( 34.60/stream, reps 32.6, 39.7, 34.6)
+decode T=1.0 count x2:   56.14 tok/s total ( 28.07/stream, reps 49.3, 65.4, 56.1)
+decode T=1.0 count x4:   78.39 tok/s total ( 19.60/stream, reps 72.0, 85.6, 78.4)
+rc=0
+=== 2026-12-13 18:51:31 e2-exact benchoff
+decode T=0.0 prose x1:   21.84 tok/s total ( 21.84/stream, reps 22.0, 21.5, 21.8)
+decode T=0.0 prose x2:   34.86 tok/s total ( 17.43/stream, reps 34.9, 34.7, 34.9)
+decode T=0.0 prose x4:   52.57 tok/s total ( 13.14/stream, reps 52.6, 52.5, 52.6)
+decode T=0.0 code  x1:   21.98 tok/s total ( 21.98/stream, reps 21.9, 22.0, 22.0)
+decode T=0.0 code  x2:   35.51 tok/s total ( 17.75/stream, reps 35.5, 35.5, 35.4)
+decode T=0.0 code  x4:   52.83 tok/s total ( 13.21/stream, reps 52.8, 52.7, 52.9)
+decode T=0.0 count x1:   22.00 tok/s total ( 22.00/stream, reps 22.0, 22.0, 22.0)
+decode T=0.0 count x2:   35.58 tok/s total ( 17.79/stream, reps 35.6, 35.6, 35.5)
+decode T=0.0 count x4:   54.22 tok/s total ( 13.56/stream, reps 54.2, 54.3, 54.2)
+decode T=1.0 prose x1:   21.74 tok/s total ( 21.74/stream, reps 21.7, 21.8, 21.7)
+decode T=1.0 prose x2:   34.18 tok/s total ( 17.09/stream, reps 34.2, 34.1, 34.2)
+decode T=1.0 prose x4:   50.93 tok/s total ( 12.73/stream, reps 50.8, 51.7, 50.9)
+decode T=1.0 code  x1:   21.55 tok/s total ( 21.55/stream, reps 21.0, 21.7, 21.6)
+decode T=1.0 code  x2:   33.60 tok/s total ( 16.80/stream, reps 33.6, 33.6, 33.8)
+decode T=1.0 code  x4:   50.16 tok/s total ( 12.54/stream, reps 50.3, 50.2, 49.7)
+decode T=1.0 count x1:   21.77 tok/s total ( 21.77/stream, reps 21.8, 21.7, 21.8)
+decode T=1.0 count x2:   34.59 tok/s total ( 17.30/stream, reps 34.6, 34.8, 34.4)
+decode T=1.0 count x4:   51.46 tok/s total ( 12.86/stream, reps 51.7, 51.5, 50.9)
+rc=0
+2026-12-13 19:06:23 stop ln-mxm23i1l-f8e508: {"ok":true}
+19:06:38 down
+2026-12-13 19:06:39 start ln-mxm23i1l-f8e508: {"name":"Ergo 1.1T Mia TensorFold 
+19:16:20 stock healthy after 581 s
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+[tensorfold] request limits: images none, videos none; context 524288 tokens; reply at most 524287 tokens (4096 without max_tokens); tools accepted, tool_choice "required" refused
+tensorfold-ergo-spark:1e2251bf7376
+=== 2026-12-13 19:16:21 e2-stock benchon
+decode T=0.0 prose x1:   33.68 tok/s total ( 33.68/stream, reps 33.5, 33.8, 33.7)
+decode T=0.0 prose x2:   56.30 tok/s total ( 28.15/stream, reps 56.6, 53.1, 56.3)
+decode T=0.0 prose x4:   81.34 tok/s total ( 20.34/stream, reps 77.3, 81.3, 82.2)
+decode T=0.0 code  x1:   39.38 tok/s total ( 39.38/stream, reps 39.4, 42.0, 39.0)
+decode T=0.0 code  x2:   55.05 tok/s total ( 27.52/stream, reps 55.0, 52.8, 59.0)
+decode T=0.0 code  x4:   79.23 tok/s total ( 19.81/stream, reps 81.8, 79.2, 75.1)
+decode T=0.0 count x1:   37.29 tok/s total ( 37.29/stream, reps 47.9, 35.2, 37.3)
+decode T=0.0 count x2:   55.10 tok/s total ( 27.55/stream, reps 55.1, 62.9, 51.2)
+decode T=0.0 count x4:   84.68 tok/s total ( 21.17/stream, reps 81.3, 86.0, 84.7)
+decode T=1.0 prose x1:   32.96 tok/s total ( 32.96/stream, reps 27.7, 35.0, 33.0)
+decode T=1.0 prose x2:   48.26 tok/s total ( 24.13/stream, reps 38.4, 50.1, 48.3)
+decode T=1.0 prose x4:   60.81 tok/s total ( 15.20/stream, reps 55.8, 60.8, 68.0)
+decode T=1.0 code  x1:   35.47 tok/s total ( 35.47/stream, reps 35.5, 34.1, 38.8)
+decode T=1.0 code  x2:   48.96 tok/s total ( 24.48/stream, reps 49.0, 49.0, 48.4)
+decode T=1.0 code  x4:   74.29 tok/s total ( 18.57/stream, reps 72.3, 74.3, 74.7)
+decode T=1.0 count x1:   38.24 tok/s total ( 38.24/stream, reps 38.2, 32.6, 40.4)
+decode T=1.0 count x2:   53.12 tok/s total ( 26.56/stream, reps 48.1, 54.0, 53.1)
+decode T=1.0 count x4:   88.17 tok/s total ( 22.04/stream, reps 97.8, 87.8, 88.2)
+rc=0
+=== 2026-12-13 19:26:44 e2-stock benchoff
+decode T=0.0 prose x1:   23.00 tok/s total ( 23.00/stream, reps 23.0, 23.0, 23.0)
+decode T=0.0 prose x2:   36.41 tok/s total ( 18.21/stream, reps 36.4, 36.4, 36.4)
+decode T=0.0 prose x4:   55.60 tok/s total ( 13.90/stream, reps 55.6, 55.7, 55.5)
+decode T=0.0 code  x1:   22.99 tok/s total ( 22.99/stream, reps 23.0, 23.0, 23.0)
+decode T=0.0 code  x2:   36.32 tok/s total ( 18.16/stream, reps 36.3, 36.4, 36.3)
+decode T=0.0 code  x4:   55.25 tok/s total ( 13.81/stream, reps 55.3, 55.3, 55.2)
+decode T=0.0 count x1:   22.98 tok/s total ( 22.98/stream, reps 23.0, 23.0, 23.0)
+decode T=0.0 count x2:   36.66 tok/s total ( 18.33/stream, reps 36.6, 36.7, 36.7)
+decode T=0.0 count x4:   57.33 tok/s total ( 14.33/stream, reps 57.3, 57.3, 57.3)
+decode T=1.0 prose x1:   22.80 tok/s total ( 22.80/stream, reps 22.8, 22.8, 22.9)
+decode T=1.0 prose x2:   35.67 tok/s total ( 17.83/stream, reps 35.6, 35.7, 36.0)
+decode T=1.0 prose x4:   53.94 tok/s total ( 13.48/stream, reps 53.8, 53.9, 54.0)
+decode T=1.0 code  x1:   22.82 tok/s total ( 22.82/stream, reps 22.8, 22.8, 22.8)
+decode T=1.0 code  x2:   35.68 tok/s total ( 17.84/stream, reps 35.7, 35.7, 35.7)
+decode T=1.0 code  x4:   53.51 tok/s total ( 13.38/stream, reps 53.2, 53.5, 53.6)
+decode T=1.0 count x1:   22.81 tok/s total ( 22.81/stream, reps 22.8, 22.7, 22.9)
+decode T=1.0 count x2:   35.91 tok/s total ( 17.96/stream, reps 35.9, 36.0, 35.6)
+decode T=1.0 count x4:   54.52 tok/s total ( 13.63/stream, reps 54.5, 55.4, 54.3)
+rc=0
+2026-12-13 19:40:54 stop ln-mxm23i1l-f8e508: {"ok":true}
+19:41:09 down
+api-key.env
+logs
+recipe
+sparkman-start.sh
+sparkman-stop.sh
+MEASURE DONE 2026-12-13 19:41:10
