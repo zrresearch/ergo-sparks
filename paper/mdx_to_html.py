@@ -11,6 +11,17 @@ fm, body = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S).groups()
 head = open(style_src, encoding="utf-8").read().split("<article>")[0]
 head = re.sub(r"<title>.*?</title>", "<title>Ergo on Four Sparks</title>", head, count=1)
 head = head.replace("centred", "centered")  # American English in the copied comment
+# the Inkling paper styles two line hues and three bar hues; this paper's figures use four of each
+head = head.rstrip() + """
+<style>
+.hb .bar.c4 { background: var(--s4); }
+.ln.s3, .dot.s3 { stroke: var(--s3); }
+.ln.s4, .dot.s4 { stroke: var(--s4); }
+.legend i.line.s3 { border-color: var(--s3); }
+.legend i.line.s4 { border-color: var(--s4); }
+.panels .hb .grp > p { margin-top: 0; }
+</style>
+"""
 
 
 def fmv(key):
@@ -78,6 +89,96 @@ def table(rows, n, caption, wide):
     o.extend(t)
 
 
+
+def props(tag):
+    """name="..." and name={json} attributes of one self-contained component tag."""
+    out, k = {}, 0
+    for m in re.finditer(r'(\w+)=', tag):
+        if m.start() < k:
+            continue
+        name, j = m.group(1), m.end()
+        if tag[j] == '"':
+            e = tag.index('"', j + 1); out[name] = tag[j + 1:e]; k = e + 1
+        elif tag[j] == "{":
+            depth, e = 0, j
+            while True:
+                c = tag[e]
+                if c == '"':
+                    e = tag.index('"', e + 1)
+                    while tag[e - 1] == "\\":
+                        e = tag.index('"', e + 1)
+                elif c == "{" or c == "[":
+                    depth += 1
+                elif c == "}" or c == "]":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                e += 1
+            import json
+            out[name] = json.loads(tag[j + 1:e]); k = e + 1
+    return out
+
+
+HBC = {1: "", 2: " b2", 3: " b3", 4: " c4", "mute": " b4"}
+
+
+def hbars(p):
+    rows = [r for g in p["groups"] for r in g["rows"]]
+    top = p.get("max") or max(r["value"] for r in rows)
+    h = [f'<div class="hb" aria-label="{html.escape(p.get("label", ""))}">']
+    for g in p["groups"]:
+        h.append('  <div class="grp">' + (f'<p>{inline(g["title"])}</p>' if g.get("title") else ""))
+        for r in g["rows"]:
+            w = max(0.5, r["value"] / top * 100)
+            h.append(f'    <div class="row"><span class="lab">{inline(r["label"])}</span><span class="track"><i class="bar{HBC[r.get("color", 1)]}" style="width:{w:.1f}%"></i></span><span class="val">{inline(str(r.get("text", r["value"])))}</span></div>')
+        h.append("  </div>")
+    h.append("</div>")
+    return h
+
+
+def linechart(p):
+    W, H = p.get("width", 420), p.get("height", 230)
+    M = {"l": 44, "r": p.get("labelRoom", 52), "t": 10, "b": 28}
+    xs, ticks, series = p["xs"], p["ticks"], p["series"]
+    iw, ih = W - M["l"] - M["r"], H - M["t"] - M["b"]
+    top = ticks[-1]
+    X = lambda i: M["l"] + (i / (len(xs) - 1)) * iw
+    Y = lambda v: M["t"] + ih - (v / top) * ih
+    f = lambda v: f"{v:.1f}"
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(p.get("label", ""))}" style="width:100%;height:auto;display:block;overflow:visible">',
+         '  <g class="grid">' + "".join(f'<line x1="{M["l"]}" x2="{M["l"] + iw}" y1="{f(Y(t))}" y2="{f(Y(t))}"></line>' for t in ticks) + "</g>",
+         '  <g class="axis">' + "".join(f'<text x="{M["l"] - 8}" y="{f(Y(t) + 4)}" text-anchor="end">{t:,}</text>' for t in ticks)
+         + "".join(f'<text x="{f(X(i))}" y="{H - M["b"] + 18}" text-anchor="middle">{html.escape(x)}</text>' for i, x in enumerate(xs))
+         + '</g>',
+         f'  <line class="base" x1="{M["l"]}" x2="{M["l"] + iw}" y1="{f(Y(0))}" y2="{f(Y(0))}"></line>']
+    ends = []
+    for s_ in series:
+        pts = [(X(i), Y(v), v) for i, v in enumerate(s_["values"]) if v is not None]
+        cls = f'ln s{s_.get("color", 1)}' + (" dash" if s_.get("dash") else "")
+        o.append(f'  <path class="{cls}" d="M' + "L".join(f"{f(x)},{f(y)}" for x, y, _ in pts) + '"></path>')
+        for x, y, v in pts:
+            o.append(f'  <circle class="dot s{s_.get("color", 1)}" cx="{f(x)}" cy="{f(y)}" r="3"><title>{html.escape(s_["name"])}: {v:,}</title></circle>')
+        ends.append([pts[-1][1], s_.get("short", s_["name"]), pts[-1][0]])
+    ends.sort()  # spread end labels at least 12 px apart
+    for k in range(1, len(ends)):
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + 12)
+    for y, t, x in ends:
+        o.append(f'  <text class="lab" x="{f(x + 8)}" y="{f(y + 4)}">{html.escape(t)}</text>')
+    o.append("</svg>")
+    return o
+
+
+def legend(p):
+    h = ['<div class="legend">']
+    for k, it in enumerate(p["items"]):
+        it = {"name": it} if isinstance(it, str) else it
+        c = f's{it.get("color", k + 1)}'
+        cls = ("line " if it.get("line") else "") + c + (" dash" if it.get("dash") else "")
+        h.append(f'  <span><i class="{cls}"></i>{inline(it["name"])}</span>')
+    h.append("</div>")
+    return h
+
+
 in_abstract = False
 while i < len(lines):
     ln = lines[i]
@@ -118,6 +219,18 @@ while i < len(lines):
             i += 1
         table(rows, n, cap, bool(wide))
         i += 1; continue
+    m = re.match(r'<Figure n="(\d+)"( wide)? caption="(.*?)">$', s)
+    if m:
+        flush(); fig = m.groups(); o.append(f'<figure{" class=\"wide\"" if fig[1] else ""}>'); i += 1; continue
+    if s == "</Figure>":
+        flush(); o += [f"  <figcaption>Figure {fig[0]}. {inline(fig[2])}</figcaption>", "</figure>"]; i += 1; continue
+    if s == "<Panels>":
+        flush(); o.append('<div class="panels">'); i += 1; continue
+    if s == "</Panels>":
+        flush(); o.append("</div>"); i += 1; continue
+    m = re.match(r"<(HBars|LineChart|Legend) (.*)/>$", s)
+    if m:
+        flush(); o.extend({"HBars": hbars, "LineChart": linechart, "Legend": legend}[m.group(1)](props(m.group(2)))); i += 1; continue
     m = re.match(r"<Updated>(.*)</Updated>", s)
     if m:
         flush(); o += ["", "<hr>", f"<footer>{inline(m.group(1))}</footer>"]; i += 1; continue
