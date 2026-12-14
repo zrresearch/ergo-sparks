@@ -56,3 +56,7 @@ her 55 patches, and set `TF_ERGO_EXACT=1` on every rank. `TF_ERGO_EXACT_SKIP` tu
 `TF_ERGO_ROWINV=<ids.json>` runs the in-engine row-invariance test instead of serving.
 
 Sources and versions are in the paper's appendix.
+
+## License
+
+Apache-2.0 (see `LICENSE`). The patches modify spark-ergo and TensorFold, which keep their own licenses.
