@@ -189,6 +189,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
   <div class="meta">
     <span class="author">umzcio</span>
     <time datetime="2026-12-13">December 13, 2026</time><span>draft</span>
+    <span><a href="https://github.com/zrresearch/ergo-sparks">Data &amp; logs</a> · <a href="#appendix">Reproduce</a></span>
   </div>
 </header>
 
@@ -199,7 +200,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
   <div role="listitem"><b>2,211<small>tok/s</small></b><span>Prefill of a 33K-token prompt, spark-ergo exact</span></div>
 </div>
 
-<p>Amazon's Ergo is a 1.1-trillion-parameter mixture-of-experts model with about 55 billion parameters active per token: 64 layers, 256 experts per layer of which a router picks 8, one global-attention layer in four and sliding-window attention in the rest. It ships in MXFP8 at about 1.1 TB. Four DGX Sparks hold 4 x 128 GB, so the model fits only quantized to about 2.5 to 3 bits. Three community stacks serve it on four Sparks: HawkBearPig's dgpp with a 3.08-bit pack, spark-ergo with Mia AI Lab's 2.50-bit pack, and Mia AI Lab's own TensorFold recipe with a new 2.5-bit pack.</p>
+<p>Amazon's <a href="https://huggingface.co/Amazon-FMR/Ergo">Ergo</a> is a 1.1-trillion-parameter mixture-of-experts model with about 55 billion parameters active per token: 64 layers, 256 experts per layer of which a router picks 8, one global-attention layer in four and sliding-window attention in the rest. It ships in <a href="https://huggingface.co/Amazon-FMR/Ergo-mxfp8">MXFP8</a> at about 1.1 TB. Four DGX Sparks hold 4 x 128 GB, so the model fits only quantized to about 2.5 to 3 bits. Three community stacks serve it on four Sparks: HawkBearPig's <a href="https://github.com/HawkBearPig/dgpp">dgpp</a> with a <a href="https://huggingface.co/HawkBearPig/Ergo-EXL3-3.08bpw">3.08-bit pack</a>, <a href="https://github.com/mjjjjaazing/spark-ergo">spark-ergo</a> with <a href="https://huggingface.co/Mia-AiLab">Mia AI Lab</a>'s 2.50-bit pack (since withdrawn), and Mia AI Lab's own <a href="https://github.com/MiaAI-Lab/Ergo-1.1T-DGX-Sparks">TensorFold recipe</a> with a <a href="https://huggingface.co/Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw">new 2.5-bit pack</a>.</p>
 <p>We did this to learn how to choose between such stacks on evidence: which one is fastest, which pack keeps the model closest to its release, and whether a stack's reply to a request is the same when other requests run beside it. The last question grew out of the work. spark-ergo, the fastest at reading long prompts, changed its greedy replies under load, and we set out to make it exact without giving up its speed; then we did the same for TensorFold, the fastest at decoding.</p>
 <p>On the same four Sparks, Mia AI Lab's TensorFold build decodes an essay at 33.9 tokens per second for one stream and 79.2 for four; across three workloads it is 14 to 23% above our exact spark-ergo build on one stream and 10 to 14% on four, and level with dgpp (38.1 and 78.3, measured two days earlier with its own pack). spark-ergo reads prompts fastest: 2,211 tokens per second at 33K tokens and 1,770 at 262K, against 1,968 and 1,362 for TensorFold and about 760 for dgpp. As shipped, only dgpp returns the same greedy reply alone and under load; TensorFold matched the request run alone in 7 of 62 replies and spark-ergo in 3 of 52. We made both exact with switches that send every batch through one kernel form. Our spark-ergo build matched in 52 of 52 replies with up to 8 requests at once, drafts on and off, cold and cached prompts, at a cost of 3 to 6% of one-stream decode and 5 to 10% at four streams. Our TensorFold exact mode matched in 62 of 62 with up to 10 requests sent at once and passed the long-prompt test; it costs 3 to 5% of decode with drafts off and 7 to 11% with drafts on at temperature 0, and it decodes 2 to 14% faster than our spark-ergo build on one stream. Against the MXFP8 release on held-out text, HawkBearPig's 3.08-bit pack is closest (KL 0.021), then Mia AI Lab's new 2.5-bit pack (0.036), her earlier 2.50-bit pack (0.041) and our own 2.5-bit pack (0.059). The stack we recommend is TensorFold with our exact mode and Mia AI Lab's new pack: exact under load, the second-closest pack to the release, and the fastest exact decode; spark-ergo with our patches reads long prompts 9 to 30% faster. Logs and tools are in <a href="https://github.com/zrresearch/ergo-sparks">zrresearch/ergo-sparks</a>.</p>
 
@@ -223,21 +224,21 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
 
 
 <h2 id="stacks">1. Four stacks</h2>
-<p>All four run tensor-parallel over the same four Sparks (GB10, 128 GB each) on one QSFP switch, CX-7 RoCE, with ExLlamaV3's EXL3 trellis format for the experts and a DSpark draft model for speculative decoding. They differ in engine, pack and drafter.</p>
+<p>All four run tensor-parallel over the same four Sparks (GB10, 128 GB each) on one QSFP switch, CX-7 RoCE, with <a href="https://github.com/turboderp-org/exllamav3">ExLlamaV3</a>'s EXL3 trellis format for the experts and a <a href="https://huggingface.co/Amazon-FMR/Ergo-dspark">DSpark</a> draft model for speculative decoding. They differ in engine, pack and drafter.</p>
 <div class="tbl wide">
   <table>
     <thead><tr><th>Stack</th><th>Engine</th><th>Pack</th><th>Drafter</th><th>KV cache</th><th>Streams x context</th></tr></thead>
     <tbody>
-      <tr><td>dgpp</td><td>HawkBearPig dgpp @ <code>b3a0f997</code> (C++/CUDA)</td><td>HawkBearPig 3.08 bpw (experts 2 to 4 bits by layer, dense 5 and 6, head 6)</td><td>DSpark 4-bit with its own English/code head, adaptive depth</td><td>FP8, 196,608 tokens shared</td><td>4 x up to 186,368</td></tr>
-      <tr><td>spark-ergo, shipped</td><td>mjjjjaazing spark-ergo @ <code>e3ccaf8</code> (vLLM plugin + custom kernels)</td><td>Mia AI Lab 2.50 bpw (experts only, mcg codebook; dense BF16)</td><td>DSpark 4-bit (HawkBearPig), 7 drafts</td><td>FP8, 8 GiB per Spark</td><td>8 x 524,288</td></tr>
+      <tr><td>dgpp</td><td>HawkBearPig <a href="https://github.com/HawkBearPig/dgpp">dgpp</a> @ <code>b3a0f997</code> (C++/CUDA)</td><td><a href="https://huggingface.co/HawkBearPig/Ergo-EXL3-3.08bpw">HawkBearPig 3.08 bpw</a> (experts 2 to 4 bits by layer, dense 5 and 6, head 6)</td><td><a href="https://huggingface.co/HawkBearPig/Ergo-dspark-EXL3-4bit-english-code">DSpark 4-bit with its own English/code head</a>, adaptive depth</td><td>FP8, 196,608 tokens shared</td><td>4 x up to 186,368</td></tr>
+      <tr><td>spark-ergo, shipped</td><td>mjjjjaazing <a href="https://github.com/mjjjjaazing/spark-ergo">spark-ergo</a> @ <code>e3ccaf8</code> (<a href="https://github.com/vllm-project/vllm">vLLM</a> plugin + custom kernels)</td><td>Mia AI Lab 2.50 bpw, since withdrawn (experts only, mcg codebook; dense BF16)</td><td><a href="https://huggingface.co/HawkBearPig/Ergo-dspark-EXL3-4bit">DSpark 4-bit (HawkBearPig)</a>, 7 drafts</td><td>FP8, 8 GiB per Spark</td><td>8 x 524,288</td></tr>
       <tr><td>spark-ergo, exact (ours)</td><td>the same, plus our 11 patches (section 4)</td><td>the same</td><td>the same</td><td>the same</td><td>the same</td></tr>
-      <tr><td>TensorFold</td><td>Mia AI Lab recipe @ <code>c488d86</code>: TensorFold @ <code>bf1a2eb2</code> + 55 patches (Zig/CUDA)</td><td>Mia AI Lab v2 2.5 bpw (mul1 codebook; dense 5, head 6)</td><td>DSpark BF16, quantized by the engine; depth 3 to 8</td><td>5-bit Hadamard-rotated, 11.3 GiB per Spark</td><td>4 x 524,288</td></tr>
+      <tr><td>TensorFold</td><td><a href="https://github.com/MiaAI-Lab/Ergo-1.1T-DGX-Sparks">Mia AI Lab recipe</a> @ <code>c488d86</code>: <a href="https://github.com/ashhart/TensorFold">TensorFold</a> @ <code>bf1a2eb2</code> + 55 patches (Zig/CUDA)</td><td><a href="https://huggingface.co/Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw">Mia AI Lab v2 2.5 bpw</a> (mul1 codebook; dense 5, head 6)</td><td>DSpark BF16, quantized by the engine; depth 3 to 8</td><td>5-bit Hadamard-rotated, 11.3 GiB per Spark</td><td>4 x 524,288</td></tr>
       <tr><td>TensorFold, exact (ours)</td><td>the same, plus our exact mode (section 5)</td><td>the same</td><td>the same, linear drafts only</td><td>the same</td><td>the same</td></tr>
     </tbody>
     <caption>Table 1. The four stacks as measured. Packs are EXL3; bits are for the routed experts unless stated. DSpark is Amazon's draft model for Ergo.</caption>
   </table>
 </div>
-<p>We also built our own 2.5-bit pack from the MXFP8 release with ExLlamaV3. dgpp refused it (its loader reads only HawkBearPig's layout and whole-bit widths), and we did not serve it; it appears only in the fidelity comparison (section 6).</p>
+<p>Mia AI Lab's 2.50-bit pack has since been withdrawn from Hugging Face; her newer packs are on <a href="https://huggingface.co/Mia-AiLab">her Hugging Face page</a>. We also built our own 2.5-bit pack from the MXFP8 release with ExLlamaV3. dgpp refused it (its loader reads only HawkBearPig's layout and whole-bit widths), and we did not serve it; it appears only in the fidelity comparison (section 6).</p>
 <p>Every stack ran from a launcher on our fleet manager with the same containment: a read-only security review before anything ran, pinned sources, containers as an ordinary user, no host model cache mounted, no downloads at run time, and the API on an internal address with a key. Each measurement below names its stack, pack, drafter and settings.</p>
 
 <h2 id="speed">2. Speed</h2>
@@ -258,7 +259,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
     <caption>Table 2. Decode in tokens per second, greedy (temperature 0), 1 / 2 / 4 streams, drafts on. Same Sparks; one boot per row unless stated. TensorFold measured twice, 80 minutes apart, and again in the evening with its exact mode (boots alternated, two of each); dgpp's row is from two days earlier with the same client.</caption>
   </table>
 </div>
-<p>TensorFold decodes 14 to 23% faster than our exact spark-ergo build on one stream and 10 to 14% faster on four, and is level with dgpp: dgpp is faster on the essay at one and two streams, TensorFold on code and counting. Its lead does not come from its drafter: our build with TensorFold's BF16 drafter was 2 to 9% slower than with its own 4-bit drafter. At Mia AI Lab's published setting (temperature 1.0, top-k 20, reasoning on) we measured 30.2 to 33.9, 47.6 to 48.6 and 65.7 to 68.1 tokens per second for the essay at one, two and four streams; her page reports 34.6, 50.7 and 65.6. TensorFold's own speed with drafts moves between boots by up to 18% on one workload (39.6 and 33.7 on the essay at one stream), because its draft depth and tree adapt while it serves.</p>
+<p>TensorFold decodes 14 to 23% faster than our exact spark-ergo build on one stream and 10 to 14% faster on four, and is level with dgpp: dgpp is faster on the essay at one and two streams, TensorFold on code and counting. Its lead does not come from its drafter: our build with TensorFold's BF16 drafter was 2 to 9% slower than with its own 4-bit drafter. At Mia AI Lab's published setting (temperature 1.0, top-k 20, reasoning on) we measured 30.2 to 33.9, 47.6 to 48.6 and 65.7 to 68.1 tokens per second for the essay at one, two and four streams; <a href="https://mia-ai.net/models/Ergo-1.1T-DGX-Sparks">her page</a> reports 34.6, 50.7 and 65.6. TensorFold's own speed with drafts moves between boots by up to 18% on one workload (39.6 and 33.7 on the essay at one stream), because its draft depth and tree adapt while it serves.</p>
 <div class="tbl">
   <table>
     <thead><tr><th class="n">Prompt tokens</th><th class="n">TensorFold</th><th class="n">spark-ergo exact</th><th class="n">spark-ergo shipped</th><th class="n">Mia AI Lab's figure</th></tr></thead>
@@ -291,7 +292,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
     <caption>Table 4. Replies equal to the request run alone. dgpp's figure is from its own boots two days earlier: five prompts, five at once, and a separate drafts-off boot.</caption>
   </table>
 </div>
-<p>TensorFold's replies change with all three conditions: the same request repeated alone, drafts off, and other requests. Its Ergo path keeps no prompt cache, so the repeats differ in decoding: the draft depth and the tree of drafts are learned during serving, and each verify shape takes a different attention kernel and expert kernel than a plain decode step (our reading of its code; section 5). They part 13 to 128 characters into the reply, at near-ties between two continuations ("translate this" against "translate the sentence"); eight copies of one prompt sent together do not agree with each other. Mia AI Lab's page reports a deterministic quality check; that holds for one fixed run of requests, not across load. With our exact mode (section 5) TensorFold matched in 62 of 62. dgpp was designed to be exact (one decode form for every batch up to 64 rows, fixed-order reductions) and passed every check we ran on it.</p>
+<p>TensorFold's replies change with all three conditions: the same request repeated alone, drafts off, and other requests. Its Ergo path keeps no prompt cache, so the repeats differ in decoding: the draft depth and the tree of drafts are learned during serving, and each verify shape takes a different attention kernel and expert kernel than a plain decode step (our reading of its code; section 5). They part 13 to 128 characters into the reply, at near-ties between two continuations ("translate this" against "translate the sentence"); eight copies of one prompt sent together do not agree with each other. Mia AI Lab's page reports a deterministic quality check; that holds for one fixed run of requests, not across load. With our exact mode (section 5) TensorFold matched in 62 of 62. dgpp was <a href="https://forums.developer.nvidia.com/t/dgpp-amazon-ergo-on-4-sparks/390996">designed to be exact</a> (one decode form for every batch up to 64 rows, fixed-order reductions) and passed every check we ran on it.</p>
 
 <h2 id="bi">4. Making spark-ergo exact</h2>
 <p>We first mapped every place where a row's bits could depend on its batch in spark-ergo, by reading its code and vLLM's, and built a unit test before changing anything. The test runs one kernel on a fixed target row alone, then at the first, last and middle position of a batch of random rows, for every batch size from 1 to 64 (64 is the most a decode step holds: 8 requests with 7 drafts each), and compares the target's output byte for byte. A negative control, a batch-mean subtraction that depends on the batch by construction, must fail, or the test could not see a failure.</p>
@@ -301,7 +302,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
     <thead><tr><th>Piece</th><th>Shipped behavior</th><th>Exact behavior</th></tr></thead>
     <tbody>
       <tr><td>Dense layers</td><td>vector kernel up to 8 rows, FP8 tiled kernel above</td><td>the FP8 tiled kernel for every row count (an existing switch)</td></tr>
-      <tr><td>Router</td><td>cuBLAS, algorithm by row count</td><td>a split-K Triton kernel with one shape for 1 to 64 rows (new)</td></tr>
+      <tr><td>Router</td><td>cuBLAS, algorithm by row count</td><td>a split-K <a href="https://github.com/triton-lang/triton">Triton</a> kernel with one shape for 1 to 64 rows (new)</td></tr>
       <tr><td>Attention</td><td>block size, split count and 2D or 3D form chosen per batch</td><td>one form for every decode and verify step; buffers sized for 8 sequences of 8 rows; refuses rather than fall back (new)</td></tr>
       <tr><td>Output layer</td><td>vector kernel up to 16 rows, matrix kernel above</td><td>the single-pass INT8 matrix kernel for every row count up to 64 (new switch on an existing kernel)</td></tr>
       <tr><td>Expert exchange between Sparks</td><td>all-reduce or reduce-scatter by step size</td><td>one fixed-order all-reduce up to 64 rows (existing switches)</td></tr>
@@ -311,7 +312,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
     <caption>Table 5. The changes in our exact build. Each is a switch that is off by default; together they are the configuration measured as spark-ergo exact.</caption>
   </table>
 </div>
-<p>Every change passed the unit test with the negative control failing, and the two scheduler changes passed a test that drives vLLM's own scheduler through preemption and queuing. Two reviews of the patches by a second model (OpenAI's Codex) found an admission bug in the scheduler change, cache paths the alignment missed, and an attention fallback that failed silently; all three were fixed. A later test found that while a request waited for memory, every other step was an empty prompt step; that was fixed too.</p>
+<p>Every change passed the unit test with the negative control failing, and the two scheduler changes passed a test that drives vLLM's own scheduler through preemption and queuing. Two reviews of the patches by a second model (OpenAI's <a href="https://github.com/openai/codex">Codex</a>) found an admission bug in the scheduler change, cache paths the alignment missed, and an attention fallback that failed silently; all three were fixed. A later test found that while a request waited for memory, every other step was an empty prompt step; that was fixed too.</p>
 <p>The first exact build was 17 to 24% slower with drafts off. A timing screen of each kernel found the cause: vLLM's batch-invariant matrix kernel, used for the router, took 218 microseconds a call against 28 for cuBLAS, because it runs the whole 8,192-wide sum in a few programs. A split-K kernel with a fixed reduction order took 35 to 39 microseconds and kept the bits fixed.</p>
 <div class="tbl">
   <table>
@@ -386,7 +387,7 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
     <tbody>
       <tr><td>HawkBearPig 3.08 bpw</td><td class="n">405</td><td class="n best">0.0208</td><td class="n best">92.7%</td><td class="n best">6.268</td><td class="n best">0.1226</td><td class="n best">90.7%</td><td class="n best">1.461</td></tr>
       <tr><td>Mia AI Lab v2 2.5 bpw (mul1)</td><td class="n">337</td><td class="n">0.0355</td><td class="n">90.0%</td><td class="n">6.272</td><td class="n">0.1685</td><td class="n">88.7%</td><td class="n">1.718</td></tr>
-      <tr><td>Mia AI Lab 2.50 bpw (mcg)</td><td class="n">363</td><td class="n">0.0414</td><td class="n">89.9%</td><td class="n">6.299</td><td class="n">0.2018</td><td class="n">87.4%</td><td class="n">1.765</td></tr>
+      <tr><td>Mia AI Lab 2.50 bpw (mcg), since withdrawn</td><td class="n">363</td><td class="n">0.0414</td><td class="n">89.9%</td><td class="n">6.299</td><td class="n">0.2018</td><td class="n">87.4%</td><td class="n">1.765</td></tr>
       <tr><td>Ours, 2.5 bpw</td><td class="n">328</td><td class="n">0.0586</td><td class="n">88.1%</td><td class="n">6.420</td><td class="n">0.2689</td><td class="n">85.1%</td><td class="n">1.884</td></tr>
     </tbody>
     <caption>Table 10. KL divergence from the MXFP8 release (lower is closer), top-1 agreement and perplexity. The reference's perplexity is 6.2871 on held-out text and 1.5781 on model-written text. Model-written text comes from the dgpp stack, which favors its pack.</caption>
@@ -448,12 +449,12 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
 
 <h2 id="thanks">11. Acknowledgements</h2>
 <ul>
-  <li>Amazon, for Ergo and its DSpark draft model.</li>
-  <li>HawkBearPig, for dgpp, its 3.08-bit pack and drafter, and its design notes on exact decoding.</li>
-  <li>mjjjjaazing, for spark-ergo, whose speed made it worth making exact.</li>
-  <li>Mia AI Lab, for the TensorFold recipe and both Ergo packs.</li>
-  <li>The ExLlamaV3, vLLM, Triton and TensorFold projects.</li>
-  <li>OpenAI's Codex, for two reviews of our patches.</li>
+  <li>Amazon, for <a href="https://huggingface.co/Amazon-FMR/Ergo">Ergo</a> and its <a href="https://huggingface.co/Amazon-FMR/Ergo-dspark">DSpark draft model</a>.</li>
+  <li>HawkBearPig, for <a href="https://github.com/HawkBearPig/dgpp">dgpp</a>, its <a href="https://huggingface.co/HawkBearPig/Ergo-EXL3-3.08bpw">3.08-bit pack</a> and <a href="https://huggingface.co/HawkBearPig/Ergo-dspark-EXL3-4bit">drafter</a>, and its <a href="https://forums.developer.nvidia.com/t/dgpp-amazon-ergo-on-4-sparks/390996">design notes</a> on exact decoding.</li>
+  <li>mjjjjaazing, for <a href="https://github.com/mjjjjaazing/spark-ergo">spark-ergo</a>, whose speed made it worth making exact.</li>
+  <li><a href="https://huggingface.co/Mia-AiLab">Mia AI Lab</a>, for the <a href="https://github.com/MiaAI-Lab/Ergo-1.1T-DGX-Sparks">TensorFold recipe</a>, its <a href="https://mia-ai.net/models/Ergo-1.1T-DGX-Sparks">page of measurements</a> and both Ergo packs (the <a href="https://huggingface.co/Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw">v2 pack</a>; the 2.50-bit pack, since withdrawn).</li>
+  <li>The <a href="https://github.com/turboderp-org/exllamav3">ExLlamaV3</a>, <a href="https://github.com/vllm-project/vllm">vLLM</a>, <a href="https://github.com/triton-lang/triton">Triton</a> and <a href="https://github.com/ashhart/TensorFold">TensorFold</a> projects.</li>
+  <li>OpenAI's <a href="https://github.com/openai/codex">Codex</a>, for two reviews of our patches.</li>
 </ul>
 
 <h2 id="appendix">Appendix A: reproducing this work</h2>
@@ -463,13 +464,13 @@ footer { font-family: var(--f-sans); font-size: 13px; color: var(--ink-2); }
   <table>
     <thead><tr><th>Component</th><th>Version</th></tr></thead>
     <tbody>
-      <tr><td>Model</td><td>Amazon-FMR/Ergo-mxfp8 @ <code>badd2eca</code> (reference); Amazon-FMR/Ergo-dspark @ <code>dd6ea892</code></td></tr>
-      <tr><td>dgpp</td><td>HawkBearPig/dgpp @ <code>b3a0f997</code>; pack HawkBearPig/Ergo-EXL3-3.08bpw @ <code>b17ff20d</code>; drafter HawkBearPig/Ergo-dspark-EXL3-4bit-english-code @ <code>9fc9ead0</code></td></tr>
-      <tr><td>spark-ergo</td><td>mjjjjaazing/spark-ergo @ <code>e3ccaf8</code> + review conditions (<code>d7f8397</code>); base vllm/vllm-openai @ <code>sha256:76fa1e0c</code>; exllamav3 (vcruz305) @ <code>10593655</code>; pack Mia-AiLab/Ergo-1.1T-EXL3-4x-DGX-Sparks @ <code>0e4091a2</code>; drafter HawkBearPig/Ergo-dspark-EXL3-4bit @ <code>cd22e072</code></td></tr>
+      <tr><td>Model</td><td><a href="https://huggingface.co/Amazon-FMR/Ergo-mxfp8">Amazon-FMR/Ergo-mxfp8</a> @ <code>badd2eca</code> (reference); <a href="https://huggingface.co/Amazon-FMR/Ergo-dspark">Amazon-FMR/Ergo-dspark</a> @ <code>dd6ea892</code></td></tr>
+      <tr><td>dgpp</td><td><a href="https://github.com/HawkBearPig/dgpp">HawkBearPig/dgpp</a> @ <code>b3a0f997</code>; pack <a href="https://huggingface.co/HawkBearPig/Ergo-EXL3-3.08bpw">HawkBearPig/Ergo-EXL3-3.08bpw</a> @ <code>b17ff20d</code>; drafter <a href="https://huggingface.co/HawkBearPig/Ergo-dspark-EXL3-4bit-english-code">HawkBearPig/Ergo-dspark-EXL3-4bit-english-code</a> @ <code>9fc9ead0</code></td></tr>
+      <tr><td>spark-ergo</td><td><a href="https://github.com/mjjjjaazing/spark-ergo">mjjjjaazing/spark-ergo</a> @ <code>e3ccaf8</code> + review conditions (<code>d7f8397</code>); base vllm/vllm-openai @ <code>sha256:76fa1e0c</code>; exllamav3 (vcruz305) @ <code>10593655</code>; pack Mia-AiLab/Ergo-1.1T-EXL3-4x-DGX-Sparks @ <code>0e4091a2</code> (since withdrawn); drafter <a href="https://huggingface.co/HawkBearPig/Ergo-dspark-EXL3-4bit">HawkBearPig/Ergo-dspark-EXL3-4bit</a> @ <code>cd22e072</code></td></tr>
       <tr><td>Our exact build</td><td>the above + patches 0001 to 0011 (<code>a39c146</code>)</td></tr>
-      <tr><td>TensorFold</td><td>MiaAI-Lab/Ergo-1.1T-DGX-Sparks @ <code>c488d86</code>; TensorFold @ <code>bf1a2eb2</code> + 55 patches; pack Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw @ <code>c4241de6</code></td></tr>
+      <tr><td>TensorFold</td><td><a href="https://github.com/MiaAI-Lab/Ergo-1.1T-DGX-Sparks">MiaAI-Lab/Ergo-1.1T-DGX-Sparks</a> @ <code>c488d86</code>; <a href="https://github.com/ashhart/TensorFold">TensorFold</a> @ <code>bf1a2eb2</code> + 55 patches; pack <a href="https://huggingface.co/Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw">Mia-AiLab/Ergo-1.1T-EXL3-v2-2.5bpw</a> @ <code>c4241de6</code></td></tr>
       <tr><td>TensorFold exact (ours)</td><td>the above + <code>mia-tf/patches/engine-exact</code> 0001 to 0008 (<code>4597b52</code>); image <code>tensorfold-ergo-spark:da91c9302005</code></td></tr>
-      <tr><td>Our pack</td><td>ExLlamaV3 1.6.8 Ergo fork @ <code>ae2f737</code>, 2.5 bpw, head 6</td></tr>
+      <tr><td>Our pack</td><td><a href="https://github.com/turboderp-org/exllamav3">ExLlamaV3</a> 1.6.8 Ergo fork @ <code>ae2f737</code>, 2.5 bpw, head 6</td></tr>
       <tr><td>Fidelity harness</td><td>NGC PyTorch 26.07, deterministic algorithms, one shared autotune record</td></tr>
     </tbody>
     <caption>Table 13. Sources and versions.</caption>

@@ -33,7 +33,12 @@ secs = re.findall(r'\{ id: (\w+), title: "(.*?)"(?:, short: "[^"]*")?(?:, mark: 
 
 o = [head.rstrip(), "", "<article>", "", '<header class="post">', f"  <h1>{inline(fmv('title'))}</h1>",
      f'  <p class="sub">{inline(fmv("subtitle"))}</p>', '  <div class="meta">', '    <span class="author">umzcio</span>',
-     f'    <time datetime="{fmv("year") or "2026"}-12-13">December 13, 2026</time><span>draft</span>', "  </div>", "</header>", ""]
+     f'    <time datetime="{fmv("year") or "2026"}-12-13">December 13, 2026</time><span>draft</span>']
+# frontmatter links: (Data & logs, Reproduce) as one line under the date
+fl = re.findall(r'\{ label: "(.*?)", href: "(.*?)" \}', fm)
+if fl:
+    o.append("    <span>" + " · ".join(f'<a href="{html.escape(h)}">{html.escape(l)}</a>' for l, h in fl) + "</span>")
+o += ["  </div>", "</header>", ""]
 o.append('<div class="keys wide" role="list">')
 for v, u, lab in keys:
     o.append(f'  <div role="listitem"><b>{inline(v)}' + (f"<small>{inline(u)}</small>" if u else "") + f"</b><span>{inline(lab)}</span></div>")
